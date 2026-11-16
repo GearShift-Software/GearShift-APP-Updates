@@ -51,7 +51,7 @@ This repo hosts the downloads and the game and hardware lists the app reads (`li
 
 ## Support
 - Questions or bugs: [open an issue](https://github.com/GearShift-Software/GearShift-APP-Updates/issues) or email [support@gearshiftcomplex.win](mailto:support@gearshiftcomplex.win)
-- Lost your Pro key? Visit [your Lemon Squeezy orders](https://app.lemonsqueezy.com/my-orders) and sign in with the email you bought with.
+
 
 ## Legal
 [Privacy](https://gearshiftcomplex.win/privacy) · [Terms](https://gearshiftcomplex.win/terms)
