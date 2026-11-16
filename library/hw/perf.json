@@ -1303,6 +1303,12 @@
    "src": "estimate"
   },
   {
+   "id": "r5-2600x",
+   "type": "cpu",
+   "s": 38.5,
+   "src": "estimate"
+  },
+  {
    "id": "r7-2700x",
    "type": "cpu",
    "s": 40.0,

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 20261108,
- "updated": "2026-11-08",
+ "version": 20261115,
+ "updated": "2026-11-15",
  "kind": "gpu",
  "about": "GPU tuning database. 'families' are the fallback for any card of that generation; 'models' override a family for one card. match = regular expressions tested against the Windows GPU name. Values are starting points from the linked public tests.",
  "families": [
@@ -20,6 +20,7 @@
      "D": "Much less heat and noise, tiny FPS loss",
      "L": [
       "Voltage offset: -70 mV",
+      "Max Frequency Offset: -100 to -200 MHz (needed at low voltage)",
       "Power limit: -20%",
       "VRAM: stock"
      ],
@@ -33,8 +34,9 @@
      "D": "Stock FPS, cooler and quieter",
      "L": [
       "Voltage offset: -50 to -75 mV",
-      "Power limit: -10%",
-      "VRAM: Fast Timings on"
+      "Max Frequency Offset: 0 to -60 MHz",
+      "Power limit: -10 to -15%",
+      "VRAM: Fast Timing, 2600 MHz"
      ],
      "Pw": -12,
      "Pf": 0,
@@ -52,7 +54,7 @@
      "Pw": 0,
      "Pf": 4,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -65,7 +67,7 @@
      "Pw": 10,
      "Pf": 8,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -112,11 +114,34 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "The offset moves the whole voltage curve: with power unchanged the card simply clocks higher.",
     "Undervolt first with power at 0%, then decide: lower power for quiet, raise it for speed.",
     "Validate with long game sessions: benchmark-stable offsets often crash in hours-long play."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "adrenalin",
+     "name": "AMD Software: Adrenalin Edition",
+     "where": "Adrenalin > Performance > Tuning > Custom: turn on GPU, VRAM, Power and Fan Tuning."
+    },
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner",
+     "where": "Afterburner main window: Power limit, Core clock, Memory clock and Fan sliders; Apply.",
+     "note": "On Radeon cards MSI Afterburner sets power limit, clocks and fans but not the voltage. Set the voltage line of each profile in Adrenalin (Afterburner and Adrenalin tuning should not both run: pick one for the rest)."
+    }
+   ],
+   "pl": {
+    "min": -30,
+    "max": 10
+   },
+   "bios": "Dual-BIOS cards (Sapphire Nitro+/Pulse, PowerColor Red Devil/Hellhound, Gigabyte Gaming OC, ASRock Taichi): on most the switch only changes the fan curve; some Performance/OC BIOSes also raise board power, so -30% to +10% means different watts on each position. Re-check the power slider after flipping.",
+   "water": [
+    "Water or AIO: the same voltage offset usually holds; use the full +10% power limit for Performance and Max OC.",
+    "Keep hotspot under 90 C and memory under 90 C; on water the memory and VRM often run warmer than the core."
+   ]
   },
   {
    "id": "rdna3",
@@ -133,6 +158,7 @@
      "D": "Quieter, small FPS loss",
      "L": [
       "Max voltage: stock - 70 mV",
+      "Max frequency: -5 to -10% (needed at low voltage)",
       "Power limit: -10%",
       "VRAM: stock"
      ],
@@ -165,7 +191,7 @@
      "Pw": 5,
      "Pf": 4,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -178,7 +204,7 @@
      "Pw": 15,
      "Pf": 7,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -225,10 +251,33 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Undervolt stability on RDNA 3 varies by game: test several, especially Unreal Engine titles.",
     "Junction (hotspot) temperature matters more than edge temperature on these cards."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "adrenalin",
+     "name": "AMD Software: Adrenalin Edition",
+     "where": "Adrenalin > Performance > Tuning > Custom: turn on GPU, VRAM, Power and Fan Tuning."
+    },
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner",
+     "where": "Afterburner main window: Power limit, Core clock, Memory clock and Fan sliders; Apply.",
+     "note": "On Radeon cards MSI Afterburner sets power limit, clocks and fans but not the voltage. Set the voltage line of each profile in Adrenalin (Afterburner and Adrenalin tuning should not both run: pick one for the rest)."
+    }
+   ],
+   "pl": {
+    "min": -10,
+    "max": 15
+   },
+   "bios": "Dual-BIOS cards (Sapphire Nitro+, PowerColor Red Devil, XFX Merc 310, ASRock Taichi): the OC/Performance BIOS raises board power (often 20-60 W) and the -10% to +15% slider works on top of it; the Silent BIOS lowers fan speed and sometimes power. Note which position you tuned on.",
+   "water": [
+    "Water or AIO: use +15% power for Performance and Max OC; clocks gain mostly from the lower junction temperature.",
+    "Keep junction under 90 C; above that the card clocks down even on water."
+   ]
   },
   {
    "id": "rdna2",
@@ -246,9 +295,9 @@
      "L": [
       "Max voltage: 1000 mV",
       "Max frequency: -5%",
-      "Power limit: -10%"
+      "Power limit: -6% (lowest on most cards)"
      ],
-     "Pw": -25,
+     "Pw": -15,
      "Pf": -3,
      "Nz": 1,
      "Fan": "Silent"
@@ -277,7 +326,7 @@
      "Pw": 5,
      "Pf": 4,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -290,7 +339,7 @@
      "Pw": 15,
      "Pf": 7,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -332,10 +381,33 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "RX 6700/6600 cards often take less undervolt (some barely -25 mV): go in small steps.",
     "If Adrenalin ignores your voltage, raise Min Frequency slightly or update the driver."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "adrenalin",
+     "name": "AMD Software: Adrenalin Edition",
+     "where": "Adrenalin > Performance > Tuning > Custom: turn on GPU, VRAM, Power and Fan Tuning."
+    },
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner",
+     "where": "Afterburner main window: Power limit, Core clock, Memory clock and Fan sliders; Apply.",
+     "note": "On Radeon cards MSI Afterburner sets power limit, clocks and fans but not the voltage. Set the voltage line of each profile in Adrenalin (Afterburner and Adrenalin tuning should not both run: pick one for the rest)."
+    }
+   ],
+   "pl": {
+    "min": -6,
+    "max": 15
+   },
+   "bios": "The power slider's lowest value is 0% to -6% depending on the card's BIOS (for example ASRock Taichi stops at -6%), and the top is +10% or +15%. Dual-BIOS cards (PowerColor Red Devil OC/Silent, XFX Merc Rage/Normal, ASRock Taichi, Sapphire Nitro+) change board power and fans, so the same % means different watts on each position.",
+   "water": [
+    "Water or AIO: use the full power slider for Performance and Max OC; RDNA 2 clocks scale with lower junction temperature.",
+    "Keep junction under 90 C. For limits past the slider, MorePowerTool is needed (advanced, at your own risk)."
+   ]
   },
   {
    "id": "rdna1",
@@ -384,7 +456,7 @@
      "Pw": 5,
      "Pf": 3,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -397,7 +469,7 @@
      "Pw": 15,
      "Pf": 5,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -428,9 +500,27 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "RX 5700 XT hotspot often runs near 100 C at stock: an undervolt is the biggest comfort win."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "adrenalin",
+     "name": "AMD Software: Adrenalin Edition",
+     "where": "Adrenalin > Performance > Tuning > Custom: turn on GPU, VRAM, Power and Fan Tuning."
+    },
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner",
+     "where": "Afterburner main window: Power limit, Core clock, Memory clock and Fan sliders; Apply.",
+     "note": "On Radeon cards MSI Afterburner sets power limit, clocks and fans but not the voltage. Set the voltage line of each profile in Adrenalin (Afterburner and Adrenalin tuning should not both run: pick one for the rest)."
+    }
+   ],
+   "bios": "Dual-BIOS RX 5700/5600 cards (Sapphire Nitro+/Pulse, PowerColor Red Devil): the second BIOS is usually quieter with lower clocks or power. The RX 5600 XT had a factory BIOS update that raised memory speed: update the BIOS first.",
+   "water": [
+    "Water or AIO: power limit +20% is safe; keep hotspot under 95 C."
+   ]
   },
   {
    "id": "gcn",
@@ -449,6 +539,7 @@
      "D": "Cooler and quieter",
      "L": [
       "Top state voltage: -75 mV",
+      "Max frequency: -5 to -10% (needed at low voltage)",
       "Power limit: -10%",
       "VRAM: stock"
      ],
@@ -481,7 +572,7 @@
      "Pw": 5,
      "Pf": 3,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -494,7 +585,7 @@
      "Pw": 20,
      "Pf": 5,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -513,9 +604,31 @@
    ],
    "src": [],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "These cards are old enough that a fresh thermal paste often helps more than any setting."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "adrenalin",
+     "name": "AMD Software: Adrenalin Edition",
+     "where": "Adrenalin > Performance > Tuning > Custom: turn on GPU, VRAM, Power and Fan Tuning."
+    },
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner",
+     "where": "Afterburner main window: Power limit, Core clock, Memory clock and Fan sliders; Apply.",
+     "note": "On Radeon cards MSI Afterburner sets power limit, clocks and fans but not the voltage. Set the voltage line of each profile in Adrenalin (Afterburner and Adrenalin tuning should not both run: pick one for the rest)."
+    }
+   ],
+   "pl": {
+    "min": -50,
+    "max": 50
+   },
+   "bios": "Many RX 470/480/570/580 cards have a switch for a \"mining\" or quiet BIOS with lower clocks: use the gaming/performance position.",
+   "water": [
+    "Water: +50% power and +50-100 MHz more core is often possible; keep VRM under 100 C."
+   ]
   },
   {
    "id": "blackwell",
@@ -529,9 +642,9 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Big power savings, small FPS loss",
+     "D": "Big power savings, small FPS loss; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
-      "Curve: flat at 0.875 V",
+      "Curve: flat at 0.875 V, about 150-200 MHz under stock boost",
       "Power limit: 80%",
       "Memory: stock"
      ],
@@ -564,7 +677,7 @@
      "Pw": -5,
      "Pf": 5,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -577,7 +690,7 @@
      "Pw": 10,
      "Pf": 8,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -624,9 +737,28 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Use the 12V-2x6 cable fully seated; undervolting also lowers connector current."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "ada",
@@ -640,9 +772,9 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Much quieter, small FPS loss",
+     "D": "Much quieter, small FPS loss; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
-      "Curve: flat at 0.875 V",
+      "Curve: flat at 0.875 V, about 150-200 MHz under stock boost",
       "Power limit: 80%",
       "Memory: stock"
      ],
@@ -675,7 +807,7 @@
      "Pw": -3,
      "Pf": 3,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -688,7 +820,7 @@
      "Pw": 10,
      "Pf": 6,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -735,9 +867,28 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Most RTX 40 cards hold their stock boost at 0.925-0.950 V."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "ampere",
@@ -751,7 +902,7 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Cool and quiet",
+     "D": "Cool and quiet; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
       "Curve: 1800 MHz @ 0.800 V",
       "Power limit: 80%",
@@ -786,7 +937,7 @@
      "Pw": -10,
      "Pf": 3,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -799,7 +950,7 @@
      "Pw": 8,
      "Pf": 5,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -840,9 +991,28 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "GDDR6X (3080/3090) memory runs hot: watch Memory Junction in HWiNFO, keep it under 100 C."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "turing",
@@ -856,7 +1026,7 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Cooler, small loss",
+     "D": "Cooler, small loss; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
       "Curve: 1800 MHz @ 0.850 V",
       "Power limit: 85%",
@@ -891,7 +1061,7 @@
      "Pw": -3,
      "Pf": 3,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -904,7 +1074,7 @@
      "Pw": 10,
      "Pf": 5,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -939,8 +1109,28 @@
      "U": "https://www.anandtech.com/show/14663/the-nvidia-geforce-rtx-2080-super-review/15"
     }
    ],
-   "tips": [],
-   "checked": "2026-11-02"
+   "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS."
+   ],
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "turing16",
@@ -954,7 +1144,7 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Cooler, small loss",
+     "D": "Cooler, small loss; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
       "Curve: 1750 MHz @ 0.850 V",
       "Power limit: 90%",
@@ -989,7 +1179,7 @@
      "Pw": 5,
      "Pf": 4,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -1002,7 +1192,7 @@
      "Pw": 10,
      "Pf": 5,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -1031,8 +1221,28 @@
      "U": "https://techpowerup.com/review/gigabyte-geforce-gtx-1660-super-gaming-pro-oc/37.html"
     }
    ],
-   "tips": [],
-   "checked": "2026-11-02"
+   "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS."
+   ],
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "pascal",
@@ -1046,7 +1256,7 @@
    "profiles": [
     {
      "N": "Silent",
-     "D": "Cooler, small loss",
+     "D": "Cooler, small loss; flat curve sits 100-200 MHz under stock boost on purpose",
      "L": [
       "Curve: 1800 MHz @ 0.900 V",
       "Power limit: 90%",
@@ -1081,7 +1291,7 @@
      "Pw": 5,
      "Pf": 4,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -1094,7 +1304,7 @@
      "Pw": 10,
      "Pf": 6,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -1119,9 +1329,28 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Pascal cards are old: dust and dried thermal paste often cost more FPS than any tuning gains."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "maxwell",
@@ -1170,7 +1399,7 @@
      "Pw": 8,
      "Pf": 5,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -1183,7 +1412,7 @@
      "Pw": 12,
      "Pf": 8,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -1214,9 +1443,28 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Cards from 2014-2015: fresh thermal paste and clean fans usually help more than any setting."
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-04",
+   "tools": [
+    {
+     "id": "afterburner",
+     "name": "MSI Afterburner (with RivaTuner for the on-screen display)",
+     "where": "Afterburner: Ctrl + F opens the voltage/frequency curve; sliders for power limit, core and memory clock."
+    },
+    {
+     "id": "nvapp",
+     "name": "NVIDIA App",
+     "where": "NVIDIA App > System > Performance: Enable Automatic Tuning, or set GPU and memory offsets by hand.",
+     "note": "NVIDIA App has no voltage/frequency curve, so it cannot undervolt: use the core and memory offset lines and the power target, or MSI Afterburner for the curve profiles."
+    }
+   ],
+   "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
+   "water": [
+    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+   ]
   },
   {
    "id": "battlemage",
@@ -1260,12 +1508,12 @@
      "L": [
       "Power limit: max slider",
       "Frequency offset: +100 to +150",
-      "Voltage limit: +30 to +50, memory 20 Gbps"
+      "Voltage limit: 0, memory 20 Gbps"
      ],
      "Pw": 10,
      "Pf": 6,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -1273,12 +1521,12 @@
      "L": [
       "Power limit: max slider",
       "Frequency offset: +150 to +175",
-      "Voltage limit: +50, memory 20-21 Gbps"
+      "Voltage limit: 0-10 (crashes on some cards), memory 20-21 Gbps"
      ],
      "Pw": 15,
      "Pf": 7,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -1325,9 +1573,20 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Resizable BAR (Re-Size BAR + Above 4G Decoding in the BIOS) is required for full speed."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "intel",
+     "name": "Intel Graphics Software (Arc Control on older drivers)",
+     "where": "Intel Graphics Software > Performance > Tuning."
+    }
+   ],
+   "water": [
+    "Water: max power and the higher frequency offsets hold more often; keep the core under 80 C."
+   ]
   },
   {
    "id": "alchemist",
@@ -1376,7 +1635,7 @@
      "Pw": 12,
      "Pf": 8,
      "Nz": 2,
-     "Fan": "Balanced"
+     "Fan": "Performance"
     },
     {
      "N": "Max OC",
@@ -1389,7 +1648,7 @@
      "Pw": 20,
      "Pf": 10,
      "Nz": 3,
-     "Fan": "Performance"
+     "Fan": "Max OC"
     }
    ],
    "safe": [
@@ -1436,9 +1695,20 @@
     }
    ],
    "tips": [
+    "Deep undervolt: lower the max clock too (about 5-10%, or 100-200 MHz). At low voltage the card cannot feed its full boost clock and starves: crashes, stutter or lower FPS.",
     "Resizable BAR is required for full speed on Arc."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "tools": [
+    {
+     "id": "intel",
+     "name": "Intel Graphics Software (Arc Control on older drivers)",
+     "where": "Intel Graphics Software > Performance > Tuning."
+    }
+   ],
+   "water": [
+    "Water: max power and the higher frequency offsets hold more often; keep the core under 80 C."
+   ]
   },
   {
    "id": "igpu",
@@ -1469,11 +1739,12 @@
    ],
    "stock": "304 W reference board power (partner cards up to ~340 W).",
    "notes": [
+    "Power slider -30% to +10% of the card's board power (reference 304 W: about 213-334 W); OC-BIOS cards start higher.",
     "Power-limited by design: lowering voltage raises sustained clocks.",
     "Owners commonly settle at -70 to -100 mV; -125 mV often fails long sessions.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -1488,15 +1759,15 @@
      "Crash or driver timeout: +10 mV"
     ],
     [
-     "Max frequency",
-     "2970 MHz (stock)",
-     "stock to +50 MHz",
-     "Crash: back to stock"
+     "Max Frequency Offset",
+     "0 MHz (stock)",
+     "-60 to 0 MHz (lower for deep undervolts)",
+     "Crash at low voltage: lower the offset"
     ],
     [
      "VRAM",
-     "2512 MHz + Fast Timing",
-     "2512 to 2612 MHz",
+     "2600 MHz + Fast Timing",
+     "2518 to 2600 MHz",
      "Lower FPS while stable: too far"
     ],
     [
@@ -1530,6 +1801,12 @@
    ],
    "proven": [
     {
+     "C": "-60 mV, Max Frequency Offset -60 MHz, power -15%, VRAM 2600 MHz Fast Timing",
+     "R": "Daily settings on an Asus Prime RX 9070 XT; fan 35/45/55/65/80% at 30/40/50/60/70 C, Zero RPM off.",
+     "S": "GearShift owner",
+     "U": "https://gearshiftcomplex.win"
+    },
+    {
      "C": "-100 mV, power limit 85%",
      "R": "Scored higher than stock while peaks fell from 375 W to 324 W.",
      "S": "Reddit r/radeon",
@@ -1547,7 +1824,11 @@
      "S": "TechSpot (der8auer)",
      "U": "https://www.techspot.com/news/107110-undervolted-radeon-rx-9070-xt-beats-rtx-5080.html"
     }
-   ]
+   ],
+   "pl": {
+    "min": -30,
+    "max": 10
+   }
   },
   {
    "id": "rx9070",
@@ -1558,10 +1839,12 @@
    ],
    "stock": "220 W reference board power.",
    "notes": [
+    "Owner/press results: -100 mV with -30% power kept about 93% of the FPS and over 2.4 GHz; -100 mV with stock or +10% power added 7-10% instead.",
+    "Some cards crash even at -20 mV: lower in 10 mV steps.",
     "Stock voltage is about 850-900 mV; -100 mV cut it to about 770-780 mV stable (Igor's Lab).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -1596,6 +1879,16 @@
    ],
    "src": [
     {
+     "T": "RX 9070 keeps 93% of its performance at 171 W (-30% power, undervolt).",
+     "S": "Club386",
+     "U": "https://www.club386.com/amd-radeon-rx-9070-maintains-93-of-its-performance-at-171w/"
+    },
+    {
+     "T": "Radeon RX 9070 undervolting: -100 mV, -30% power, still over 2.4 GHz.",
+     "S": "Notebookcheck",
+     "U": "https://www.notebookcheck.net/Radeon-RX-9070-undervolting-yields-surprising-performance-still-beats-RTX-4070-Ti-Super.977181.0.html"
+    },
+    {
      "T": "A Red Devil RX 9070 XT gained about 10% FPS with -170 mV and a 110% power target (premium card; most stop well before).",
      "S": "der8auer via Tom's Hardware",
      "U": "https://www.tomshardware.com/pc-components/gpus/undervolted-rx-9070-xt-beats-rtx-5080-rx-9070-and-9070-xt-models-with-heavy-coolers-have-massive-oc-headroom"
@@ -1629,7 +1922,11 @@
      "S": "TechPowerUp forum",
      "U": "https://www.techpowerup.com/forums/goto/post?id=5523039"
     }
-   ]
+   ],
+   "pl": {
+    "min": -30,
+    "max": 10
+   }
   },
   {
    "id": "rx9060xt",
@@ -1639,10 +1936,12 @@
     "RX\\s*9060"
    ],
    "notes": [
+    "Power slider -30% to +10%. Owner result: voltage offset -40 mV, clock offset +200 MHz, power +10% = about 3.46 GHz at 199 W.",
+    "Efficiency result: -90 mV and -30% power cut draw to about 122 W for ~6% lower score.",
     "Smaller chip: start with -50 mV and test before going lower.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -1672,6 +1971,16 @@
    "stock": "160 W reference board power, 3130 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "RX 9060 XT pushed to almost 3.5 GHz below 200 W (-40 mV, +200 MHz, +10% power).",
+     "S": "Tom's Hardware",
+     "U": "https://www.tomshardware.com/pc-components/gpus/amd-rx-9060-xt-overclock-potential-revealed-pushed-to-almost-3-5-ghz-with-less-than-200w"
+    },
+    {
+     "T": "XFX Swift RX 9060 XT OC: power limit can be raised by 10%.",
+     "S": "The FPS Review",
+     "U": "https://www.thefpsreview.com/2025/06/04/xfx-swift-amd-radeon-rx-9060-xt-oc-gaming-edition-16gb-video-card-review/5"
+    },
+    {
      "T": "A Red Devil RX 9070 XT gained about 10% FPS with -170 mV and a 110% power target (premium card; most stop well before).",
      "S": "der8auer via Tom's Hardware",
      "U": "https://www.tomshardware.com/pc-components/gpus/undervolted-rx-9070-xt-beats-rtx-5080-rx-9070-and-9070-xt-models-with-heavy-coolers-have-massive-oc-headroom"
@@ -1691,7 +2000,11 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "pl": {
+    "min": -30,
+    "max": 10
+   }
   },
   {
    "id": "rx7900xtx",
@@ -1702,11 +2015,14 @@
    ],
    "stock": "355 W reference board power; ~1150 mV max voltage.",
    "notes": [
+    "BIOS: power slider -10% to +15% (ASRock, XFX). GearShift keeps its suggestions under the maximum.",
+    "Owner settings: 1060-1065 mV, max clock 2900-3050 MHz, VRAM 2700 MHz (standard timings), power +15%. Some cards run cooler and faster with power left at 0% and only the undervolt.",
+    "Test 15 minutes per step: +10 mV after a crash, -15 mV while stable.",
     "Daily-stable owner settings cluster at 1065-1100 mV with +15% power.",
     "Some games (Horizon Zero Dawn) need +30-40 mV more than others.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -1741,6 +2057,21 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 7900 XTX reference overclock results (1065 mV, +15%, VRAM 2700).",
+     "S": "Reddit r/Amd",
+     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j2nbcpf/?context=3"
+    },
+    {
+     "T": "AMD GPUs guide: undervolt step method.",
+     "S": "Reddit r/overclocking",
+     "U": "https://cal1.lr.ggtyler.dev/r/overclocking/comments/1kpkqn3/amd_gpus_guide_fixes"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -1774,7 +2105,11 @@
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/goto/post?id=5220395"
     }
-   ]
+   ],
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "rx7900xt",
@@ -1785,10 +2120,12 @@
    ],
    "stock": "315 W reference board power.",
    "notes": [
+    "BIOS: power slider -10% to +15% (Sapphire). GearShift keeps its suggestions under the maximum.",
+    "Stock max voltage is about 1100 mV; owners run 1050 mV and see 2900-3000 MHz in games.",
     "1075 mV stable cut peak power from about 310 W to 260 W in Helldivers 2 (Evetech).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -1817,6 +2154,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -1836,7 +2178,11 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "rx7800xt",
@@ -1846,10 +2192,13 @@
     "RX\\s*7800"
    ],
    "notes": [
+    "BIOS: power slider -10% to +15% (Sapphire, PowerColor). GearShift keeps its suggestions under the maximum.",
+    "Max voltage 1075-1100 mV holds on most cards; 1050 mV was unstable on some samples. Test each step.",
+    "Techtesters: undervolted Gigabyte Gaming OC ran about 202 W at ~2220 MHz, close to RTX 4070 performance.",
     "Memory overclock helps this card more than core clock: try VRAM 2600 MHz.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -1885,6 +2234,21 @@
    "stock": "263 W reference board power, 2430 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 7800 XT undervolt: about 202 W, RTX 4070-level performance; power limit floor 90% (-10%).",
+     "S": "PC Gamer (Techtesters)",
+     "U": "https://pcgamer.com/the-rx-7800-xt-is-an-undervolting-champ-matches-the-rtx-4070-in-games-for-much-lower-power-demands-than-normal"
+    },
+    {
+     "T": "Owner results: 1050 mV unstable, 1075 mV benchmark-stable but failed longer tests.",
+     "S": "TechPowerUp forum",
+     "U": "https://www.techpowerup.com/forums/goto/post?id=5186023"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -1918,7 +2282,11 @@
      "S": "HotHardware (Techtesters)",
      "U": "https://hothardware.com/news/undervolted-amd-radeon-rx-7800-xt-impresses"
     }
-   ]
+   ],
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "rx6800xt",
@@ -1929,11 +2297,12 @@
    ],
    "stock": "300 W board power; 1.15 V max voltage.",
    "notes": [
+    "BIOS: power slider -6% to +15% (Sapphire). GearShift keeps its suggestions under the maximum.",
     "ComputerBase: max voltage 1.15 V -> 1.025 V stable, about 45 W less and slightly higher FPS.",
     "Core overclocked +209 MHz in the same test (up to 2525 MHz in games).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -1962,11 +2331,16 @@
     [
      "Power limit",
      "0%",
-     "-10% to max slider",
+     "-6% to max slider",
      "Hotspot above 100 C"
     ]
    ],
    "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
     {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
@@ -1996,7 +2370,11 @@
      "S": "Igor's Lab community",
      "U": "https://www.igorslab.de/community/threads/uv-oc-rx-6800-6800xt-6900-xt.4125/post-105847"
     }
-   ]
+   ],
+   "pl": {
+    "min": -6,
+    "max": 15
+   }
   },
   {
    "id": "rx6800",
@@ -2007,10 +2385,12 @@
    ],
    "stock": "250 W board power; 1.025 V max voltage.",
    "notes": [
+    "BIOS: power slider -8% to +10% (Sapphire, ASRock). GearShift keeps its suggestions under the maximum.",
+    "Some drivers keep showing 1025 mV under load even when less is set: check the overlay voltage after applying.",
     "Adrenalin lets the RX 6800 go down to about 0.79 V; it already runs low voltage at stock.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2045,6 +2425,21 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 6800 overclocking: voltage capped at 1025 mV in the driver, power limit +15% max.",
+     "S": "Legit Reviews",
+     "U": "https://www.legitreviews.com/amd-radeon-rx-6800-graphics-card-overclocking_224961"
+    },
+    {
+     "T": "Big Navi undervolting guide: RX 6800 fine at 975 mV, sensible max 1075 mV.",
+     "S": "Igor's Lab",
+     "U": "https://igorslab.de/en/the-great-uv-guide-undervolting-and-saving-with-big-navi-and-the-morepower-tool-practice/3"
+    },
+    {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
      "U": "https://www.computerbase.de/2020-11/amd-radeon-rx-6800-xt-oc-uv/"
@@ -2073,7 +2468,11 @@
      "S": "Igor's Lab community",
      "U": "https://www.igorslab.de/community/goto/post?id=171716"
     }
-   ]
+   ],
+   "pl": {
+    "min": -8,
+    "max": 10
+   }
   },
   {
    "id": "rx69x0",
@@ -2083,10 +2482,13 @@
     "RX\\s*69[05]0"
    ],
    "notes": [
+    "BIOS: power slider -10% to +15% (PowerColor, XFX (6900 XT); MSI +12%; RX 6950 XT PowerColor -10% to +20%). GearShift keeps its suggestions under the maximum.",
+    "RX 6950 XT boards run 325-335 W stock; to gain from a clock offset the power slider has to go to its maximum.",
+    "Slider limits come from the card BIOS; going past them needs MorePowerTool (advanced, at your own risk).",
     "Owners commonly run about 1050 mV daily.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -2116,6 +2518,16 @@
    "stock": "335 W reference board power, 2310 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 6950 XT reference: overclocking needed the maximum power limit to show gains.",
+     "S": "TechPowerUp",
+     "U": "https://techpowerup.com/review/amd-radeon-rx-6950-xt-reference-design/37.html"
+    },
+    {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
      "U": "https://www.computerbase.de/2020-11/amd-radeon-rx-6800-xt-oc-uv/"
@@ -2130,7 +2542,11 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "rx67x0",
@@ -2141,11 +2557,13 @@
    ],
    "stock": "1.2 V max voltage at stock.",
    "notes": [
+    "Usable max voltage is about 1100-1135 mV depending on the chip; start at 1100 mV and add 5 mV after a crash.",
+    "Power slider +15% is the usual daily setting; moving it left can make frame rates uneven.",
     "Some cards barely take -25 mV: go in 10 mV steps.",
     "Low-load moments (menus, video) can crash an undervolt that games pass.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2180,6 +2598,11 @@
    ],
    "src": [
     {
+     "T": "RX 6700/6750 XT owners: 1100-1135 mV usable range, about 100 MHz lower max clock.",
+     "S": "TechPowerUp forum",
+     "U": "https://www.techpowerup.com/forums/threads/radeon-rx-6700-6700-xt-6750-xt-users-club.303515/page-31"
+    },
+    {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
      "U": "https://www.computerbase.de/2020-11/amd-radeon-rx-6800-xt-oc-uv/"
@@ -2213,10 +2636,12 @@
    ],
    "stock": "Stock top point about 2054 MHz @ 1173 mV.",
    "notes": [
+    "BIOS: power slider -50% to +50% (PowerColor, Sapphire, Asus, Gigabyte, AMD). GearShift keeps its suggestions under the maximum.",
+    "Reference cards ran up to 1.2 V; partner cards use about 1050 mV with no loss. Going lower than ~1 V saved nothing measurable in one test, and below 750 mV gets unstable.",
     "1100 mV at about 2060 MHz is a common stable owner setting.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -2245,6 +2670,31 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 5700 XT BIOS dumps: power adjustment -50% to +50%, total limit 180-220 W by board.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/250786/250786"
+    },
+    {
+     "T": "MSI RX 5700 XT Evoke OC review: power limit 120%.",
+     "S": "bit-tech",
+     "U": "https://bit-tech.net/reviews/tech/graphics/msi-radeon-rx-5700-xt-evoke-oc-review/11/"
+    },
+    {
+     "T": "RX 5700 series overclocking: power limit +50 on the 5700 XT, +20 on the 5700.",
+     "S": "The FPS Review",
+     "U": "https://www.thefpsreview.com/2019/08/21/amd-radeon-rx-5700-series-overclocking/6"
+    },
+    {
+     "T": "RX 5700/5700 XT more efficient and quieter with MorePowerTool: 1050 mV as partner cards use.",
+     "S": "Igor's Lab",
+     "U": "https://igorslab.de/en/making-the-radeon-rx-5700-and-rx-5700-xt-more-energy-efficient-and-significantly-quieter-with-the-morepowertool-tutorial/2"
+    },
+    {
      "T": "Overclocking the RX 5700 XT gains nothing unless the power limit is raised to the max first.",
      "S": "TechPowerUp review",
      "U": "https://techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
@@ -2254,7 +2704,11 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "pl": {
+    "min": -50,
+    "max": 50
+   }
   },
   {
    "id": "rtx5090",
@@ -2265,10 +2719,14 @@
    ],
    "stock": "575 W board power.",
    "notes": [
+    "BIOS: 600 W stock; power limit 67% to 100%. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Common baseline: about 2827 MHz at 0.895 V with the power limit at 100%.",
+    "A 70% power target drew about 400 W for ~95% of stock FPS; a 2.5 GHz @ 0.900 V curve cut board power ~30% for ~6% less FPS in one game.",
+    "Undervolt stability differs per game on this card: test your heaviest games, not just one benchmark.",
     "Undervolting matters most here: it also lowers 12V-2x6 connector current.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2303,6 +2761,21 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 5090 undervolt data: 70% power target ~402 W at 95% of default FPS; curve tests.",
+     "S": "Reddit r/hardware",
+     "U": "https://axebps-redlib.hf.space/r/hardware/comments/1in6ad7/rtx_5090_undervolt_data"
+    },
+    {
+     "T": "RTX 5090 owners need a separate undervolt per game for full stability.",
+     "S": "GameGPU",
+     "U": "https://en.gamegpu.com/news/zhelezo/vladeltsam-geforce-rtx-5090-prikhoditsya-podbirat-otdelnyj-andervolt-dlya-kazhdoj-igry"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
@@ -2330,7 +2803,14 @@
      "S": "TechFuel HQ dataset",
      "U": "https://techfuelhq.com/articles/gpu-undervolt-settings-database/"
     }
-   ]
+   ],
+   "plText": "67% to 100% in Afterburner (stock 600 W; raising it is locked on this card)",
+   "plNv": {
+    "w": 600,
+    "min": 67,
+    "maxLo": 100,
+    "maxHi": 100
+   }
   },
   {
    "id": "rtx5080",
@@ -2341,10 +2821,13 @@
    ],
    "stock": "360 W board power.",
    "notes": [
+    "BIOS: 360 W stock; power limit 69% to 111-125% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner result: 950 mV at 2750 MHz with a 90% power limit, about 50 W less at the same FPS.",
+    "The card often boosts 80-100 MHz below the curve point you set: check the real clock in the overlay.",
     "Owners report about 2700-2800 MHz at about 0.90-0.92 V with tens of watts saved.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2379,6 +2862,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
@@ -2406,7 +2894,14 @@
      "S": "TechFuel HQ dataset",
      "U": "https://techfuelhq.com/articles/gpu-undervolt-settings-database/"
     }
-   ]
+   ],
+   "plText": "69% to 111-125% by board in Afterburner (stock 360 W)",
+   "plNv": {
+    "w": 360,
+    "min": 69,
+    "maxLo": 111,
+    "maxHi": 125
+   }
   },
   {
    "id": "rtx5070ti",
@@ -2417,11 +2912,14 @@
    ],
    "stock": "300 W board power.",
    "notes": [
+    "BIOS: 300 W stock; power limit 83% to 110-117% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner results: about 900-935 mV at 2850-2950 MHz with memory +1500 MHz, about 50 W less and up to 4% faster.",
+    "Gigabyte Aero owner: stock 1035 mV/2842 MHz; 885 mV held stock clock, 825 mV/2700 MHz for maximum savings.",
     "Undervolt measured about +4% FPS with 50-70 W less (Esports Tales).",
     "Afterburner currently caps memory at +2000 MHz.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2455,6 +2953,11 @@
     ]
    ],
    "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
     {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
@@ -2495,7 +2998,14 @@
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
     }
-   ]
+   ],
+   "plText": "83% to 110-117% by board in Afterburner (stock 300 W)",
+   "plNv": {
+    "w": 300,
+    "min": 83,
+    "maxLo": 110,
+    "maxHi": 117
+   }
   },
   {
    "id": "rtx4090",
@@ -2506,11 +3016,14 @@
    ],
    "stock": "450 W board power; ~1.05 V max.",
    "notes": [
+    "BIOS: 450 W stock; power limit 33% to 120-133% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Most owners settle on about 0.950 V at ~2745 MHz (some 0.850 V at 2700 MHz) with the power limit at 100%: around 340-370 W with near-stock FPS.",
+    "Stock limit is 450 W, but games rarely pass ~350 W after an undervolt; raising the power limit adds little.",
     "0.95 V at stock boost (about 2745 MHz) is the classic sweet spot.",
     "Power limit 70-80% is a simple alternative: little FPS lost.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2544,6 +3057,16 @@
     ]
    ],
    "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "Undervolted RTX 4090: about 33% less power for under 6% lower performance.",
+     "S": "HotHardware",
+     "U": "https://hothardware.com/news/undervolted-rtx-4090-benchmarked-impressive-results"
+    },
     {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
@@ -2584,7 +3107,14 @@
      "S": "Digital Trends",
      "U": "https://digitaltrends.com/computing/nvidia-rtx-4090-performance-after-undervolting"
     }
-   ]
+   ],
+   "plText": "33% to 120-133% by board in Afterburner (stock 450 W)",
+   "plNv": {
+    "w": 450,
+    "min": 33,
+    "maxLo": 120,
+    "maxHi": 133
+   }
   },
   {
    "id": "rtx4080",
@@ -2594,10 +3124,12 @@
     "RTX\\s*4080"
    ],
    "notes": [
+    "BIOS: 320 W stock; power limit 47% to 100-131% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Same chip family as the 4080 Super: 0.950 V at about 2700-2760 MHz is a common start; Founders Edition power limit tops out at about 110%.",
     "2760 MHz at 950 mV is a widely used starting point (4080 Super).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -2627,6 +3159,11 @@
    "stock": "320 W reference board power, 2550 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
      "U": "https://www.hardware.com.br/noticias/teste-revela-como-undervolting-reduz-consideravelmente-consumo-rtx-4090-sem-sacrificar-demais-o-desempenho/"
@@ -2646,7 +3183,14 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "plText": "47% to 100-131% by board in Afterburner (stock 320 W)",
+   "plNv": {
+    "w": 320,
+    "min": 47,
+    "maxLo": 100,
+    "maxHi": 131
+   }
   },
   {
    "id": "rtx4070",
@@ -2656,10 +3200,12 @@
     "RTX\\s*4070(?!\\s*Ti)"
    ],
    "notes": [
+    "BIOS: 200 W stock; power limit 50% to 100-149% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "2805 MHz at 1.000 V: stock performance with 5-15% less power. 2610 MHz at 0.910 V: about 25% less power for 95% of the performance.",
     "Near stock boost at about 925 mV, much cooler (owner reports).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2694,6 +3240,16 @@
    ],
    "stock": "220 W reference board power, 2475 MHz boost (partner cards often run higher).",
    "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 4070 undervolt results: 2805 MHz @ 1.0 V and 2610 MHz @ 0.91 V.",
+     "S": "TechPowerUp forum",
+     "U": "https://techpowerup.com/forums/goto/post?id=5068430"
+    },
     {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
@@ -2740,7 +3296,14 @@
      "S": "ComputerBase forum",
      "U": "https://www.computerbase.de/forum/threads/4070-super-sobald-curve-editor-spannung-unter-last-immer-0-925v.2248925/"
     }
-   ]
+   ],
+   "plText": "50% to 100-149% by board in Afterburner (stock 200 W)",
+   "plNv": {
+    "w": 200,
+    "min": 50,
+    "maxLo": 100,
+    "maxHi": 149
+   }
   },
   {
    "id": "rtx3080",
@@ -2751,11 +3314,13 @@
    ],
    "stock": "320-350 W board power.",
    "notes": [
+    "BIOS: 320 W stock; power limit 31% to 100-110% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Common daily undervolt: 1900 MHz at 0.875 V, about the same score as stock at up to 150 W less. Memory +500 to +1000 MHz can recover the last few %.",
     "0.85 V @ 1900-1920 MHz is the classic setting: faster than stock in 3DMark, far cooler.",
     "Memory past +250 MHz can lower FPS on some 3080s: always compare.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2789,6 +3354,11 @@
     ]
    ],
    "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
     {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
@@ -2835,7 +3405,14 @@
      "S": "Igor's Lab community",
      "U": "https://www.igorslab.de/community/goto/post?id=136084"
     }
-   ]
+   ],
+   "plText": "31% to 100-110% by board in Afterburner (stock 320 W)",
+   "plNv": {
+    "w": 320,
+    "min": 31,
+    "maxLo": 100,
+    "maxHi": 110
+   }
   },
   {
    "id": "rtx3070",
@@ -2845,10 +3422,13 @@
     "RTX\\s*3070"
    ],
    "notes": [
+    "BIOS: 240 W stock; power limit 36% to 100-112% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Founders Edition owner: 1905 MHz at 0.900 V, about 180-190 W instead of 240 W.",
+    "0.875 V holds about 1860-1900 MHz on most cards, 80-100 W less and much quieter. Founders-style cards with one power connector may stop at a 109% power limit.",
     "1850-1900 MHz at 0.85 V with +1000 memory: ~90 W less at load (owner reports).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2884,6 +3464,11 @@
    "stock": "290 W reference board power, 1770 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/threads/rtx-3080-undervolt-0-85v-1920mhz-results.274877"
@@ -2911,7 +3496,14 @@
      "S": "Igor's Lab community",
      "U": "https://www.igorslab.de/community/goto/post?id=136084"
     }
-   ]
+   ],
+   "plText": "36% to 100-112% by board in Afterburner (stock 240 W)",
+   "plNv": {
+    "w": 240,
+    "min": 36,
+    "maxLo": 100,
+    "maxHi": 112
+   }
   },
   {
    "id": "rtx3090",
@@ -2921,10 +3513,12 @@
     "RTX\\s*3090"
    ],
    "notes": [
+    "BIOS: 390 W stock; power limit 26% to 100-137% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Review result: 0.850 V at 1850 MHz and 0.806 V at 1800 MHz performed within margin of error of each other; ~1800 MHz is the efficiency sweet spot. 0.900 V at 1800 MHz is a conservative daily.",
     "Even at 0.85 V some UE4 games hit the 350 W power limit: memory on the back of the card runs very hot.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -2960,6 +3554,21 @@
    "stock": "450 W reference board power, 1860 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "Zotac RTX 3090 Trinity undervolt test (850 mV / 1850 MHz, 806 mV / 1800 MHz).",
+     "S": "Wccftech",
+     "U": "https://wccftech.com/review/zotac-geforce-rtx-3090-trinity-lighter-and-brighter-than-founders/10/"
+    },
+    {
+     "T": "3090 undervolting owners thread.",
+     "S": "Overclockers UK",
+     "U": "https://forums.overclockers.co.uk/threads/3090-undervolting.18923538/page-2"
+    },
+    {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/threads/rtx-3080-undervolt-0-85v-1920mhz-results.274877"
@@ -2993,7 +3602,14 @@
      "S": "Tom's Hardware Italia forum",
      "U": "https://forum.tomshw.it/threads/undervolt-rtx-ampere-ada-lovelace.842772/post-9101219"
     }
-   ]
+   ],
+   "plText": "26% to 100-137% by board in Afterburner (stock 390 W)",
+   "plNv": {
+    "w": 390,
+    "min": 26,
+    "maxLo": 100,
+    "maxHi": 137
+   }
   },
   {
    "id": "rtx2070s",
@@ -3003,10 +3619,12 @@
     "RTX\\s*2070\\s*Super"
    ],
    "notes": [
+    "BIOS: 235 W stock; power limit 53% to 106%. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "0.900 V at about 1935-1965 MHz is a common undervolt; the clock jumps one 15 MHz step when re-applied, which is normal.",
     "About 1950 MHz at 0.900 V (stock 1.05 V).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -3036,6 +3654,11 @@
    "stock": "215 W reference board power, 1770 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -3050,7 +3673,14 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "plText": "53% to 106% in Afterburner (stock 235 W)",
+   "plNv": {
+    "w": 235,
+    "min": 53,
+    "maxLo": 106,
+    "maxHi": 106
+   }
   },
   {
    "id": "gtx1660s",
@@ -3060,10 +3690,13 @@
     "GTX\\s*1660\\s*Super"
    ],
    "notes": [
+    "BIOS: 125 W stock; power limit 56% to 108-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner result: 1935 MHz at 0.825 V after small adjustments.",
+    "Lowering the power limit to about 82-90% kept scores almost the same with lower temperatures.",
     "+105 core / +725 memory was KitGuru's best; +800 memory locked up.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-02",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -3093,6 +3726,11 @@
    "stock": "125 W reference board power, 1785 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1660 Super best result: +105 MHz core, +725 MHz memory; +750 artifacted, +800 locked up.",
      "S": "KitGuru",
      "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/gigabyte-gtx-1660-super-gaming-oc-6g-review/20"
@@ -3107,7 +3745,14 @@
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
-   ]
+   ],
+   "plText": "56% to 108-120% by board in Afterburner (stock 125 W)",
+   "plNv": {
+    "w": 125,
+    "min": 56,
+    "maxLo": 108,
+    "maxHi": 120
+   }
   },
   {
    "id": "gtx1080",
@@ -3117,10 +3762,12 @@
     "GTX\\s*1080"
    ],
    "notes": [
+    "BIOS: 240 W stock; power limit 38% to 121%. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner results: 1905 MHz at 0.900 V, or 1800 MHz at 0.800 V for maximum savings.",
     "+200 core / +500 memory reported on Founders cards (about 2100 MHz).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Owner-proven undervolt",
@@ -3156,6 +3803,11 @@
    "stock": "250 W reference board power, 1582 MHz boost (partner cards often run higher).",
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -3185,7 +3837,14 @@
      "S": "PCGH forum",
      "U": "https://extreme.pcgameshardware.de/threads/gtx-1070-ti-undervolting-oc-anfaenger-hat-fragen.517980/"
     }
-   ]
+   ],
+   "plText": "38% to 121% in Afterburner (stock 240 W)",
+   "plNv": {
+    "w": 240,
+    "min": 38,
+    "maxLo": 121,
+    "maxHi": 121
+   }
   },
   {
    "id": "arcb580",
@@ -3196,9 +3855,18 @@
    ],
    "stock": "190 W total board power (B580).",
    "notes": [
+    "Owner setting: Voltage Limit 0, Power Limit 114%, Frequency Offset +175 (about 3.5 GHz). Raising the voltage limit crashed several cards: leave it at 0.",
+    "Battlemage supports memory overclocking (Alchemist did not); voltage and power together add only about 4%.",
     "TechPowerUp: full OC about +7% (44.5 -> 47.7 FPS)."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-15",
+   "src": [
+    {
+     "T": "Intel Arc B580 overclocking: voltage increases can crash the card; about 4% gain.",
+     "S": "TechPowerUp",
+     "U": "https://techpowerup.com/review/intel-arc-b580/40.html"
+    }
+   ]
   },
   {
    "id": "arca770",
@@ -3209,9 +3877,18 @@
    ],
    "stock": "225 W (A770), power limit up to 228 W.",
    "notes": [
+    "Common setting: Performance Boost 35, Voltage Offset 160, Power Limit 228 W = about 2800 MHz at 1.2 V. Past ~180 the voltage offset does nothing more (1.20 V cap).",
     "KitGuru: +10% Time Spy with max power, +55 mV, boost 16."
    ],
-   "checked": "2026-11-02"
+   "checked": "2026-11-15",
+   "plText": "190 W stock, up to 228 W",
+   "src": [
+    {
+     "T": "Intel Arc graphics overclocking 101 (A770 Limited Edition).",
+     "S": "Intel",
+     "U": "https://game.intel.com/stories/intel-arc-graphics-overclocking-101/"
+    }
+   ]
   },
   {
    "id": "rx7700xt",
@@ -3222,6 +3899,8 @@
    ],
    "stock": "245 W reference board power, 2544 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -10% to +15% (XFX, Asus). GearShift keeps its suggestions under the maximum.",
+    "The slider guides AMD's clock algorithm more than it caps power: use the voltage for real savings.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3252,6 +3931,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "Sapphire Pulse RX 7700 XT: power slider only allows -6%.",
+     "S": "TechPowerUp forum",
+     "U": "https://techpowerup.com/forums/threads/rx-7700-xt-undervolting-power-management-and-adrenalin-settings.317023/unread"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -3272,7 +3961,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "rx7600",
@@ -3283,6 +3976,8 @@
    ],
    "stock": "165 W reference board power, 2655 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -6% to +12% (PowerColor, Sapphire). GearShift keeps its suggestions under the maximum.",
+    "Most RX 7600 cards undervolt to about 975-1025 mV at peak clocks; instability usually starts around 975-1000 mV.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3313,6 +4008,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RX 7600 XT undervolting: unstable around 975-1000 mV.",
+     "S": "Guru3D",
+     "U": "https://www.guru3d.com/review/asus-tuf-radeon-rx-7600-xt-gaming-oc-16gb/page-29/"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -3333,7 +4038,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -6,
+    "max": 12
+   }
   },
   {
    "id": "rx6600xt",
@@ -3344,6 +4053,7 @@
    ],
    "stock": "160 W reference board power, 2589 MHz boost (partner cards often run higher).",
    "notes": [
+    "Raise the power slider first: without it, clock offsets give no gain (or even lower FPS).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3374,6 +4084,11 @@
    ],
    "src": [
     {
+     "T": "RX 6600 needs a higher power limit or overclocking shows no gain or negative scaling.",
+     "S": "TechPowerUp",
+     "U": "https://techpowerup.com/review/gigabyte-radeon-rx-6600-eagle/38.html"
+    },
+    {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
      "U": "https://www.computerbase.de/2020-11/amd-radeon-rx-6800-xt-oc-uv/"
@@ -3389,7 +4104,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx6600",
@@ -3400,6 +4115,7 @@
    ],
    "stock": "132 W reference board power, 2491 MHz boost (partner cards often run higher).",
    "notes": [
+    "Raise the power slider first: without it, clock offsets give no gain (or even lower FPS).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3430,6 +4146,11 @@
    ],
    "src": [
     {
+     "T": "RX 6600 needs a higher power limit or overclocking shows no gain or negative scaling.",
+     "S": "TechPowerUp",
+     "U": "https://techpowerup.com/review/gigabyte-radeon-rx-6600-eagle/38.html"
+    },
+    {
      "T": "RX 6800 XT max voltage lowered from 1.15 V to 1.025 V: about 45 W less and slightly higher FPS; the core also overclocked by 209 MHz.",
      "S": "ComputerBase",
      "U": "https://www.computerbase.de/2020-11/amd-radeon-rx-6800-xt-oc-uv/"
@@ -3445,7 +4166,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rtx5070",
@@ -3456,6 +4177,8 @@
    ],
    "stock": "250 W reference board power, 2512 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 250 W stock; power limit 70% to 100-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Start with the power limit at 80-85% for a quick efficiency win, then undervolt on the curve (900-950 mV).",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3486,14 +4209,24 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 5070 power limit adjustable 175-300 W (-30% to +20%) on Asus Prime; undervolt and cooling tests.",
+     "S": "HWCooling",
+     "U": "https://www.hwcooling.net/en/tweaking-geforce-rtx-5070-overclocking-undervolt-and-cooling/3/"
+    },
+    {
+     "T": "MSI: start the power limit around 80-85%; the lowest value varies per card.",
+     "S": "MSI",
+     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
-    },
-    {
-     "T": "Simplest route: lower the power limit; best result: flatten the voltage/frequency curve.",
-     "S": "MSI",
-     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2"
     },
     {
      "T": "RTX 50 tuners often hit a wall around +150 MHz; +165 MHz crashed sooner or later.",
@@ -3506,7 +4239,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "70% to 100-120% by board in Afterburner (stock 250 W)",
+   "plNv": {
+    "w": 250,
+    "min": 70,
+    "maxLo": 100,
+    "maxHi": 120
+   }
   },
   {
    "id": "rtx4070tis",
@@ -3517,6 +4257,8 @@
    ],
    "stock": "285 W reference board power, 2610 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 285 W stock; power limit 35% to 100-110% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner result: 2625-2670 MHz at 0.930-0.950 V; 0.920 V crashed one game, so 0.930-0.950 V is near the edge for many cards.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3547,6 +4289,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
      "U": "https://www.hardware.com.br/noticias/teste-revela-como-undervolting-reduz-consideravelmente-consumo-rtx-4090-sem-sacrificar-demais-o-desempenho/"
@@ -3567,7 +4314,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "35% to 100-110% by board in Afterburner (stock 285 W)",
+   "plNv": {
+    "w": 285,
+    "min": 35,
+    "maxLo": 100,
+    "maxHi": 110
+   }
   },
   {
    "id": "rtx4070ti",
@@ -3578,6 +4332,8 @@
    ],
    "stock": "285 W reference board power, 2610 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 285 W stock; power limit 35% to 100-116% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owners report 950-1000 mV at about 2700-2750 MHz; test each step, results differ a lot per chip.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3614,6 +4370,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "Undervolting the Yeston GeForce RTX 4070 Ti: performance, power and noise.",
+     "S": "Guru3D",
+     "U": "https://www.guru3d.com/review/undervolting-the-yeston-geforce-rtx-4070-ti/page-19/"
+    },
+    {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
      "U": "https://www.hardware.com.br/noticias/teste-revela-como-undervolting-reduz-consideravelmente-consumo-rtx-4090-sem-sacrificar-demais-o-desempenho/"
@@ -3634,7 +4400,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "proven": [
     {
      "C": "1.050 / 1.000 / 0.950 V steps",
@@ -3642,7 +4408,14 @@
      "S": "Guru3D",
      "U": "https://www.guru3d.com/review/undervolting-the-yeston-geforce-rtx-4070-ti/page-19/"
     }
-   ]
+   ],
+   "plText": "35% to 100-116% by board in Afterburner (stock 285 W)",
+   "plNv": {
+    "w": 285,
+    "min": 35,
+    "maxLo": 100,
+    "maxHi": 116
+   }
   },
   {
    "id": "rtx4060ti",
@@ -3653,6 +4426,8 @@
    ],
    "stock": "160 W reference board power, 2535 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 160 W stock; power limit 62% to 110-135% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner daily settings: 2715 MHz at 0.950 V or 2400 MHz at 0.860 V (lowest it runs), capped near 125 W.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3683,6 +4458,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 4060 Ti undervolt owner settings.",
+     "S": "TechPowerUp forum",
+     "U": "https://www.techpowerup.com/forums/goto/post?id=5287947"
+    },
+    {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
      "U": "https://www.hardware.com.br/noticias/teste-revela-como-undervolting-reduz-consideravelmente-consumo-rtx-4090-sem-sacrificar-demais-o-desempenho/"
@@ -3703,7 +4488,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "62% to 110-135% by board in Afterburner (stock 160 W)",
+   "plNv": {
+    "w": 160,
+    "min": 62,
+    "maxLo": 110,
+    "maxHi": 135
+   }
   },
   {
    "id": "rtx4060",
@@ -3714,6 +4506,8 @@
    ],
    "stock": "115 W reference board power, 2460 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 115 W stock; power limit 78% to 100-113% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Start at about 2650 MHz on the 0.925 V curve point. Igor's Lab measured up to 132 W in games on a 115 W card: a 92% limit gets close to the real 115 W.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3744,6 +4538,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 4060 tested with a real 115 W limit: games drew up to 132 W at stock.",
+     "S": "Igor's Lab",
+     "U": "https://www.igorslab.de/en/nvidia-geforce-rtx-4060-8-gb-mit-echtem-115-watt-limit-getestet-ende-der-pracht/"
+    },
+    {
      "T": "RTX 4090 from 1.0 V to 0.95 V: 323 W down to 289 W for about 1% less performance.",
      "S": "QuasarZone via Hardware.com.br",
      "U": "https://www.hardware.com.br/noticias/teste-revela-como-undervolting-reduz-consideravelmente-consumo-rtx-4090-sem-sacrificar-demais-o-desempenho/"
@@ -3764,7 +4568,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "78% to 100-113% by board in Afterburner (stock 115 W)",
+   "plNv": {
+    "w": 115,
+    "min": 78,
+    "maxLo": 100,
+    "maxHi": 113
+   }
   },
   {
    "id": "rtx3060ti",
@@ -3775,6 +4586,9 @@
    ],
    "stock": "200 W reference board power, 1665 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 200 W stock; power limit 50% to 100-108% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Stable points cluster at 0.900-0.950 V for about 1900-1920 MHz; 0.850 V is aggressive on this card.",
+    "Simpler route: +150 MHz core with a 75-90% power limit.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3811,6 +4625,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 3060 Ti stock vs undervolt (1920 MHz @ 0.9 V) vs overclock.",
+     "S": "TechPowerUp forum",
+     "U": "https://www.techpowerup.com/forums/threads/rtx-3060ti-comparison-with-stock-undervolt-overclock-and-both-in-4-synthetic-benchmarks-and-2-games.276672"
+    },
+    {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/threads/rtx-3080-undervolt-0-85v-1920mhz-results.274877"
@@ -3831,7 +4655,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "proven": [
     {
      "C": "1815 MHz @ 0.850 V",
@@ -3845,7 +4669,14 @@
      "S": "SFF.Network",
      "U": "https://smallformfactor.net/news/msi-rtx-3060-ti-aero-itx-overclock-and-undervolt-benchmarks/"
     }
-   ]
+   ],
+   "plText": "50% to 100-108% by board in Afterburner (stock 200 W)",
+   "plNv": {
+    "w": 200,
+    "min": 50,
+    "maxLo": 100,
+    "maxHi": 108
+   }
   },
   {
    "id": "rtx3060",
@@ -3856,6 +4687,8 @@
    ],
    "stock": "170 W reference board power, 1777 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 170 W stock; power limit 59% to 100-124% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Reported undervolt: 1920 MHz at 0.900 V with about stock performance.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3892,6 +4725,16 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "GeForce RTX 3060 12 GB undervolt and overclock test.",
+     "S": "Noticias3D",
+     "U": "https://www.noticias3d.com/noticia/95253/geforce-rtx-3060-12-gb-prueba-undervolt-overclock.html"
+    },
+    {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/threads/rtx-3080-undervolt-0-85v-1920mhz-results.274877"
@@ -3912,7 +4755,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "proven": [
     {
      "C": "1920 MHz @ 0.900 V, memory +1150",
@@ -3926,7 +4769,14 @@
      "S": "Tom's Hardware Italia forum",
      "U": "https://forum.tomshw.it/goto/post?id=8160447"
     }
-   ]
+   ],
+   "plText": "59% to 100-124% by board in Afterburner (stock 170 W)",
+   "plNv": {
+    "w": 170,
+    "min": 59,
+    "maxLo": 100,
+    "maxHi": 124
+   }
   },
   {
    "id": "rtx2060",
@@ -3937,6 +4787,8 @@
    ],
    "stock": "160 W reference board power, 1680 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 160 W stock; power limit 78% to 100-125% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Most RTX 2060 cards cannot go below about 125 W: use the curve (around 0.925 V at 1850 MHz) instead of the power slider.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -3967,6 +4819,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -3982,7 +4839,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "78% to 100-125% by board in Afterburner (stock 160 W)",
+   "plNv": {
+    "w": 160,
+    "min": 78,
+    "maxLo": 100,
+    "maxHi": 125
+   }
   },
   {
    "id": "gtx1650",
@@ -3993,6 +4857,7 @@
    ],
    "stock": "75 W reference board power, 1665 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 75 W stock; power limit 60% to 100%. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4023,6 +4888,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1660 Super best result: +105 MHz core, +725 MHz memory; +750 artifacted, +800 locked up.",
      "S": "KitGuru",
      "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/gigabyte-gtx-1660-super-gaming-oc-6g-review/20"
@@ -4038,7 +4908,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "60% to 100% in Afterburner (stock 75 W; raising it is locked on this card)",
+   "plNv": {
+    "w": 75,
+    "min": 60,
+    "maxLo": 100,
+    "maxHi": 100
+   }
   },
   {
    "id": "gtx1060",
@@ -4049,6 +4926,7 @@
    ],
    "stock": "120 W reference board power, 1708 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 120 W stock; power limit 50% to 100-117% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4079,6 +4957,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -4089,7 +4972,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "50% to 100-117% by board in Afterburner (stock 120 W)",
+   "plNv": {
+    "w": 120,
+    "min": 50,
+    "maxLo": 100,
+    "maxHi": 117
+   }
   },
   {
    "id": "gtx970",
@@ -4100,6 +4990,7 @@
    ],
    "stock": "145 W reference board power, 1178 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 163 W stock; power limit 61% to 110-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4124,6 +5015,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Maxwell reviews reached about +200 MHz core on reference GTX 970/980 coolers, with the power limit raised.",
      "S": "AnandTech",
      "U": "https://www.anandtech.com/show/8526/nvidia-geforce-gtx-980-review"
@@ -4134,7 +5030,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "61% to 110-120% by board in Afterburner (stock 163 W)",
+   "plNv": {
+    "w": 163,
+    "min": 61,
+    "maxLo": 110,
+    "maxHi": 120
+   }
   },
   {
    "id": "gtx980",
@@ -4145,6 +5048,8 @@
    ],
    "stock": "165 W reference board power, 1216 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 180 W stock; power limit 67% to 112-125% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Maxwell has no curve editor in older tools: lower the voltage only through the BIOS or Afterburner's offset where allowed; one owner ran ~1405 MHz at 1.181 V instead of 1.281 V.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4169,6 +5074,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Maxwell reviews reached about +200 MHz core on reference GTX 970/980 coolers, with the power limit raised.",
      "S": "AnandTech",
      "U": "https://www.anandtech.com/show/8526/nvidia-geforce-gtx-980-review"
@@ -4179,7 +5089,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "67% to 112-125% by board in Afterburner (stock 180 W)",
+   "plNv": {
+    "w": 180,
+    "min": 67,
+    "maxLo": 112,
+    "maxHi": 125
+   }
   },
   {
    "id": "gtx980ti",
@@ -4190,6 +5107,8 @@
    ],
    "stock": "250 W reference board power, 1075 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 250 W stock; power limit 60% to 110-112% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Stock runs 1.03-1.20 V and is heavily power limited: about 1300-1400 MHz is sustainable; max out the power limit before raising clocks.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4214,6 +5133,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Maxwell reviews reached about +200 MHz core on reference GTX 970/980 coolers, with the power limit raised.",
      "S": "AnandTech",
      "U": "https://www.anandtech.com/show/8526/nvidia-geforce-gtx-980-review"
@@ -4224,7 +5148,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "60% to 110-112% by board in Afterburner (stock 250 W)",
+   "plNv": {
+    "w": 250,
+    "min": 60,
+    "maxLo": 110,
+    "maxHi": 112
+   }
   },
   {
    "id": "gtx1050",
@@ -4235,6 +5166,7 @@
    ],
    "stock": "75 W reference board power, 1455 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 70 W stock; power limit 75% to 100-107% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4265,6 +5197,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -4275,7 +5212,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "75% to 100-107% by board in Afterburner (stock 70 W)",
+   "plNv": {
+    "w": 70,
+    "min": 75,
+    "maxLo": 100,
+    "maxHi": 107
+   }
   },
   {
    "id": "gtx1050ti",
@@ -4337,6 +5281,7 @@
    ],
    "stock": "120 W reference board power, 1708 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 120 W stock; power limit 50% to 100-117% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4367,6 +5312,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -4377,7 +5327,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "50% to 100-117% by board in Afterburner (stock 120 W)",
+   "plNv": {
+    "w": 120,
+    "min": 50,
+    "maxLo": 100,
+    "maxHi": 117
+   }
   },
   {
    "id": "gtx1070",
@@ -4388,6 +5345,8 @@
    ],
    "stock": "150 W reference board power, 1683 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 151 W stock; power limit 50% to 111-127% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Stock runs 1800-1900 MHz at about 1.05 V; tuned cards hold 1850-1950 MHz at 0.900-0.950 V.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4418,6 +5377,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -4428,7 +5392,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "50% to 111-127% by board in Afterburner (stock 151 W)",
+   "plNv": {
+    "w": 151,
+    "min": 50,
+    "maxLo": 111,
+    "maxHi": 127
+   }
   },
   {
    "id": "gtx1070ti",
@@ -4439,6 +5410,7 @@
    ],
    "stock": "180 W reference board power, 1683 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 180 W stock; power limit 50% to 121-140% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4469,6 +5441,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1080 Founders Edition owners report +200 core and +500 memory (about 2100 MHz boost).",
      "S": "Hexus forum",
      "U": "https://forums.hexus.net/hexus-reviews/358724-evga-geforce-gtx-1080-win.html"
@@ -4479,7 +5456,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "50% to 121-140% by board in Afterburner (stock 180 W)",
+   "plNv": {
+    "w": 180,
+    "min": 50,
+    "maxLo": 121,
+    "maxHi": 140
+   }
   },
   {
    "id": "gtx1650s",
@@ -4490,6 +5474,7 @@
    ],
    "stock": "100 W reference board power, 1725 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 100 W stock; power limit 70% to 100-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4520,6 +5505,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1660 Super best result: +105 MHz core, +725 MHz memory; +750 artifacted, +800 locked up.",
      "S": "KitGuru",
      "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/gigabyte-gtx-1660-super-gaming-oc-6g-review/20"
@@ -4535,7 +5525,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "70% to 100-120% by board in Afterburner (stock 100 W)",
+   "plNv": {
+    "w": 100,
+    "min": 70,
+    "maxLo": 100,
+    "maxHi": 120
+   }
   },
   {
    "id": "gtx1660",
@@ -4546,6 +5543,7 @@
    ],
    "stock": "120 W reference board power, 1785 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 120 W stock; power limit 58% to 100-114% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4576,6 +5574,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1660 Super best result: +105 MHz core, +725 MHz memory; +750 artifacted, +800 locked up.",
      "S": "KitGuru",
      "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/gigabyte-gtx-1660-super-gaming-oc-6g-review/20"
@@ -4591,7 +5594,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "58% to 100-114% by board in Afterburner (stock 120 W)",
+   "plNv": {
+    "w": 120,
+    "min": 58,
+    "maxLo": 100,
+    "maxHi": 114
+   }
   },
   {
    "id": "gtx1660ti",
@@ -4602,6 +5612,7 @@
    ],
    "stock": "120 W reference board power, 1770 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 130 W stock; power limit 54% to 108-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4632,6 +5643,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "GTX 1660 Super best result: +105 MHz core, +725 MHz memory; +750 artifacted, +800 locked up.",
      "S": "KitGuru",
      "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/gigabyte-gtx-1660-super-gaming-oc-6g-review/20"
@@ -4647,7 +5663,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "54% to 108-120% by board in Afterburner (stock 130 W)",
+   "plNv": {
+    "w": 130,
+    "min": 54,
+    "maxLo": 108,
+    "maxHi": 120
+   }
   },
   {
    "id": "rtx2060s",
@@ -4658,6 +5681,8 @@
    ],
    "stock": "175 W reference board power, 1650 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 175 W stock; power limit 71% to 100-114% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner result: 0.925 V holding about 1850 MHz in Afterburner.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4688,6 +5713,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -4703,7 +5733,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "71% to 100-114% by board in Afterburner (stock 175 W)",
+   "plNv": {
+    "w": 175,
+    "min": 71,
+    "maxLo": 100,
+    "maxHi": 114
+   }
   },
   {
    "id": "rtx2070",
@@ -4714,6 +5751,7 @@
    ],
    "stock": "175 W reference board power, 1620 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 175 W stock; power limit 71% to 100-114% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4744,6 +5782,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -4759,7 +5802,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "71% to 100-114% by board in Afterburner (stock 175 W)",
+   "plNv": {
+    "w": 175,
+    "min": 71,
+    "maxLo": 100,
+    "maxHi": 114
+   }
   },
   {
    "id": "rtx2080",
@@ -4770,6 +5820,7 @@
    ],
    "stock": "215 W reference board power, 1710 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 215 W stock; power limit 58% to 110-131% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4800,6 +5851,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -4815,7 +5871,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "58% to 110-131% by board in Afterburner (stock 215 W)",
+   "plNv": {
+    "w": 215,
+    "min": 58,
+    "maxLo": 110,
+    "maxHi": 131
+   }
   },
   {
    "id": "rtx2080s",
@@ -4826,6 +5889,7 @@
    ],
    "stock": "250 W reference board power, 1815 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 250 W stock; power limit 50% to 100-125% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4856,6 +5920,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -4871,7 +5940,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "50% to 100-125% by board in Afterburner (stock 250 W)",
+   "plNv": {
+    "w": 250,
+    "min": 50,
+    "maxLo": 100,
+    "maxHi": 125
+   }
   },
   {
    "id": "rtx2080ti",
@@ -4882,6 +5958,8 @@
    ],
    "stock": "250 W reference board power, 1545 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 300 W stock; power limit 33% to 100-133% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Common setting: curve flat at 1.025 V with 2000 MHz locked and the power limit raised; lower (0.900-0.950 V at 1900 MHz) for efficiency.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4912,6 +5990,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 2070 Super owners run about 1950 MHz at 0.900 V; stock boost uses 1.05 V.",
      "S": "Tom's Hardware forum",
      "U": "https://forums.tomshardware.com/threads/core-clock-keeps-changing-when-i-apply-my-undervolt-on-my-gpu-with-msi-afterburner.3625036"
@@ -4927,7 +6010,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "33% to 100-133% by board in Afterburner (stock 300 W)",
+   "plNv": {
+    "w": 300,
+    "min": 33,
+    "maxLo": 100,
+    "maxHi": 133
+   }
   },
   {
    "id": "rtx3050",
@@ -4938,6 +6028,7 @@
    ],
    "stock": "130 W reference board power, 1777 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 130 W stock; power limit 77% to 100-110% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -4968,6 +6059,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RTX 3080 at 0.85 V @ 1920 MHz scored higher than stock in Time Spy and Port Royal, quieter and cooler.",
      "S": "TechPowerUp forum",
      "U": "https://techpowerup.com/forums/threads/rtx-3080-undervolt-0-85v-1920mhz-results.274877"
@@ -4988,7 +6084,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "77% to 100-110% by board in Afterburner (stock 130 W)",
+   "plNv": {
+    "w": 130,
+    "min": 77,
+    "maxLo": 100,
+    "maxHi": 110
+   }
   },
   {
    "id": "rtx5060ti",
@@ -4999,6 +6102,8 @@
    ],
    "stock": "180 W reference board power, 2572 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 180 W stock; power limit 83% to 100-111% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "MSI: a power limit of 80-85% is a quick efficiency start; the lowest allowed value differs per card.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5029,14 +6134,19 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "MSI RTX 5070 / 5060 Ti overclocking and undervolting guide (Afterburner).",
+     "S": "MSI",
+     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
-    },
-    {
-     "T": "Simplest route: lower the power limit; best result: flatten the voltage/frequency curve.",
-     "S": "MSI",
-     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2"
     },
     {
      "T": "RTX 50 tuners often hit a wall around +150 MHz; +165 MHz crashed sooner or later.",
@@ -5049,7 +6159,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "83% to 100-111% by board in Afterburner (stock 180 W)",
+   "plNv": {
+    "w": 180,
+    "min": 83,
+    "maxLo": 100,
+    "maxHi": 111
+   }
   },
   {
    "id": "rtx5060",
@@ -5060,6 +6177,7 @@
    ],
    "stock": "145 W reference board power, 2497 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 145 W stock; power limit 85% to 100-110% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5090,6 +6208,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
@@ -5110,7 +6233,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "85% to 100-110% by board in Afterburner (stock 145 W)",
+   "plNv": {
+    "w": 145,
+    "min": 85,
+    "maxLo": 100,
+    "maxHi": 110
+   }
   },
   {
    "id": "rtx5050",
@@ -5121,6 +6251,7 @@
    ],
    "stock": "130 W reference board power, 2572 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: 130 W stock; power limit 85% to 115%. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5151,6 +6282,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "An undervolted RTX 5070 Ti ran about 4% faster than stock with 50-70 W less; memory took +1000 to +2000 MHz.",
      "S": "Esports Tales",
      "U": "https://esportstales.com/tech-tips/how-to-undervolt-the-5070-ti-with-msi-afterburner"
@@ -5171,7 +6307,14 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "85% to 115% in Afterburner (stock 130 W)",
+   "plNv": {
+    "w": 130,
+    "min": 85,
+    "maxLo": 115,
+    "maxHi": 115
+   }
   },
   {
    "id": "rx470",
@@ -5182,6 +6325,7 @@
    ],
    "stock": "120 W reference board power, 1206 MHz boost (partner cards often run higher).",
    "notes": [
+    "Polaris cards usually hold their boost clock at 1050-1150 mV in the top state (stock is often 1150-1200 mV): lower in 25 mV steps.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5217,7 +6361,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx480",
@@ -5228,6 +6372,7 @@
    ],
    "stock": "150 W reference board power, 1266 MHz boost (partner cards often run higher).",
    "notes": [
+    "Polaris cards usually hold their boost clock at 1050-1150 mV in the top state (stock is often 1150-1200 mV): lower in 25 mV steps.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5263,7 +6408,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx570",
@@ -5274,6 +6419,7 @@
    ],
    "stock": "150 W reference board power, 1244 MHz boost (partner cards often run higher).",
    "notes": [
+    "Owner result: 1455 MHz at 1140 mV on a PowerColor RX 570; for silence, about 1200 MHz at 900 mV in the top state.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5304,12 +6450,17 @@
    ],
    "src": [
     {
+     "T": "Help with undervolting RX 570.",
+     "S": "Tom's Hardware forum",
+     "U": "https://forums.tomshardware.com/threads/help-with-undervolting-rx570.3569018/page-2"
+    },
+    {
      "T": "Reference boost clock, memory and board power from the official specifications.",
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx580",
@@ -5322,6 +6473,7 @@
    ],
    "stock": "185 W reference board power, 1340 MHz boost (partner cards often run higher).",
    "notes": [
+    "Owner results: about 1400 MHz at 1150 mV on a 1366 MHz card; some RX 580s run 1050 mV with +100 MHz, others crash below 1050 mV in the top state.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5358,12 +6510,22 @@
    ],
    "src": [
     {
+     "T": "RX 580 undervolting owner results (1400 MHz @ 1150 mV).",
+     "S": "Tom's Hardware forum",
+     "U": "https://forums.tomshardware.com/threads/rx-580-undervolting-is-totally-safe.3602287"
+    },
+    {
+     "T": "RX series undervolt: how much have you undervolted it?",
+     "S": "AnandTech forums",
+     "U": "https://forums.anandtech.com/threads/rx-series-undervolt-how-much-have-you-undervolted-it.2541872"
+    },
+    {
      "T": "Reference boost clock, memory and board power from the official specifications.",
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04",
+   "checked": "2026-11-15",
    "proven": [
     {
      "C": "1325 MHz @ 1050 mV",
@@ -5382,6 +6544,7 @@
    ],
    "stock": "175 W reference board power, 1545 MHz boost (partner cards often run higher).",
    "notes": [
+    "Polaris cards usually hold their boost clock at 1050-1150 mV in the top state (stock is often 1150-1200 mV): lower in 25 mV steps.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5417,7 +6580,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "vega56",
@@ -5428,6 +6591,8 @@
    ],
    "stock": "210 W reference board power, 1471 MHz boost (partner cards often run higher).",
    "notes": [
+    "Undervolting Vega only pays off with the power limit raised too (+50%). Community setting on Vega 56: 950 mV, +50% power, HBM 900 MHz, about 1495 MHz core.",
+    "The HBM voltage sets a floor: core voltage below it is ignored, so set both together.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5458,12 +6623,22 @@
    ],
    "src": [
     {
+     "T": "Undervolting the RX Vega 64 without raising its power limit is pointless.",
+     "S": "Tom's Hardware",
+     "U": "https://www.tomshardware.com/reviews/amd-radeon-rx-vega-64-undervolting,5234-4.html"
+    },
+    {
+     "T": "Vega undervolting long-term self test.",
+     "S": "Igor's Lab",
+     "U": "https://www.igorslab.de/en/vega-undervolting-salutary-voodoo-or-useless-a-self-test/1/"
+    },
+    {
      "T": "Reference boost clock, memory and board power from the official specifications.",
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "vega64",
@@ -5474,6 +6649,8 @@
    ],
    "stock": "295 W reference board power, 1546 MHz boost (partner cards often run higher).",
    "notes": [
+    "Undervolting Vega only pays off with the power limit raised too (+50%). Community setting on Vega 56: 950 mV, +50% power, HBM 900 MHz, about 1495 MHz core.",
+    "The HBM voltage sets a floor: core voltage below it is ignored, so set both together.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5504,12 +6681,22 @@
    ],
    "src": [
     {
+     "T": "Undervolting the RX Vega 64 without raising its power limit is pointless.",
+     "S": "Tom's Hardware",
+     "U": "https://www.tomshardware.com/reviews/amd-radeon-rx-vega-64-undervolting,5234-4.html"
+    },
+    {
+     "T": "Vega undervolting long-term self test.",
+     "S": "Igor's Lab",
+     "U": "https://www.igorslab.de/en/vega-undervolting-salutary-voodoo-or-useless-a-self-test/1/"
+    },
+    {
      "T": "Reference boost clock, memory and board power from the official specifications.",
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "radeonvii",
@@ -5520,6 +6707,8 @@
    ],
    "stock": "300 W reference board power, 1750 MHz boost (partner cards often run higher).",
    "notes": [
+    "Stock is about 1084 mV at 1801 MHz; owners commonly run 1000 mV at the same clock with HBM2 at 1200 MHz and power +20%.",
+    "Roughly 100-120 mV below stock is typical; test downward from 990 mV at 1800 MHz.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5550,12 +6739,22 @@
    ],
    "src": [
     {
+     "T": "Radeon VII owners: 1084 mV stock, lowered to 1000 mV with HBM 1200 MHz.",
+     "S": "AnandTech forums",
+     "U": "https://forums.anandtech.com/threads/radeon-vii-owners-buyers-thread.2560389/post-39763672"
+    },
+    {
+     "T": "Radeon VII undervolt: about 120 mV, HBM 1200 MHz, power +20.",
+     "S": "Overclockers UK",
+     "U": "https://forums.overclockers.co.uk/threads/radeon-vii-undervolt.18850332"
+    },
+    {
      "T": "Reference boost clock, memory and board power from the official specifications.",
      "S": "TechPowerUp GPU Database",
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx5500xt",
@@ -5566,6 +6765,8 @@
    ],
    "stock": "130 W reference board power, 1845 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -50% to +20% (MSI, Asus). GearShift keeps its suggestions under the maximum.",
+    "Stock voltage tops out around 1.14 V, so there is room to undervolt: start at about -50 mV and test.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5596,6 +6797,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Overclocking the RX 5700 XT gains nothing unless the power limit is raised to the max first.",
      "S": "TechPowerUp review",
      "U": "https://techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
@@ -5606,7 +6812,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -50,
+    "max": 20
+   }
   },
   {
    "id": "rx5600xt",
@@ -5617,6 +6827,8 @@
    ],
    "stock": "150 W reference board power, 1560 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -50% to +20% (Asus). GearShift keeps its suggestions under the maximum.",
+    "Update the card BIOS first: AMD released a faster BIOS (higher memory and core clocks). Some cards are unstable with the faster memory: if so, go back one step.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5647,6 +6859,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Overclocking the RX 5700 XT gains nothing unless the power limit is raised to the max first.",
      "S": "TechPowerUp review",
      "U": "https://techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
@@ -5657,7 +6874,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -50,
+    "max": 20
+   }
   },
   {
    "id": "rx5700",
@@ -5668,6 +6889,7 @@
    ],
    "stock": "180 W reference board power, 1725 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -50% to +10% (MSI). GearShift keeps its suggestions under the maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5698,6 +6920,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "Overclocking the RX 5700 XT gains nothing unless the power limit is raised to the max first.",
      "S": "TechPowerUp review",
      "U": "https://techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
@@ -5708,7 +6935,12 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "plText": "up to +20% in Adrenalin",
+   "pl": {
+    "min": -50,
+    "max": 10
+   }
   },
   {
    "id": "rx6400",
@@ -5831,6 +7063,7 @@
    ],
    "stock": "180 W reference board power, 2635 MHz boost (partner cards often run higher).",
    "notes": [
+    "Stock voltage is about 1150 mV; 1100 mV is a mild first step. Power slider +15% for Performance and Max OC.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5876,7 +7109,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "rx7600xt",
@@ -5887,6 +7120,8 @@
    ],
    "stock": "190 W reference board power, 2755 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -6% to +20% (PowerColor). GearShift keeps its suggestions under the maximum.",
+    "Undervolts become unstable around 975-1000 mV on tested cards; start at 1050 mV and step down 10 mV.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5917,6 +7152,11 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -5937,7 +7177,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -6,
+    "max": 20
+   }
   },
   {
    "id": "rx7900gre",
@@ -5948,6 +7192,9 @@
    ],
    "stock": "260 W reference board power, 2245 MHz boost (partner cards often run higher).",
    "notes": [
+    "BIOS: power slider -10% to +15% (PowerColor, Sapphire). GearShift keeps its suggestions under the maximum.",
+    "Adrenalin 24.3.1 and newer unlocked VRAM tuning up to 3000 MHz (was ~2316 MHz). Many cards hold about 2500-2600 MHz: step +25 MHz and watch FPS.",
+    "Max voltage around 960-1000 mV was stable on tested cards; power slider +15% for Performance and Max OC.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
    "safe": [
@@ -5978,6 +7225,21 @@
    ],
    "src": [
     {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "Adrenalin 24.3.1 lifts RX 7900 GRE memory overclock limit to 3000 MHz; up to ~15% more performance.",
+     "S": "Tom's Hardware",
+     "U": "https://www.tomshardware.com/pc-components/gpus/amd-lifts-memory-overclocking-limitations-on-rx-7900-gre"
+    },
+    {
+     "T": "RX 7900 GRE round-up: power limit max 115%; 960-980 mV stable on tested cards.",
+     "S": "KitGuru",
+     "U": "https://kitguru.net/components/graphic-cards/dominic-moass/rx-7900-gre-4-way-round-up-gigabyte-sapphire/13"
+    },
+    {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
      "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
@@ -5998,7 +7260,11 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15",
+   "pl": {
+    "min": -10,
+    "max": 15
+   }
   },
   {
    "id": "arca580",
@@ -6009,6 +7275,7 @@
    ],
    "stock": "185 W reference board power, 2000 MHz boost (partner cards often run higher).",
    "notes": [
+    "Intel software allows memory 19-22 Gbps and up to +20% power; with all tweaks Arc cards reached about 3150 MHz in one test.",
     "Arc cards cannot be undervolted: use the power limit and GPU Performance Boost in Intel Graphics Software."
    ],
    "src": [
@@ -6033,7 +7300,7 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-04"
+   "checked": "2026-11-15"
   },
   {
    "id": "arca380",
@@ -6078,10 +7345,12 @@
     "GTX\\s*1080\\s*Ti"
    ],
    "notes": [
+    "BIOS: 250 W stock; power limit 50% to 118-150% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner result: 1898 MHz at 0.931 V matched stock performance with about 30 W less; 2037 MHz at 1.000 V for more speed.",
     "Blower-style Founders Edition cards run hot: an undervolt is the biggest win.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6108,7 +7377,26 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "250 W reference board power, 1582 MHz boost (partner cards often run higher)."
+   "stock": "250 W reference board power, 1582 MHz boost (partner cards often run higher).",
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "GTX 1080 Ti undervolting results from owners.",
+     "S": "EVGA forums",
+     "U": "https://forums.evga.com/best-undervolting-1080-ti-m2808569.aspx"
+    }
+   ],
+   "plText": "50% to 118-150% by board in Afterburner (stock 250 W)",
+   "plNv": {
+    "w": 250,
+    "min": 50,
+    "maxLo": 118,
+    "maxHi": 150
+   }
   },
   {
    "id": "rtx3070ti",
@@ -6118,10 +7406,12 @@
     "RTX\\s*3070\\s*Ti"
    ],
    "notes": [
+    "BIOS: 290 W stock; power limit 34% to 100-121% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Many cards will not go below about 0.818 V under load (BIOS floor). Igor's Lab got a stable 2 GHz at slightly under stock power, but a lower curve is the better trade.",
     "GDDR6X memory runs hot: watch memory junction temperature.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6148,7 +7438,26 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "290 W reference board power, 1770 MHz boost (partner cards often run higher)."
+   "stock": "290 W reference board power, 1770 MHz boost (partner cards often run higher).",
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "3070 Ti undervolting: can we stop the most unpopular Ti from guzzling?",
+     "S": "Igor's Lab",
+     "U": "https://www.igorslab.de/en/3070-ti-undervolting-can-we-also-deny-the-most-unpopular-of-all-tis-binge-drinking/"
+    }
+   ],
+   "plText": "34% to 100-121% by board in Afterburner (stock 290 W)",
+   "plNv": {
+    "w": 290,
+    "min": 34,
+    "maxLo": 100,
+    "maxHi": 121
+   }
   },
   {
    "id": "rtx3080ti",
@@ -6158,10 +7467,12 @@
     "RTX\\s*3080\\s*Ti"
    ],
    "notes": [
+    "BIOS: 350 W stock; power limit 29% to 108-129% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Owner results: 1920 MHz at about 0.862 V with memory +500 at ~350 W and 75 C; stock cards draw around 400-425 W.",
     "Very power-hungry at stock: an undervolt often saves 60-100 W with almost no FPS loss.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6188,7 +7499,26 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "350 W reference board power, 1665 MHz boost (partner cards often run higher)."
+   "stock": "350 W reference board power, 1665 MHz boost (partner cards often run higher).",
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 3080 Ti undervolting: hows, whys and results.",
+     "S": "EVGA forums",
+     "U": "https://forums.evga.com/3080Ti-Undervolting-Hows-whys-and-results-m3466393.aspx"
+    }
+   ],
+   "plText": "29% to 108-129% by board in Afterburner (stock 350 W)",
+   "plNv": {
+    "w": 350,
+    "min": 29,
+    "maxLo": 108,
+    "maxHi": 129
+   }
   },
   {
    "id": "rtx3090ti",
@@ -6198,9 +7528,11 @@
     "RTX\\s*3090\\s*Ti"
    ],
    "notes": [
+    "BIOS: 480 W stock; power limit 21% to 100-108% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Limited to 300 W (with a curve edit) an RTX 3090 Ti Suprim X kept about 90% of its FPS (96 vs 107 FPS at 4K) at 314 W instead of 466 W.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6227,7 +7559,26 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "450 W reference board power, 1860 MHz boost (partner cards often run higher)."
+   "stock": "450 W reference board power, 1860 MHz boost (partner cards often run higher).",
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 3090 Ti set to 300 W still beats the RX 6900 XT.",
+     "S": "TechSpot",
+     "U": "https://www.techspot.com/news/94153-rtx-3090-ti-set-300w-rtx-3080-ti.html"
+    }
+   ],
+   "plText": "21% to 100-108% by board in Afterburner (stock 480 W)",
+   "plNv": {
+    "w": 480,
+    "min": 21,
+    "maxLo": 100,
+    "maxHi": 108
+   }
   },
   {
    "id": "rtx4070s",
@@ -6237,9 +7588,11 @@
     "RTX\\s*4070\\s*S(uper)?\\b"
    ],
    "notes": [
+    "BIOS: 220 W stock; power limit 45% to 100-145% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Stock boost sits near 0.950-0.975 V at 2750-2800 MHz. Start at 2700 MHz @ 0.950 V or 2600 MHz @ 0.925 V.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6266,7 +7619,21 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "220 W reference board power, 2475 MHz boost (partner cards often run higher)."
+   "stock": "220 W reference board power, 2475 MHz boost (partner cards often run higher).",
+   "plText": "45% to 100-145% by board in Afterburner (stock 220 W)",
+   "plNv": {
+    "w": 220,
+    "min": 45,
+    "maxLo": 100,
+    "maxHi": 145
+   },
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    }
+   ]
   },
   {
    "id": "rtx4080s",
@@ -6276,9 +7643,11 @@
     "RTX\\s*4080\\s*S(uper)?\\b"
    ],
    "notes": [
+    "BIOS: 320 W stock; power limit 47% to 110-125% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
+    "Conservative start: about 2760 MHz at 0.950 V on the curve.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6305,7 +7674,26 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "320 W reference board power, 2550 MHz boost (partner cards often run higher)."
+   "stock": "320 W reference board power, 2550 MHz boost (partner cards often run higher).",
+   "plText": "47% to 110-125% by board in Afterburner (stock 320 W)",
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    },
+    {
+     "T": "RTX 4080 Super FE overclocking: power limit can be raised by 10%.",
+     "S": "TechPowerUp",
+     "U": "https://techpowerup.com/review/nvidia-geforce-rtx-4080-super-founders-edition/42.html"
+    }
+   ],
+   "plNv": {
+    "w": 320,
+    "min": 47,
+    "maxLo": 110,
+    "maxHi": 125
+   }
   },
   {
    "id": "gtx960",
@@ -6315,10 +7703,11 @@
     "GTX\\s*960"
    ],
    "notes": [
+    "BIOS: 130 W stock; power limit 46% to 108-115% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Older card: keep the fan curve aggressive and the driver current; small overclocks are the realistic gain.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6345,7 +7734,21 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "120 W reference board power, 1178 MHz boost (partner cards often run higher)."
+   "stock": "120 W reference board power, 1178 MHz boost (partner cards often run higher).",
+   "plText": "46% to 108-115% by board in Afterburner (stock 130 W)",
+   "plNv": {
+    "w": 130,
+    "min": 46,
+    "maxLo": 108,
+    "maxHi": 115
+   },
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    }
+   ]
   },
   {
    "id": "gtx950",
@@ -6355,9 +7758,10 @@
     "GTX\\s*950"
    ],
    "notes": [
+    "BIOS: 99 W stock; power limit 61% to 116-120% by board. Many cards cannot go above 100%. GearShift keeps its suggestions 5-10% under the card's maximum.",
     "Safest values use this card's reference clock and a conservative voltage: about stock FPS, less heat and noise. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Safest undervolt",
@@ -6384,7 +7788,21 @@
      "Too hot: power limit 90% first"
     ]
    ],
-   "stock": "90 W reference board power, 1188 MHz boost (partner cards often run higher)."
+   "stock": "90 W reference board power, 1188 MHz boost (partner cards often run higher).",
+   "plText": "61% to 116-120% by board in Afterburner (stock 99 W)",
+   "plNv": {
+    "w": 99,
+    "min": 61,
+    "maxLo": 116,
+    "maxHi": 120
+   },
+   "src": [
+    {
+     "T": "Power limits read from the card BIOS (BIOS Internals) of several boards per model.",
+     "S": "TechPowerUp VGA BIOS Collection",
+     "U": "https://www.techpowerup.com/vgabios/"
+    }
+   ]
   },
   {
    "id": "arcb570",
@@ -6394,10 +7812,11 @@
     "Arc.*B570"
    ],
    "notes": [
+    "Same tuning as the B580: power up to +20%, memory up to 22 Gbps, leave the voltage limit at 0; many cards already ship +100 MHz.",
     "Turn on Resizable BAR in the BIOS: Arc cards lose a lot of performance without it.",
     "Safest values use the reference settings. Test 30-60 minutes in your heaviest game before going further."
    ],
-   "checked": "2026-11-08",
+   "checked": "2026-11-15",
    "safe": [
     [
      "Voltage offset",
@@ -6424,7 +7843,14 @@
      "Too hot: lower power limit"
     ]
    ],
-   "stock": "150 W total board power, 2500 MHz graphics clock."
+   "stock": "150 W total board power, 2500 MHz graphics clock.",
+   "src": [
+    {
+     "T": "Intel showcases overclocking support for Arc Battlemage GPUs (memory 19-22 Gbps, power +20%).",
+     "S": "Overclock3D",
+     "U": "https://overclock3d.net/news/gpu-displays/intel-showcases-excellent-overclocking-support-for-arc-battlemage-gpus/"
+    }
+   ]
   }
  ]
 }

@@ -1519,6 +1519,28 @@
    "src": "https://www.amd.com/en/products/specifications/processors.html"
   },
   {
+   "id": "r5-2600x",
+   "name": "Ryzen 5 2600X",
+   "match": [
+    "Ryzen 5 2600X"
+   ],
+   "vendor": "AMD",
+   "codename": "Pinnacle Ridge (Zen+)",
+   "socket": "AM4",
+   "process": "GlobalFoundries 12 nm",
+   "cores": 6,
+   "threads": 12,
+   "baseGHz": 3.6,
+   "boostGHz": 4.2,
+   "l2MB": 3,
+   "l3MB": 16,
+   "tdpW": 95,
+   "memory": "DDR4-2933",
+   "release": "2018-04-19",
+   "checked": "2026-11-15",
+   "src": "https://www.amd.com/en/products/specifications/processors.html"
+  },
+  {
    "id": "r7-2700x",
    "name": "Ryzen 7 2700X",
    "match": [

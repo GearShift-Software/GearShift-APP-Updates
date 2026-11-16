@@ -1447,6 +1447,15 @@
    "match": [
     "Wuthering Waves"
    ],
+   "launch": {
+    "exe": "Client-Win64-Shipping.exe",
+    "args": "-game Aki -dx12",
+    "quality": ["-krqlv=low", "-krqlv=hd", "-krqlv=hd", "-krqlv=uhd"],
+    "gpuMax": [
+     { "rx": "GTX|RX\\s*[45]\\d0\\b|Vega|Arc\\s*A3|Radeon\\s*(\\(TM\\)\\s*)?Graphics|Iris|UHD", "max": 0, "why": "at or below the official minimum (GTX 1060 / RX 570 / Arc A380)" },
+     { "rx": "RTX\\s*[23]0\\d0|RX\\s*[56]\\d00|Arc\\s*A[57]", "max": 2, "why": "around the official recommended (RTX 2060 / RX 5700 class): RDNA 1-2 and RTX 20-30 run hd" }
+    ]
+   },
    "heavy": true,
    "fixes": [
     {
