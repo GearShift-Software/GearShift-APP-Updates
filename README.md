@@ -34,7 +34,7 @@ Windows tuning for gamers: only tweaks with a measured gain, each explained in p
 ## Pro: one payment, up to 3 PCs, every future update
 In-game performance overlay · session recording and compare · per-game profiles · GameBoost · Lab before/after benchmarks · overclock and undervolt guide · expert tweaks and deep registry cleaner · upgrade recommendations
 
-👉 [Get GearShift Pro](https://gearshiftcomplex.win/#pricing) (secure checkout by Lemon Squeezy, 14-day refund)
+👉 [Get GearShift Pro](https://gearshiftcomplex.win/#pricing) (secure checkout by Payhip, 14-day refund)
 
 ## Install
 1. Download **[GearShift-Setup.exe](https://github.com/GearShift-Software/GearShift-APP-Updates/releases/latest/download/GearShift-Setup.exe)** from the latest release.
