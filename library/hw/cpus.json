@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 20261102,
- "updated": "2026-11-02",
+ "version": 20261125,
+ "updated": "2026-11-25",
  "kind": "cpu",
  "about": "CPU database: families are the fallback for a generation, models override one chip. match = regexes tested against the Windows CPU name.",
  "families": [
@@ -164,7 +164,7 @@
     {
      "T": "Per-core Curve Optimizer guide for Ryzen 5000.",
      "S": "r/overclocking",
-     "U": "https://cal1.lr.ggtyler.dev/r/overclocking/comments/103glvs/undervolting_ryzen_5000_effectively_guide_by_a"
+     "U": "https://www.reddit.com/r/overclocking/comments/103glvs/undervolting_ryzen_5000_effectively_guide_by_a"
     },
     {
      "T": "CoreCycler tests one core at a time.",

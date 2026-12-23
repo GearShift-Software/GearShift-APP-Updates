@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 20261115,
- "updated": "2026-11-15",
+ "version": 2026112702,
+ "updated": "2026-11-27",
  "kind": "gpu",
  "about": "GPU tuning database. 'families' are the fallback for any card of that generation; 'models' override a family for one card. match = regular expressions tested against the Windows GPU name. Values are starting points from the linked public tests.",
  "families": [
@@ -110,7 +110,7 @@
     {
      "T": "-75 mV with -15% power kept 100% of stock Steel Nomad at ~258 W instead of 304 W; -125 mV passed benchmarks but crashed in long sessions.",
      "S": "r/radeon owners",
-     "U": "https://lr.us.psf.lt/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
+     "U": "https://www.reddit.com/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
     }
    ],
    "tips": [
@@ -237,7 +237,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -715,7 +715,7 @@
     [
      "Power limit",
      "100%",
-     "100% to max",
+     "100% to about 2/3 of the slider headroom",
      "Core above ~80 C"
     ]
    ],
@@ -756,9 +756,10 @@
    ],
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
-    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
-   ]
+    "Water or AIO: a higher power limit for Performance and Max OC, but not the full slider (the 12V-2x6 / 12VHPWR connector does not get cooler on water); NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR7) under 95 C: on water it may be cooled only by a backplate."
+   ],
+   "conn12v": true
   },
   {
    "id": "ada",
@@ -845,7 +846,7 @@
     [
      "Power limit",
      "100%",
-     "70% to max",
+     "70% to about 2/3 of the slider headroom",
      "Core above ~80 C"
     ]
    ],
@@ -863,7 +864,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     }
    ],
    "tips": [
@@ -886,9 +887,10 @@
    ],
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
-    "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
-   ]
+    "Water or AIO: a higher power limit for Performance and Max OC, but not the full slider (the 12V-2x6 / 12VHPWR connector does not get cooler on water); NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
+    "Keep memory junction (GDDR6X on RTX 4070 Ti and up) under 95 C: on water it may be cooled only by a backplate."
+   ],
+   "conn12v": true
   },
   {
    "id": "ampere",
@@ -969,7 +971,7 @@
     [
      "Power limit",
      "100%",
-     "80% to max",
+     "80% to about 2/3 of the slider headroom",
      "Memory junction above 100 C"
     ]
    ],
@@ -982,7 +984,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -1011,7 +1013,7 @@
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
     "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+    "Keep memory junction (GDDR6X on RTX 3070 Ti and up) under 95 C: on water it may be cooled only by a backplate."
    ]
   },
   {
@@ -1093,7 +1095,7 @@
     [
      "Power limit",
      "100%",
-     "max",
+     "up to about 2/3 of the slider headroom",
      "Core above 80 C"
     ]
    ],
@@ -1129,7 +1131,7 @@
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
     "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+    "Keep memory under 95 C: on water it may be cooled only by a backplate."
    ]
   },
   {
@@ -1241,7 +1243,7 @@
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
     "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+    "Keep memory under 95 C: on water it may be cooled only by a backplate."
    ]
   },
   {
@@ -1349,7 +1351,7 @@
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
     "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+    "Keep memory under 95 C: on water it may be cooled only by a backplate."
    ]
   },
   {
@@ -1431,7 +1433,7 @@
     [
      "Power limit",
      "100%",
-     "max slider",
+     "up to about 2/3 of the slider headroom",
      "GPU above 83 C: lower it again"
     ]
    ],
@@ -1463,7 +1465,7 @@
    "bios": "Dual-BIOS cards (ASUS ROG Strix/TUF Performance/Quiet, MSI Gaming/Suprim Gaming/Silent, Gigabyte Aorus OC/Silent): Quiet/Silent changes the fan curve; on some cards it also lowers the maximum power limit. The power-limit % in Afterburner is relative to the BIOS in use.",
    "water": [
     "Water or AIO: max power limit for Performance and Max OC; NVIDIA boost adds about 15 MHz for every ~5-10 C the core runs cooler.",
-    "Keep memory junction (GDDR6X) under 95 C: on water it may be cooled only by a backplate."
+    "Keep memory under 95 C: on water it may be cooled only by a backplate."
    ]
   },
   {
@@ -1533,7 +1535,7 @@
     [
      "Power limit",
      "100%",
-     "max slider",
+     "up to about 2/3 of the slider headroom",
      "Temperature above ~85 C"
     ],
     [
@@ -1569,7 +1571,7 @@
     {
      "T": "Common stable owner settings: power 110-114, offset +75 to +175, memory 20 Gbps.",
      "S": "r/IntelArc owners",
-     "U": "https://libreddit.winscloud.net/r/IntelArc/comments/1oiyem0/need_help_understanding_intel_graphics_software"
+     "U": "https://www.reddit.com/r/IntelArc/comments/1oiyem0/need_help_understanding_intel_graphics_software"
     }
    ],
    "tips": [
@@ -1643,7 +1645,7 @@
      "L": [
       "Power limit: max",
       "Performance boost: +25 to +35",
-      "Voltage offset: +100 to +160 mV"
+      "Voltage offset: +40 to +80 mV (more adds heat for little gain)"
      ],
      "Pw": 20,
      "Pf": 10,
@@ -1654,8 +1656,8 @@
    "safe": [
     [
      "Power limit",
-     "max",
-     "max",
+     "max (stock BIOS limit)",
+     "max (stock BIOS limit)",
      "-"
     ],
     [
@@ -1791,7 +1793,7 @@
     {
      "T": "-75 mV with -15% power kept 100% of stock Steel Nomad at ~258 W instead of 304 W; -125 mV passed benchmarks but crashed in long sessions.",
      "S": "r/radeon owners",
-     "U": "https://lr.us.psf.lt/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
+     "U": "https://www.reddit.com/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -1828,6 +1830,385 @@
    "pl": {
     "min": -30,
     "max": 10
+   },
+   "verifiedSpecs": [
+    {
+     "T": "304 W typical board power for the RX 9070 XT reference specification.",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+    },
+    {
+     "S": "PowerColor Red Devil",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Advertised boost: 3,060 MHz OC / 3,010 MHz Silent. ComputerBase measured 329 W OC / 316 W Silent in Metro Exodus Enhanced Edition at 4K. These are measured draw figures."
+    },
+    {
+     "S": "PowerColor Hellhound White",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Advertised boost: 3,010 MHz OC / 2,970 MHz Silent. ComputerBase measured 310 W OC / 298 W Silent in its 4K Metro Exodus Enhanced Edition test."
+    },
+    {
+     "S": "Sapphire Nitro+ and Pure",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Default BIOS boost ratings: 3,060 MHz on Nitro+ and 3,010 MHz on Pure. ComputerBase measured 344 W on Nitro+ and 320 W on Pure in its 4K Metro Exodus Enhanced Edition test."
+    },
+    {
+     "S": "ASUS TUF Gaming OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Advertised Performance BIOS boost: 3,060 MHz. ComputerBase measured 332 W in both BIOS modes in its 4K Metro Exodus Enhanced Edition test."
+    },
+    {
+     "S": "XFX Mercury OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Advertised boost: 3,100 MHz with the switch in the tested left position. ComputerBase measured 354 W in its 4K Metro Exodus Enhanced Edition test."
+    },
+    {
+     "S": "ASRock Taichi OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "Advertised boost: 3,100 MHz OC / 2,970 MHz Silent. ComputerBase measured 360 W OC / 320 W Quiet in its 4K Metro Exodus Enhanced Edition test."
+    },
+    {
+     "S": "ASRock Taichi OC tuning test",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-xt-oc-uv-test.91714/",
+     "T": "ComputerBase tested a −115 mV offset at factory clocks in load phases of up to 20 minutes. With a +225 MHz core offset it could only combine that test with −35 mV. Both are results for that sample."
+    },
+    {
+     "S": "PowerColor Red Devil power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 330 W OC / 316 W Silent. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "PowerColor Hellhound power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 317 W OC / 303 W Silent. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "ASUS TUF Gaming OC power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 332 W in both BIOS positions. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "ASRock Taichi OC power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 340 W Performance / 304 W Silent. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "Sapphire Nitro+ power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 330 W default. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "Sapphire Pure power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 317 W default. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "XFX Mercury OC power limits",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/",
+     "T": "Published board limit: 340 W default. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "ASRock Taichi OC memory and power",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-xt-oc-uv-test.91714/",
+     "T": "ComputerBase tested 340 W default / 374 W maximum in Performance BIOS. It reported 2,700 MHz on the Adrenalin memory slider in its tuning test."
+    },
+    {
+     "S": "PowerColor Reva · TechPowerUp ROM 279835",
+     "U": "https://www.techpowerup.com/vgabios/279835/powercolor-rx9070xt-16384-250813",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 f4abb0e3bcdc42d77afea714e425d5f55448ddbe. Firmware PPT 317 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 275549",
+     "U": "https://www.techpowerup.com/vgabios/275549/powercolor-rx9070xt-16384-250211",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 2b53e685d2716a1f21f4f99eb88a2d874ed8afbb. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274522",
+     "U": "https://www.techpowerup.com/vgabios/274522/powercolor-rx9070xt-16384-241208",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 3df18f4bfc95fdf9e93e438d255fcffc03bbd4c1. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274515",
+     "U": "https://www.techpowerup.com/vgabios/274515/asrock-rx9070xt-16384-241203-2",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5401, ROM SHA-1 f91ad9ad5fb2d92acf8620312e58c8612eee9101. Firmware PPT 340 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Pure · TechPowerUp ROM 274392",
+     "U": "https://www.techpowerup.com/vgabios/274392/sapphire-rx9070xt-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 3490, ROM SHA-1 487fc63ffd437c27e3afbe45a847ae19f57d5d4b. Firmware PPT 317 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS Gaming OC · TechPowerUp ROM 274387",
+     "U": "https://www.techpowerup.com/vgabios/274387/asus-rx9070xt-16384-241204-2",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 061A, ROM SHA-1 09e8cfcf28191a72da29f5a7bcf1405c5a14c8ef. Firmware PPT 317 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Vastarmor Super Alloy · TechPowerUp ROM 274375",
+     "U": "https://www.techpowerup.com/vgabios/274375/vastarmor-rx9070xt-16384-241125",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EFE 0031, ROM SHA-1 a2a46040781ecf3642fdc0fcb7803d8f4d34314a. Firmware PPT 340 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Nitro+ · TechPowerUp ROM 274368",
+     "U": "https://www.techpowerup.com/vgabios/274368/sapphire-rx9070xt-16384-241213-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 E489, ROM SHA-1 ea3c8ffc2bfd004d68a93227e730b866ef1c351a. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "XFX Swift · TechPowerUp ROM 274367",
+     "U": "https://www.techpowerup.com/vgabios/274367/xfx-rx9070xt-16384-241204-2",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EAE 8811, ROM SHA-1 5094b61666ed5b43e8306a56953fbccc08ba178d. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "XFX Swift White · TechPowerUp ROM 274359",
+     "U": "https://www.techpowerup.com/vgabios/274359/xfx-rx9070xt-16384-241204-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EAE 8810, ROM SHA-1 7242f5859da3215b85fd67197f08e2291c46ee17. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274351",
+     "U": "https://www.techpowerup.com/vgabios/274351/powercolor-rx9070xt-16384-241206",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 bcdeb01d57c277c7ba3e2ea839163b0b56ffdf8f. Firmware PPT 317 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274344",
+     "U": "https://www.techpowerup.com/vgabios/274344/asrock-rx9070xt-16384-241203-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5401, ROM SHA-1 ab64e6bdcce5f191d8c1f517c3bf260067e3d4e1. Firmware PPT 340 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 274342",
+     "U": "https://www.techpowerup.com/vgabios/274342/powercolor-rx9070xt-16384-241204-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 c5dad8c6fc8a12795f35c651f5b73df00422785d. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Pulse · TechPowerUp ROM 274339",
+     "U": "https://www.techpowerup.com/vgabios/274339/sapphire-rx9070xt-16384-241205",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 E490, ROM SHA-1 16d7c54c9622dd792e5cc08ca6d7741ea669b7a4. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Taichi · TechPowerUp ROM 274334",
+     "U": "https://www.techpowerup.com/vgabios/274334/asrock-rx9070xt-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5411, ROM SHA-1 98b0748d44469edf96521d15cd1c220ae620a9aa. Firmware PPT 304 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Red Devil · TechPowerUp ROM 274304",
+     "U": "https://www.techpowerup.com/vgabios/274304/powercolor-rx9070xt-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2435, ROM SHA-1 4593fbf9e402c2daea33176c39674981b9cdfe4a. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274299",
+     "U": "https://www.techpowerup.com/vgabios/274299/asrock-rx9070xt-16384-241203",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5401, ROM SHA-1 45e89301492ad02671970cca1533aa7c79ee7300. Firmware PPT 340 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274213",
+     "U": "https://www.techpowerup.com/vgabios/274213/asus-rx9070xt-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0613, ROM SHA-1 7859f7c7971b0043bbc9406347c1104a3de0e2f6. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274212",
+     "U": "https://www.techpowerup.com/vgabios/274212/asus-rx9070xt-16384-241204-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0613, ROM SHA-1 4ccd6cbab09baadc143300e50e649ef5d7c134dd. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "XFX Mercury · TechPowerUp ROM 274207",
+     "U": "https://www.techpowerup.com/vgabios/274207/xfx-rx9070xt-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EAE 8811, ROM SHA-1 ccdb62582c0bd36788c8aeef72d53fce3d0e46e3. Firmware PPT 340 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Nitro+ · TechPowerUp ROM 273975",
+     "U": "https://www.techpowerup.com/vgabios/273975/sapphire-rx9070xt-16384-241213-2",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 E489, ROM SHA-1 7c8c929b0505a3e43dade773217cbee4dacf37d7. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Nitro+ OC · TechPowerUp ROM 273689",
+     "U": "https://www.techpowerup.com/vgabios/273689/sapphire-rx9070xt-16384-241213",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 E489, ROM SHA-1 656868a244788cbee6de8b4bce02db08f2d66172. Firmware PPT 330 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Pulse · 70% power test",
+     "T": "ComputerBase compared stock to 90%, 80%, and 70% targets, including separate undervolt tests.",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/amd-radeon-rx-9070-xt-test-undervolting-powertarget.91939/"
+    },
+    {
+     "S": "Sapphire Pulse · Cyberpunk 2077 test",
+     "T": "ComputerBase observed around 3% more FPS at −75 mV with the stock power cap. More aggressive settings failed follow-up stability checks.",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/amd-radeon-rx-9070-xt-test-undervolting-powertarget.91939/"
+    }
+   ],
+   "coolingEvidence": [
+    {
+     "S": "PowerColor Red Devil",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "ComputerBase measured 960 RPM at 62 °C GPU in OC BIOS and 890 RPM at 63 °C GPU in Silent BIOS after 30 minutes under load."
+    },
+    {
+     "S": "PowerColor Hellhound White",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "1,370 RPM OC / 1,000 RPM Silent after 30 minutes in ComputerBase's test. Measured operating points."
+    },
+    {
+     "S": "ASUS TUF Gaming OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "ComputerBase measured 1,500 RPM at 52 °C GPU in Performance BIOS and 1,100 RPM at 55 °C GPU in Quiet BIOS after 30 minutes under load."
+    },
+    {
+     "S": "ASRock Taichi OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "ComputerBase measured 1,295 RPM at 56 °C GPU in Performance BIOS and 990 RPM at 58 °C GPU in Quiet BIOS after 30 minutes under load."
+    },
+    {
+     "S": "Sapphire Nitro+ and Pure",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "1,555 RPM Nitro+ / 1,435 RPM Pure after 30 minutes in ComputerBase's test. Measured operating points."
+    },
+    {
+     "S": "XFX Mercury OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/powercolor-rx-9070-xt-red-devil-hellhound-test.92205/seite-2",
+     "T": "1,735 RPM after 30 minutes in ComputerBase's test. Measured operating points."
+    },
+    {
+     "S": "PowerColor Reva · TechPowerUp ROM 279835",
+     "U": "https://www.techpowerup.com/vgabios/279835/powercolor-rx9070xt-16384-250813",
+     "T": "Firmware acoustic target/limit 1200/3300 RPM; 100% entry 3650 RPM. Hotspot target 90 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 275549",
+     "U": "https://www.techpowerup.com/vgabios/275549/powercolor-rx9070xt-16384-250211",
+     "T": "Firmware acoustic target/limit 1500/3500 RPM; 100% entry 3650 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274522",
+     "U": "https://www.techpowerup.com/vgabios/274522/powercolor-rx9070xt-16384-241208",
+     "T": "Firmware acoustic target/limit 1000/3300 RPM; 100% entry 3650 RPM. Hotspot target 92 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274515",
+     "U": "https://www.techpowerup.com/vgabios/274515/asrock-rx9070xt-16384-241203-2",
+     "T": "Firmware acoustic target/limit 1300/2500 RPM; 100% entry 3000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 65 °C)."
+    },
+    {
+     "S": "Sapphire Pure · TechPowerUp ROM 274392",
+     "U": "https://www.techpowerup.com/vgabios/274392/sapphire-rx9070xt-16384-241204",
+     "T": "Firmware acoustic target/limit 1800/6000 RPM; 100% entry 6000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASUS Gaming OC · TechPowerUp ROM 274387",
+     "U": "https://www.techpowerup.com/vgabios/274387/asus-rx9070xt-16384-241204-2",
+     "T": "Firmware acoustic target/limit 1000/6000 RPM; 100% entry 6000 RPM. Hotspot target 76 °C; fan stop requires all sensors below their thresholds (hotspot 55 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "Vastarmor Super Alloy · TechPowerUp ROM 274375",
+     "U": "https://www.techpowerup.com/vgabios/274375/vastarmor-rx9070xt-16384-241125",
+     "T": "Firmware acoustic target/limit 2500/3200 RPM; 100% entry 3200 RPM. Hotspot target 75 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "Sapphire Nitro+ · TechPowerUp ROM 274368",
+     "U": "https://www.techpowerup.com/vgabios/274368/sapphire-rx9070xt-16384-241213-1",
+     "T": "Firmware acoustic target/limit 1750/5000 RPM; 100% entry 5000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "XFX Swift · TechPowerUp ROM 274367",
+     "U": "https://www.techpowerup.com/vgabios/274367/xfx-rx9070xt-16384-241204-2",
+     "T": "Firmware acoustic target/limit 1600/3200 RPM; 100% entry 3200 RPM. Hotspot target 80 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "XFX Swift White · TechPowerUp ROM 274359",
+     "U": "https://www.techpowerup.com/vgabios/274359/xfx-rx9070xt-16384-241204-1",
+     "T": "Firmware acoustic target/limit 1400/3300 RPM; 100% entry 3300 RPM. Hotspot target 80 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274351",
+     "U": "https://www.techpowerup.com/vgabios/274351/powercolor-rx9070xt-16384-241206",
+     "T": "Firmware acoustic target/limit 1150/3300 RPM; 100% entry 3650 RPM. Hotspot target 90 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274344",
+     "U": "https://www.techpowerup.com/vgabios/274344/asrock-rx9070xt-16384-241203-1",
+     "T": "Firmware acoustic target/limit 1300/2500 RPM; 100% entry 3000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 65 °C)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 274342",
+     "U": "https://www.techpowerup.com/vgabios/274342/powercolor-rx9070xt-16384-241204-1",
+     "T": "Firmware acoustic target/limit 1500/3500 RPM; 100% entry 3650 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "Sapphire Pulse · TechPowerUp ROM 274339",
+     "U": "https://www.techpowerup.com/vgabios/274339/sapphire-rx9070xt-16384-241205",
+     "T": "Firmware acoustic target/limit 1800/5000 RPM; 100% entry 5000 RPM. Hotspot target 83 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASRock Taichi · TechPowerUp ROM 274334",
+     "U": "https://www.techpowerup.com/vgabios/274334/asrock-rx9070xt-16384-241204",
+     "T": "Firmware acoustic target/limit 1100/2300 RPM; 100% entry 3000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 65 °C)."
+    },
+    {
+     "S": "PowerColor Red Devil · TechPowerUp ROM 274304",
+     "U": "https://www.techpowerup.com/vgabios/274304/powercolor-rx9070xt-16384-241204",
+     "T": "Firmware acoustic target/limit 1300/3300 RPM; 100% entry 3650 RPM. Hotspot target 90 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASRock Taichi OC · TechPowerUp ROM 274299",
+     "U": "https://www.techpowerup.com/vgabios/274299/asrock-rx9070xt-16384-241203",
+     "T": "Firmware acoustic target/limit 1300/2500 RPM; 100% entry 3000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 65 °C)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274213",
+     "U": "https://www.techpowerup.com/vgabios/274213/asus-rx9070xt-16384-241204",
+     "T": "Firmware acoustic target/limit 965/4300 RPM; 100% entry 4300 RPM. Hotspot target 71 °C; fan stop requires all sensors below their thresholds (hotspot 55 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274212",
+     "U": "https://www.techpowerup.com/vgabios/274212/asus-rx9070xt-16384-241204-1",
+     "T": "Firmware acoustic target/limit 755/4300 RPM; 100% entry 4300 RPM. Hotspot target 77 °C; fan stop requires all sensors below their thresholds (hotspot 55 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "XFX Mercury · TechPowerUp ROM 274207",
+     "U": "https://www.techpowerup.com/vgabios/274207/xfx-rx9070xt-16384-241204",
+     "T": "Firmware acoustic target/limit 1600/3200 RPM; 100% entry 3200 RPM. Hotspot target 80 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C). The catalog shows stop thresholds of 65 °C for memory and VR sensors, and start thresholds of 80 °C for those sensors."
+    },
+    {
+     "S": "Sapphire Nitro+ · TechPowerUp ROM 273975",
+     "U": "https://www.techpowerup.com/vgabios/273975/sapphire-rx9070xt-16384-241213-2",
+     "T": "Firmware acoustic target/limit 1750/5000 RPM; 100% entry 5000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    },
+    {
+     "S": "Sapphire Nitro+ OC · TechPowerUp ROM 273689",
+     "U": "https://www.techpowerup.com/vgabios/273689/sapphire-rx9070xt-16384-241213",
+     "T": "Firmware acoustic target/limit 1750/5000 RPM; 100% entry 5000 RPM. Hotspot target 85 °C; fan stop requires all sensors below their thresholds (hotspot 50 °C), and any sensor crossing its start threshold can start the fans (hotspot 60 °C)."
+    }
+   ],
+   "firmwarePower": "304–340 W PPT",
+   "firmwareSummary": "Catalog ROMs span 304–340 W PPT. Match the board and ROM before using a limit.",
+   "firmwareFan": "XFX Mercury ROM 274207: 1,600 RPM acoustic target, 3,200 RPM limit. Hotspot stop/start thresholds are 50/60 °C with memory and VR sensors also considered.",
+   "profileSamples": {
+    "Performance": {
+     "D": "Sapphire Pulse · Cyberpunk 2077 test",
+     "L": [
+      "Voltage: −75 mV sample",
+      "Power cap: 100% of 304 W",
+      "VRAM: 20 Gbps stock",
+      "Cyberpunk FPS: About +3%"
+     ],
+     "Cap": 0,
+     "Pf": 3
+    },
+    "Max OC": {
+     "D": "ASRock Taichi OC · combined test",
+     "L": [
+      "Voltage: −35 mV sample",
+      "Core: +225 MHz sample",
+      "Board cap: 374 W max",
+      "VRAM: Test independently"
+     ]
+    },
+    "Silent": {
+     "D": "Sapphire Pulse · 70% power test",
+     "L": [
+      "Power cap: 70% of 304 W",
+      "Nominal cap: About 213 W",
+      "Voltage: Factory in this run",
+      "VRAM: 20 Gbps stock"
+     ],
+     "Cap": -30
+    }
    }
   },
   {
@@ -1901,7 +2282,7 @@
     {
      "T": "-75 mV with -15% power kept 100% of stock Steel Nomad at ~258 W instead of 304 W; -125 mV passed benchmarks but crashed in long sessions.",
      "S": "r/radeon owners",
-     "U": "https://lr.us.psf.lt/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
+     "U": "https://www.reddit.com/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -1926,6 +2307,265 @@
    "pl": {
     "min": -30,
     "max": 10
+   },
+   "verifiedSpecs": [
+    {
+     "T": "220 W typical board power for the RX 9070 reference specification.",
+     "S": "AMD",
+     "U": "https://newsroom.amd.com/news/amd-unveils-next-generation-amd-rdna-4-architectu/"
+    },
+    {
+     "S": "ASUS TUF Gaming",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-custom-design-test.91526/",
+     "T": "237 W default in Performance BIOS, 2,650 MHz advertised boost. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "PowerColor Hellhound",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-custom-design-test.91526/",
+     "T": "230 W OC / 220 W Silent. Advertised boost is 2,590 MHz OC / 2,520 MHz Silent. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "Sapphire Pulse",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-custom-design-test.91526/",
+     "T": "219 W default slider baseline, 2,520 MHz advertised boost. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "Sapphire Pure",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-custom-design-test.91526/",
+     "T": "245 W default, 2,700 MHz advertised boost. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "XFX Quicksilver OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-custom-design-test.91526/",
+     "T": "245 W default, 2,700 MHz advertised boost in the left switch position. ComputerBase lists a −30% to +10% slider range for the tested configuration."
+    },
+    {
+     "S": "Vastarmor Super Alloy White · TechPowerUp ROM 277106",
+     "U": "https://www.techpowerup.com/vgabios/277106/vastarmor-rx9070-16384-241125",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EFE 0033, ROM SHA-1 ce3cedd6d0de757c0cade48cd84c97595ee97da8. Firmware PPT 245 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Pulse · TechPowerUp ROM 274498",
+     "U": "https://www.techpowerup.com/vgabios/274498/sapphire-rx9070-16384-241205-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 2490, ROM SHA-1 d71f3cc1b756b2089b795a69b4c94d446fdc90bf. Firmware PPT 220 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS Prime OC · TechPowerUp ROM 274489",
+     "U": "https://www.techpowerup.com/vgabios/274489/asus-rx9070-16384-241204-5",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0618, ROM SHA-1 01bee520d450437b6f9c1f630512f34c0ecaca73. Firmware PPT 230 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS Prime · TechPowerUp ROM 274473",
+     "U": "https://www.techpowerup.com/vgabios/274473/asus-rx9070-16384-241204-4",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0618, ROM SHA-1 04486024532eed2a4cf707efe6fa065ffd3fb7b0. Firmware PPT 230 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "XFX Swift OC · TechPowerUp ROM 274466",
+     "U": "https://www.techpowerup.com/vgabios/274466/xfx-rx9070-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1EAE 8710, ROM SHA-1 8f6526ee26520f90c32b85975ac7e22e70f36af1. Firmware PPT 245 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 274452",
+     "U": "https://www.techpowerup.com/vgabios/274452/powercolor-rx9070-16384-241204-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2436, ROM SHA-1 738e409f36eae66e36658a93a439bc38d7837ce5. Firmware PPT 220 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS Prime OC · TechPowerUp ROM 274399",
+     "U": "https://www.techpowerup.com/vgabios/274399/asus-rx9070-16384-241204-3",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0618, ROM SHA-1 55ded2e2b5c0cb9a58d2fa95b9662302cef9668a. Firmware PPT 230 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Challenger · TechPowerUp ROM 274394",
+     "U": "https://www.techpowerup.com/vgabios/274394/asrock-rx9070-16384-241203-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5406, ROM SHA-1 fab244668c9c9eecdc0faac373ac33306fb3d3d7. Firmware PPT 220 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "Sapphire Pure OC · TechPowerUp ROM 274381",
+     "U": "https://www.techpowerup.com/vgabios/274381/sapphire-rx9070-16384-241205",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1DA2 4499, ROM SHA-1 6f7d805f6b6e7d86c49f18efaa13a9395fa0a51c. Firmware PPT 245 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274376",
+     "U": "https://www.techpowerup.com/vgabios/274376/asus-rx9070-16384-241204-2",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0614, ROM SHA-1 d9d5cd1d71bd4c67f244e408685528b4edc3a788. Firmware PPT 238 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Hellhound OC · TechPowerUp ROM 274363",
+     "U": "https://www.techpowerup.com/vgabios/274363/powercolor-rx9070-16384-241206",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2436, ROM SHA-1 fd6dddb5adaab7a58d39cc6c3adaef10d2a5b32c. Firmware PPT 230 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274271",
+     "U": "https://www.techpowerup.com/vgabios/274271/powercolor-rx9070-16384-250220",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2436, ROM SHA-1 60ffecfd8dfff354dcd2daea22482ab00450a4ee. Firmware PPT 230 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274265",
+     "U": "https://www.techpowerup.com/vgabios/274265/powercolor-rx9070-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 148C 2436, ROM SHA-1 c1220e535f8b397336955578c33cc8c291271b7f. Firmware PPT 220 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Steel Legend · TechPowerUp ROM 274236",
+     "U": "https://www.techpowerup.com/vgabios/274236/asrock-rx9070-16384-241203",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1849 5405, ROM SHA-1 6c279e15ab64f970dcf55789ef84480db8c42fb2. Firmware PPT 245 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274211",
+     "U": "https://www.techpowerup.com/vgabios/274211/asus-rx9070-16384-241204-1",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0614, ROM SHA-1 cc786ad9832a2741c720649f7bb3bbef7f1ee51a. Firmware PPT 238 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274210",
+     "U": "https://www.techpowerup.com/vgabios/274210/asus-rx9070-16384-241204",
+     "T": "Catalog VBIOS 023.008.000.068.000001, PCI subsystem 1043 0614, ROM SHA-1 c3a1f144e96f90d0278a2dc40ed8c85a3cd0e9f6. Firmware PPT 238 W; catalog memory clock 2518 MHz (GDDR6 field)."
+    },
+    {
+     "S": "ASRock Steel Legend · Favor Efficiency",
+     "T": "Ars Technica's board dropped from a 245 W default target to 220 W with Favor Efficiency, approximately 10% lower.",
+     "U": "https://arstechnica.com/gadgets/2025/03/amd-radeon-rx-9070-and-9070-xt-review-rdna-4-fixes-a-lot-of-amds-problems/"
+    },
+    {
+     "S": "Sapphire Pulse · stock baseline",
+     "T": "KitGuru measured 219.1 W average board draw across its 12-game 1080p suite at stock.",
+     "U": "https://www.kitguru.net/components/graphic-cards/dominic-moass/amd-rx-9070-review-ft-sapphire/all/1/"
+    },
+    {
+     "S": "Sapphire Pulse · 3DMark UV test",
+     "T": "The firsthand report tested stock, −25, −50 and −75 mV across several power targets. The RX 9070 sample crashed at −100 mV in Steel Nomad.",
+     "U": "https://www.computerbase.de/forum/threads/sapphire-pulse-9070-und-9070-xt-uv-und-power-tuning-test.2264172/"
+    },
+    {
+     "S": "Gigabyte Gaming OC · factory BIOS test",
+     "T": "The stock-firmware test combined +10% power, −80 mV and 2800 MHz VRAM. The separate modified-firmware results do not apply.",
+     "U": "https://theoverclockingpage.com/2026/01/16/unlock-rx-9070s-full-potential-overclocking-to-outshine-the-rx-9070-xt-guide-scores/?lang=en"
+    }
+   ],
+   "coolingEvidence": [
+    {
+     "S": "Vastarmor Super Alloy White · TechPowerUp ROM 277106",
+     "U": "https://www.techpowerup.com/vgabios/277106/vastarmor-rx9070-16384-241125",
+     "T": "Firmware acoustic target/limit 2500/3200 RPM; 100% entry 3200 RPM. Hotspot target 75 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "Sapphire Pulse · TechPowerUp ROM 274498",
+     "U": "https://www.techpowerup.com/vgabios/274498/sapphire-rx9070-16384-241205-1",
+     "T": "Firmware acoustic target/limit 1700/6000 RPM; 100% entry 6000 RPM. Hotspot target 70 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS Prime OC · TechPowerUp ROM 274489",
+     "U": "https://www.techpowerup.com/vgabios/274489/asus-rx9070-16384-241204-5",
+     "T": "Firmware acoustic target/limit 1000/3300 RPM; 100% entry 3650 RPM. Hotspot target 68 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS Prime · TechPowerUp ROM 274473",
+     "U": "https://www.techpowerup.com/vgabios/274473/asus-rx9070-16384-241204-4",
+     "T": "Firmware acoustic target/limit 1000/3300 RPM; 100% entry 3650 RPM. Hotspot target 68 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "XFX Swift OC · TechPowerUp ROM 274466",
+     "U": "https://www.techpowerup.com/vgabios/274466/xfx-rx9070-16384-241204",
+     "T": "Firmware acoustic target/limit 1600/3200 RPM; 100% entry 3200 RPM. Hotspot target 80 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "PowerColor Reaper · TechPowerUp ROM 274452",
+     "U": "https://www.techpowerup.com/vgabios/274452/powercolor-rx9070-16384-241204-1",
+     "T": "Firmware acoustic target/limit 1300/3300 RPM; 100% entry 3650 RPM. Hotspot target 88 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS Prime OC · TechPowerUp ROM 274399",
+     "U": "https://www.techpowerup.com/vgabios/274399/asus-rx9070-16384-241204-3",
+     "T": "Firmware acoustic target/limit 800/3300 RPM; 100% entry 3650 RPM. Hotspot target 85 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASRock Challenger · TechPowerUp ROM 274394",
+     "U": "https://www.techpowerup.com/vgabios/274394/asrock-rx9070-16384-241203-1",
+     "T": "Firmware acoustic target/limit 1500/2500 RPM; 100% entry 3600 RPM. Hotspot target 85 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 65 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "Sapphire Pure OC · TechPowerUp ROM 274381",
+     "U": "https://www.techpowerup.com/vgabios/274381/sapphire-rx9070-16384-241205",
+     "T": "Firmware acoustic target/limit 1700/5000 RPM; 100% entry 5000 RPM. Hotspot target 70 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274376",
+     "U": "https://www.techpowerup.com/vgabios/274376/asus-rx9070-16384-241204-2",
+     "T": "Firmware acoustic target/limit 1045/4300 RPM; 100% entry 4300 RPM. Hotspot target 62 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "PowerColor Hellhound OC · TechPowerUp ROM 274363",
+     "U": "https://www.techpowerup.com/vgabios/274363/powercolor-rx9070-16384-241206",
+     "T": "Firmware acoustic target/limit 1100/3300 RPM; 100% entry 3650 RPM. Hotspot target 89 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274271",
+     "U": "https://www.techpowerup.com/vgabios/274271/powercolor-rx9070-16384-250220",
+     "T": "Firmware acoustic target/limit 1000/3300 RPM; 100% entry 3650 RPM. Hotspot target 78 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "PowerColor Hellhound · TechPowerUp ROM 274265",
+     "U": "https://www.techpowerup.com/vgabios/274265/powercolor-rx9070-16384-241204",
+     "T": "Firmware acoustic target/limit 800/3300 RPM; 100% entry 3650 RPM. Hotspot target 90 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASRock Steel Legend · TechPowerUp ROM 274236",
+     "U": "https://www.techpowerup.com/vgabios/274236/asrock-rx9070-16384-241203",
+     "T": "Firmware acoustic target/limit 1500/3000 RPM; 100% entry 3600 RPM. Hotspot target 80 °C. Fan-stop hotspot threshold 50 °C (all sensors must meet their thresholds); fan-start hotspot threshold 65 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274211",
+     "U": "https://www.techpowerup.com/vgabios/274211/asus-rx9070-16384-241204-1",
+     "T": "Firmware acoustic target/limit 1045/4300 RPM; 100% entry 4300 RPM. Hotspot target 62 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274210",
+     "U": "https://www.techpowerup.com/vgabios/274210/asus-rx9070-16384-241204",
+     "T": "Firmware acoustic target/limit 645/4300 RPM; 100% entry 4300 RPM. Hotspot target 70 °C. Fan-stop hotspot threshold 55 °C (all sensors must meet their thresholds); fan-start hotspot threshold 60 °C (any sensor can trigger start)."
+    }
+   ],
+   "firmwarePower": "220–245 W PPT",
+   "firmwareSummary": "Catalog ROMs span 220–245 W PPT. Match the board and ROM before using a limit.",
+   "firmwareFan": "XFX Swift OC ROM 274466: 1,600 RPM acoustic target, 3,200 RPM limit. Hotspot stop/start thresholds are 50/60 °C with memory and VR sensors also considered.",
+   "profileSamples": {
+    "Silent": {
+     "D": "ASRock Steel Legend · Favor Efficiency",
+     "L": [
+      "Power cap: 220 W",
+      "Default cap: 245 W",
+      "Voltage: Factory",
+      "VRAM: 20 Gbps stock"
+     ],
+     "Cap": -10
+    },
+    "Balanced": {
+     "D": "Sapphire Pulse · stock baseline",
+     "L": [
+      "Power cap: 220 W",
+      "Rated boost: 2520 MHz",
+      "Avg. board draw: 219.1 W",
+      "VRAM: 20 Gbps stock"
+     ],
+     "Cap": 0,
+     "Pf": 0
+    },
+    "Performance": {
+     "D": "Sapphire Pulse · 3DMark UV test",
+     "L": [
+      "Voltage offsets: −25 to −75 mV",
+      "Power cap: Several targets tested",
+      "VRAM: 20 Gbps stock",
+      "Steel Nomad: −100 mV failed"
+     ]
+    },
+    "Max OC": {
+     "D": "Gigabyte Gaming OC · factory BIOS test",
+     "L": [
+      "Power cap: +10% over 240 W",
+      "Voltage: −80 mV sample",
+      "VRAM slider: 2800 MHz",
+      "Firmware: Factory BIOS"
+     ],
+     "Cap": 10
+    }
    }
   },
   {
@@ -1993,7 +2633,7 @@
     {
      "T": "-75 mV with -15% power kept 100% of stock Steel Nomad at ~258 W instead of 304 W; -125 mV passed benchmarks but crashed in long sessions.",
      "S": "r/radeon owners",
-     "U": "https://lr.us.psf.lt/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
+     "U": "https://www.reddit.com/r/radeon/comments/1j5roap/rx_9070_xt_underclock_outstanding_efficiency"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -2004,7 +2644,19 @@
    "pl": {
     "min": -30,
     "max": 10
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "T": "150 W typical board power for the 8 GB model.",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html"
+    },
+    {
+     "T": "160 W typical board power for the 16 GB model.",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+    }
+   ]
   },
   {
    "id": "rx7900xtx",
@@ -2064,17 +2716,17 @@
     {
      "T": "RX 7900 XTX reference overclock results (1065 mV, +15%, VRAM 2700).",
      "S": "Reddit r/Amd",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j2nbcpf/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j2nbcpf/?context=3"
     },
     {
      "T": "AMD GPUs guide: undervolt step method.",
      "S": "Reddit r/overclocking",
-     "U": "https://cal1.lr.ggtyler.dev/r/overclocking/comments/1kpkqn3/amd_gpus_guide_fixes"
+     "U": "https://www.reddit.com/r/overclocking/comments/1kpkqn3/amd_gpus_guide_fixes"
     },
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -2109,6 +2761,24 @@
    "pl": {
     "min": -10,
     "max": 15
+   },
+   "verifiedSpecs": [
+    {
+     "S": "AMD reference undervolt test",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/amd-radeon-rx-7900-xtx-xt-test.82703/seite-6",
+     "T": "ComputerBase tested a 1,100 mV versus 1,150 mV voltage setting. In Metro Exodus the tested GPU reached 2,520 MHz versus 2,483 MHz."
+    }
+   ],
+   "profileSamples": {
+    "Performance": {
+     "D": "AMD reference · Metro Exodus test",
+     "L": [
+      "Voltage: 1100 mV setting",
+      "Observed core: 2520 MHz",
+      "Stock comparison: 2483 MHz",
+      "VRAM: Test independently"
+     ]
+    }
    }
   },
   {
@@ -2161,7 +2831,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -2251,7 +2921,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -2708,6 +3378,38 @@
    "pl": {
     "min": -50,
     "max": 50
+   },
+   "verifiedSpecs": [
+    {
+     "S": "AMD reference",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-5700-xt-test.68313/seite-3",
+     "T": "ComputerBase tested a 2,050 MHz clock setting and 1,200 mV in WattMan. At maximum tested power it saw 2,000 MHz in some games. The memory setting reached 7,600 MHz on the review's scale."
+    },
+    {
+     "S": "TechPowerUp review",
+     "T": "At launch, Navi Wattman misreported memory clocks (875 MHz shown = 1750 MHz real) and memory OC flickered/crashed a few MHz past stock. Use current drivers and GPU-Z for real clocks.",
+     "U": "https://www.techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
+    }
+   ],
+   "proven": [
+    {
+     "C": "Power limit max, fan 61%, core 2086 MHz, memory 1840 MHz (reference card)",
+     "R": "+5.6% in Unigine Heaven. Memory beyond 1840 MHz crashed instantly; 1 MHz more core crashed too. Launch-driver review: Wattman showed half the real memory clock and broke thermal policy when touched.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/amd-radeon-rx-5700-xt/33.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RX 5700 XT reference · tested settings",
+     "Pf": 6,
+     "L": [
+      "Core: 2086 MHz fixed",
+      "VRAM: 1840 MHz",
+      "Power: max slider",
+      "Fan: 61% fixed"
+     ]
+    }
    }
   },
   {
@@ -2768,7 +3470,7 @@
     {
      "T": "RTX 5090 undervolt data: 70% power target ~402 W at 95% of default FPS; curve tests.",
      "S": "Reddit r/hardware",
-     "U": "https://axebps-redlib.hf.space/r/hardware/comments/1in6ad7/rtx_5090_undervolt_data"
+     "U": "https://www.reddit.com/r/hardware/comments/1in6ad7/rtx_5090_undervolt_data"
     },
     {
      "T": "RTX 5090 owners need a separate undervolt per game for full stability.",
@@ -2810,7 +3512,14 @@
     "min": 67,
     "maxLo": 100,
     "maxHi": 100
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-rtx-5090-test.91081/seite-13",
+     "T": "ComputerBase tested a 575 W default and 600 W maximum power target (about 104% of default)."
+    }
+   ]
   },
   {
    "id": "rtx5080",
@@ -2901,6 +3610,26 @@
     "min": 69,
     "maxLo": 111,
     "maxHi": 125
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-rtx-5080-test.91176/seite-9",
+     "T": "ComputerBase tested a 390 W maximum power target. Its sample completed the test suite with +453 MHz core and +2,000 MHz memory on the tuning tool's scale, reaching 34 Gbps effective."
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 5080 FE · Final Fantasy XVI",
+     "L": [
+      "Core: +453 MHz setting",
+      "Board cap: 390 W max",
+      "VRAM: +2000 MHz tool scale",
+      "Effective memory: 34 Gbps"
+     ],
+     "Pw": 10,
+     "Pf": 11
+    }
    }
   },
   {
@@ -3005,7 +3734,14 @@
     "min": 83,
     "maxLo": 110,
     "maxHi": 117
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "MSI Ventus 3X OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-rtx-5070-ti-test.91379/seite-9",
+     "T": "ComputerBase's sample had a locked 300 W ceiling. It reported a +376 MHz core setting and +2,000 MHz on the memory slider during its testing."
+    }
+   ]
   },
   {
    "id": "rtx4090",
@@ -3080,7 +3816,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -3114,7 +3850,19 @@
     "min": 33,
     "maxLo": 120,
     "maxHi": 133
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "T": "450 W total graphics power for the Founders Edition.",
+     "S": "NVIDIA",
+     "U": "https://www.nvidia.com/en-in/geforce/graphics-cards/40-series/rtx-4090/"
+    },
+    {
+     "T": "The tested Founders Edition exposed a 133% power target. This result applies to the tested card.",
+     "S": "Notebookcheck test",
+     "U": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-4090-Founders-Edition-Review-Unrivaled-4K-100-fps-behemoth-for-US-400-less-than-the-RTX-3090-Ti.668255.0.html"
+    }
+   ]
   },
   {
    "id": "rtx4080",
@@ -3176,7 +3924,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -3190,7 +3938,14 @@
     "min": 47,
     "maxLo": 100,
     "maxHi": 131
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/nvidia-aus-msi-zotac-geforce-rtx-4080-test.82422/seite-3",
+     "T": "ComputerBase tested +147 MHz core and +1,500 MHz on its memory scale. Doom Eternal averaged 2,736 MHz core and drew 320 W at those tested settings."
+    }
+   ]
   },
   {
    "id": "rtx4070",
@@ -3263,7 +4018,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -3303,6 +4058,23 @@
     "min": 50,
     "maxLo": 100,
     "maxHi": 149
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-rtx-4070-fe-test.83825/seite-3",
+     "T": "ComputerBase tested a 220 W maximum target. Its sample reached almost 3,000 MHz in games with up to +253 MHz core, and 12,000 MHz on the review's memory scale (+1,500 MHz)."
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 4070 FE · ComputerBase sample",
+     "L": [
+      "Core: +253 MHz setting",
+      "Board cap: 220 W max",
+      "VRAM: +1500 MHz tool scale"
+     ]
+    }
    }
   },
   {
@@ -3367,7 +4139,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -3412,6 +4184,30 @@
     "min": 31,
     "maxLo": 100,
     "maxHi": 110
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition 10 GB",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3080-test.73540/seite-5",
+     "T": "ComputerBase tested a 320 W default and 370 W maximum power target. Its sample tolerated a +74 MHz core offset and reached 10,752 MHz on the review's memory clock scale (about 21 Gbps effective)."
+    }
+   ],
+   "coolingEvidence": [
+    {
+     "S": "NVIDIA Founders Edition 10 GB",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3080-test.73540/seite-5",
+     "T": "ComputerBase observed about 2,500 RPM and a GPU temperature under 80 °C during its roughly 370 W OC test."
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 3080 FE 10 GB · tested settings",
+     "L": [
+      "Core: +74 MHz setting",
+      "Board cap: 370 W max",
+      "VRAM: About 21 Gbps effective"
+     ]
+    }
    }
   },
   {
@@ -3476,7 +4272,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -3576,7 +4372,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -3680,6 +4476,25 @@
     "min": 53,
     "maxLo": 106,
     "maxHi": 106
+   },
+   "proven": [
+    {
+     "C": "+150 MHz base offset, memory 2045 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1879 to 1964 MHz; +8.4% in Unigine Heaven. RTX 2070 Super Founders Edition sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvida-geforce-rtx-2070-super/32.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2070 Super FE · tested settings",
+     "Pf": 8,
+     "L": [
+      "Core: +150 MHz offset",
+      "VRAM: 2045 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -3752,6 +4567,25 @@
     "min": 56,
     "maxLo": 108,
     "maxHi": 120
+   },
+   "proven": [
+    {
+     "C": "+150 MHz base offset, memory 1955 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1975 to 2099 MHz; +8.0% in Unigine Heaven. Gigabyte GTX 1660 Super Gaming Pro OC sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/gigabyte-geforce-gtx-1660-super-gaming-pro-oc/35.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "Gigabyte GTX 1660 Super · tested settings",
+     "Pf": 8,
+     "L": [
+      "Core: +150 MHz offset",
+      "VRAM: 1955 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -3866,7 +4700,31 @@
      "S": "TechPowerUp",
      "U": "https://techpowerup.com/review/intel-arc-b580/40.html"
     }
-   ]
+   ],
+   "verifiedSpecs": [
+    {
+     "T": "190 W total board power and 2,670 MHz graphics clock.",
+     "S": "Intel",
+     "U": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+    },
+    {
+     "S": "Intel Limited Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/intel-arc-b580-limited-edition-test.90585/seite-7",
+     "T": "ComputerBase tested +250 MHz with a 120% power target, reporting a 3,100 MHz core clock in its games. It reported 9,500 to 10,752 MHz on its memory scale and left voltage unchanged."
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "Arc B580 Limited Edition · tested settings",
+     "L": [
+      "Core: +250 MHz setting",
+      "Power target: 120% of stock",
+      "Observed core: 3100 MHz",
+      "Voltage: Stock in test"
+     ],
+     "Cap": 20
+    }
+   }
   },
   {
    "id": "arca770",
@@ -3887,6 +4745,14 @@
      "T": "Intel Arc graphics overclocking 101 (A770 Limited Edition).",
      "S": "Intel",
      "U": "https://game.intel.com/stories/intel-arc-graphics-overclocking-101/"
+    }
+   ],
+   "proven": [
+    {
+     "C": "Maximum stable offsets in Arc Control, power limit 190 to 228 W (Arc A770 LE)",
+     "R": "Average 2603 MHz, memory 2000 MHz, 149.3 FPS in the Heaven test. A750 reached 2576 MHz / 2000 MHz (134.7 FPS). Voltage offset range goes up to 0.27 V.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/intel-arc-a770/40.html"
     }
    ]
   },
@@ -3943,7 +4809,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -3965,7 +4831,22 @@
    "pl": {
     "min": -10,
     "max": 15
-   }
+   },
+   "proven": [
+    {
+     "C": "Power limit +15%, max clock slider 5000, min clock 2800 as guidance, undervolt from 1.15 V (Sapphire Pulse method)",
+     "R": "Reviewed sample: cards typically go unstable around 950 mV; add 50 mV back for margin. Memory from 2600 MHz in 10-20 MHz steps; too-high memory crashes outright (no artifacts/slowdown).",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/sapphire-radeon-rx-7700-xt-pulse/40.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "RDNA 3 undervolting frees power headroom that the clock algorithm spends on higher frequencies: clock sliders alone barely change performance. Min clock is guidance for the algorithm, not a hard floor.",
+     "U": "https://www.techpowerup.com/review/sapphire-radeon-rx-7700-xt-pulse/40.html"
+    }
+   ]
   },
   {
    "id": "rx7600",
@@ -4020,7 +4901,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -4042,7 +4923,22 @@
    "pl": {
     "min": -6,
     "max": 12
-   }
+   },
+   "proven": [
+    {
+     "C": "Power limit +12% (slider max), memory 2400 MHz (slider max), max frequency 3000 MHz, voltage lowered from 1.2 V to 1.025 V",
+     "R": "Average 2890 MHz, 36.2 FPS in the Heaven test (AMD reference). ASRock Phantom Gaming reached 2961 MHz. 1.025 V was the instability point on the reviewed sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/amd-radeon-rx-7600/40.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "AMD caps the RX 7600 hard: power slider ends at +12%, memory slider at 2400 MHz, max frequency at 3000 MHz (+3%). Undervolting from the 1.2 V default is where the remaining headroom is.",
+     "U": "https://www.techpowerup.com/review/amd-radeon-rx-7600/40.html"
+    }
+   ]
   },
   {
    "id": "rx6600xt",
@@ -4104,7 +5000,32 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "verifiedSpecs": [
+    {
+     "S": "PowerColor Red Devil",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/sapphire-powercolor-xfx-msi-radeon-rx-6600-xt-custom-test.77548/",
+     "T": "ComputerBase identified GPU power targets of 145 W in OC BIOS and 135 W in Silent BIOS. These figures describe GPU power rather than total board power."
+    },
+    {
+     "S": "Sapphire Pulse and XFX Merc 308",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/sapphire-powercolor-xfx-msi-radeon-rx-6600-xt-custom-test.77548/",
+     "T": "ComputerBase identified GPU power targets of 135 W on Pulse and 145 W on Merc 308. These figures describe GPU power rather than total board power."
+    },
+    {
+     "S": "TechPowerUp review",
+     "T": "RDNA 2 memory has error correction: too-high memory OC does not crash or artifact, it silently lowers FPS. Find the sweet spot by measuring, not by waiting for a crash.",
+     "U": "https://www.techpowerup.com/review/sapphire-radeon-rx-6600-xt-pulse-oc/36.html"
+    }
+   ],
+   "proven": [
+    {
+     "C": "Power limit raised, maximum stable clock/memory sliders (Sapphire Pulse)",
+     "R": "Average 2713 MHz, memory 2300 MHz, 134.4 FPS in the Heaven test. ASUS STRIX OC reached 2797 MHz / 2275 MHz (137.2 FPS).",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/sapphire-radeon-rx-6600-xt-pulse-oc/36.html"
+    }
+   ]
   },
   {
    "id": "rx6600",
@@ -4166,7 +5087,22 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "proven": [
+    {
+     "C": "Power limit raised first; max-clock slider max, min-clock slightly below (PowerColor Fighter)",
+     "R": "Average 2546 MHz, memory 1900 MHz, 113.1 FPS in the Heaven test. Maxing BOTH clock sliders gave negative scaling; the sweet spot needed repeated runs.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/powercolor-radeon-rx-6600-fighter/39.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "RDNA 2 will not raise clocks while power-limited: raise the power limit first or the overclock does nothing (or scales negatively). AMD caps the slider ranges.",
+     "U": "https://www.techpowerup.com/review/powercolor-radeon-rx-6600-fighter/39.html"
+    }
+   ]
   },
   {
    "id": "rtx5070",
@@ -4246,7 +5182,84 @@
     "min": 70,
     "maxLo": 100,
     "maxHi": 120
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/",
+     "T": "250 W default, 275 W maximum (110% of default) and 2,512 MHz advertised boost on the tested board."
+    },
+    {
+     "S": "ASUS TUF Gaming",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/",
+     "T": "250 W default, 300 W maximum (120% of default) and 2,610 MHz advertised boost on the tested board."
+    },
+    {
+     "S": "MSI Gaming Trio",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/",
+     "T": "250 W default, 280 W maximum (112% of default) and 2,610 MHz advertised boost on the tested board."
+    },
+    {
+     "S": "Zotac Solid (non-OC)",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/",
+     "T": "250 W default, 275 W maximum (110% of default) and 2,512 MHz advertised boost on the tested board."
+    },
+    {
+     "S": "Palit GamingPro OC · TechPowerUp ROM 274217",
+     "U": "https://www.techpowerup.com/vgabios/274217/palit-rtx5070-12288-250211-1",
+     "T": "VBIOS 98.05.28.00.1D, PCI subsystem 1569 F324, ROM SHA-1 32735c302d5dd6279ffdbb66493462299f79180f. Target 250 W, limit 250 W; firmware adjustment −30% to +0%. Catalog boost 2512 MHz and GDDR7 memory clock 1750 MHz."
+    },
+    {
+     "S": "Zotac Solid · TechPowerUp ROM 274205",
+     "U": "https://www.techpowerup.com/vgabios/274205/zotac-rtx5070-12288-250212",
+     "T": "VBIOS 98.05.28.00.48, PCI subsystem 19DA 1764, ROM SHA-1 ebeae69c3645e35e02ac69d00673c1ab4fa0a0f2. Target 250 W, limit 275 W; firmware adjustment −30% to +10%. Catalog boost 2512 MHz and GDDR7 memory clock 1750 MHz."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274185",
+     "U": "https://www.techpowerup.com/vgabios/274185/asus-rtx5070-12288-250212-1",
+     "T": "VBIOS 98.05.28.00.64, PCI subsystem 1043 89F2, ROM SHA-1 d18c539c8cd49bab9b39b54fe6f393116d75bdb8. Target 250 W, limit 300 W; firmware adjustment −30% to +20%. Catalog boost 2610 MHz and GDDR7 memory clock 1750 MHz."
+    },
+    {
+     "S": "ASUS TUF OC · TechPowerUp ROM 274183",
+     "U": "https://www.techpowerup.com/vgabios/274183/asus-rtx5070-12288-250212",
+     "T": "VBIOS 98.05.28.00.65, PCI subsystem 1043 89F2, ROM SHA-1 753dc40f9039c21249b1806c03caec7799bf9d9c. Target 250 W, limit 300 W; firmware adjustment −30% to +20%. Catalog boost 2610 MHz and GDDR7 memory clock 1750 MHz."
+    },
+    {
+     "S": "Palit GamingPro OC · TechPowerUp ROM 274164",
+     "U": "https://www.techpowerup.com/vgabios/274164/palit-rtx5070-12288-250211",
+     "T": "VBIOS 98.05.28.00.1B, PCI subsystem 1569 F324, ROM SHA-1 d51a2efb55e329b7f39593ec02343493ba7a5372. Target 250 W, limit 300 W; firmware adjustment −30% to +20%. Catalog boost 2572 MHz and GDDR7 memory clock 1750 MHz."
+    },
+    {
+     "S": "MSI Gaming Trio OC · TechPowerUp ROM 274162",
+     "U": "https://www.techpowerup.com/vgabios/274162/msi-rtx5070-12288-250211",
+     "T": "VBIOS 98.05.28.00.33, PCI subsystem 1462 5322, ROM SHA-1 2de082bb0fbd7d735b3e01feabc188aa5fb1d10e. Target 250 W, limit 280 W; firmware adjustment −30% to +12%. Catalog boost 2610 MHz and GDDR7 memory clock 1750 MHz."
+    }
+   ],
+   "coolingEvidence": [
+    {
+     "S": "NVIDIA Founders Edition",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/seite-2",
+     "T": "2,500 RPM and 74 °C GPU in ComputerBase's 30-minute load test."
+    },
+    {
+     "S": "ASUS TUF Gaming",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/seite-2",
+     "T": "1,380 RPM and 61 °C GPU in Performance BIOS / 910 RPM and 68 °C GPU in Quiet BIOS in ComputerBase's 30-minute load test."
+    },
+    {
+     "S": "MSI Gaming Trio",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/seite-2",
+     "T": "1,425 RPM and 60 °C GPU in ComputerBase's 30-minute load test."
+    },
+    {
+     "S": "Zotac Solid cooling sample",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-5070-custom-design-test.91904/seite-2",
+     "T": "1,580 RPM and 64 °C GPU in ComputerBase's 30-minute load test."
+    }
+   ],
+   "firmwarePower": "250–300 W max",
+   "firmwareSummary": "Catalog ROMs start at 250 W; maximums range from 250 to 300 W by ROM.",
+   "firmwareFan": "ComputerBase measured 1,380 RPM in ASUS TUF Performance mode and 910 RPM in Quiet mode after 30 minutes."
   },
   {
    "id": "rtx4070tis",
@@ -4306,7 +5319,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -4392,7 +5405,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -4480,7 +5493,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -4560,7 +5573,7 @@
     {
      "T": "Flatten the curve at your card's stock boost (method 2): effective clocks stay much closer to target than a plain offset.",
      "S": "r/nvidia",
-     "U": "https://lr.in.psf.lt/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
+     "U": "https://www.reddit.com/r/nvidia/comments/ybxa3c/there_are_two_methods_people_follow_when/iwiqh73/?context=3"
     },
     {
      "T": "Reference boost clock, memory and board power from the official specifications.",
@@ -4642,7 +5655,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -4742,7 +5755,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -4846,6 +5859,25 @@
     "min": 78,
     "maxLo": 100,
     "maxHi": 125
+   },
+   "proven": [
+    {
+     "C": "+160 MHz base offset, memory 2090 MHz (stock power/voltage/fan)",
+     "R": "Maximum Boost 1920 to 2010 MHz; +9.5% in Unigine Heaven. RTX 2060 Founders Edition sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2060-founders-edition/36.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2060 FE · tested settings",
+     "Pf": 10,
+     "L": [
+      "Core: +160 MHz offset",
+      "VRAM: 2090 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -4915,6 +5947,25 @@
     "min": 60,
     "maxLo": 100,
     "maxHi": 100
+   },
+   "proven": [
+    {
+     "C": "+190 MHz base offset, memory 2460 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1941 to 2117 MHz; +15.5% in Unigine Heaven. MSI GTX 1650 Gaming X sample (GDDR5).",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/msi-geforce-gtx-1650-gaming-x/32.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "MSI GTX 1650 Gaming X · tested settings",
+     "Pf": 16,
+     "L": [
+      "Core: +190 MHz offset",
+      "VRAM: 2460 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5532,6 +6583,25 @@
     "min": 70,
     "maxLo": 100,
     "maxHi": 120
+   },
+   "proven": [
+    {
+     "C": "+145 MHz base offset, memory 1925 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1982 to 2095 MHz; +12.4% in Unigine Heaven. ASUS GTX 1650 Super STRIX OC sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/asus-geforce-gtx-1650-super-strix-oc/33.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "ASUS GTX 1650 Super STRIX · tested settings",
+     "Pf": 12,
+     "L": [
+      "Core: +145 MHz offset",
+      "VRAM: 1925 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5670,6 +6740,25 @@
     "min": 54,
     "maxLo": 108,
     "maxHi": 120
+   },
+   "proven": [
+    {
+     "C": "+200 MHz base offset, memory 1650 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1836 to 1945 MHz; +9.2% in Unigine Heaven. Zotac GTX 1660 Ti sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/zotac-geforce-gtx-1660-ti/33.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "Zotac GTX 1660 Ti · tested settings",
+     "Pf": 9,
+     "L": [
+      "Core: +200 MHz offset",
+      "VRAM: 1650 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5740,6 +6829,25 @@
     "min": 71,
     "maxLo": 100,
     "maxHi": 114
+   },
+   "proven": [
+    {
+     "C": "+200 MHz base offset, memory 1995 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1959 MHz; +8.7% in Unigine Heaven. RTX 2060 Super reference sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2060-super/32.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2060 Super · tested settings",
+     "Pf": 9,
+     "L": [
+      "Core: +200 MHz offset",
+      "VRAM: 1995 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5809,6 +6917,32 @@
     "min": 71,
     "maxLo": 100,
     "maxHi": 114
+   },
+   "proven": [
+    {
+     "C": "+170 MHz base offset, memory 1985 MHz (stock power/voltage/fan)",
+     "R": "Maximum Boost 1935 to 2040 MHz; +8.1% in Unigine Heaven. RTX 2070 Founders Edition sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2070-founders-edition/36.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "Turing always sits in its power limit: lighter loads boost higher and can crash an overclock that passed a heavy test. Test several games, not one benchmark.",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2070-founders-edition/36.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2070 FE · tested settings",
+     "Pf": 8,
+     "L": [
+      "Core: +170 MHz offset",
+      "VRAM: 1985 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5878,6 +7012,25 @@
     "min": 58,
     "maxLo": 110,
     "maxHi": 131
+   },
+   "proven": [
+    {
+     "C": "+165 MHz base offset, memory 1980 MHz (stock power/voltage/fan)",
+     "R": "Maximum Boost 1995 to 2100 MHz; +9.0% in Unigine Heaven. RTX 2080 Founders Edition sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2080-founders-edition/36.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2080 FE · tested settings",
+     "Pf": 9,
+     "L": [
+      "Core: +165 MHz offset",
+      "VRAM: 1980 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -5947,6 +7100,32 @@
     "min": 50,
     "maxLo": 100,
     "maxHi": 125
+   },
+   "proven": [
+    {
+     "C": "+130 MHz base offset, memory 2300 MHz (stock power/voltage/fan)",
+     "R": "Average GPU clock 1919 to 2008 MHz; +8.3% in Unigine Heaven. RTX 2080 Super Founders Edition sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2080-super-founders-edition/32.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "Board spread at the same settings: MSI Gaming X Trio averaged 2063 MHz / 2295 MHz memory, Zotac AMP Extreme 2053 MHz / 2255 MHz, FE 2008 MHz / 2300 MHz. Cooler and power delivery move the result.",
+     "U": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2080-super-founders-edition/32.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "RTX 2080 Super FE · tested settings",
+     "Pf": 8,
+     "L": [
+      "Core: +130 MHz offset",
+      "VRAM: 2300 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -6071,7 +7250,7 @@
     {
      "T": "RTX 3070: 1850-1900 MHz at 0.85 V with +1000 memory is a common stable setting.",
      "S": "r/nvidia guide",
-     "U": "https://axebps-redlib.hf.space/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
+     "U": "https://www.reddit.com/r/nvidia/comments/jn878f/small_beginners_undervolting_guide_for_rtx_3070_fe"
     },
     {
      "T": "On GDDR6X cards memory past +250 MHz can lower FPS (error correction).",
@@ -6091,6 +7270,25 @@
     "min": 77,
     "maxLo": 100,
     "maxHi": 110
+   },
+   "proven": [
+    {
+     "C": "Maximum stable offsets, stock power (MSI RTX 3050 Gaming X 8 GB)",
+     "R": "Average GPU clock 2117 MHz, memory 2070 MHz; 89.4 FPS in the Unigine Heaven test, +9.3% over stock. ASUS STRIX OC sample reached 2193 MHz / 2060 MHz (90.9 FPS).",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/msi-geforce-rtx-3050-gaming-x/38.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "MSI RTX 3050 Gaming X 8 GB · tested settings",
+     "Pf": 9,
+     "L": [
+      "Core: 2117 MHz average",
+      "VRAM: 2070 MHz",
+      "Power: stock limit"
+     ]
+    }
    }
   },
   {
@@ -6166,6 +7364,45 @@
     "min": 83,
     "maxLo": 100,
     "maxHi": 111
+   },
+   "verifiedSpecs": [
+    {
+     "T": "MSI tested an 83% power target on its RTX 5060 Ti sample. This is a power cap on the tested board.",
+     "S": "MSI test",
+     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2"
+    },
+    {
+     "S": "MSI undervolt test",
+     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-2",
+     "T": "MSI reported about 2,800 MHz at 900 mV on its RTX 5060 Ti sample in Kombustor. Long-term stability requires further testing."
+    },
+    {
+     "S": "MSI overclock test",
+     "U": "https://www.msi.com/blog/rtx-5070-5060ti-overclocking-undervolting-guide-with-msi-afterburner-part-1",
+     "T": "MSI's RTX 5060 Ti sample exposed a 122% maximum power target. In its manual test, Kombustor failed at a +400 MHz core offset."
+    }
+   ],
+   "profileSamples": {
+    "Silent": {
+     "D": "MSI RTX 5060 Ti · power cap test",
+     "L": [
+      "Power limit: 83% of stock",
+      "Voltage: Factory curve",
+      "Core: Automatic boost",
+      "VRAM: Test independently"
+     ],
+     "Cap": -17
+    },
+    "Performance": {
+     "D": "MSI RTX 5060 Ti · Kombustor UV test",
+     "L": [
+      "Voltage: 900 mV sample",
+      "Core target: About 2800 MHz",
+      "Power limit: 100% for curve test",
+      "VRAM: Test independently"
+     ],
+     "Cap": 0
+    }
    }
   },
   {
@@ -6240,7 +7477,22 @@
     "min": 85,
     "maxLo": 100,
     "maxHi": 110
-   }
+   },
+   "proven": [
+    {
+     "C": "MSI RTX 5060 Gaming OC: maximum stable core, memory +375 MHz, power limit 155 to 170 W",
+     "R": "Average 3202 MHz, 45.6 FPS in the Heaven test at 155 W; 45.9 FPS at the 170 W maximum. Zotac Solo (145 W locked) averaged 2915 MHz, 43.1 FPS.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/zotac-geforce-rtx-5060-solo-8-gb/41.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp review",
+     "T": "Blackwell driver caps memory overclocking at +375 MHz: higher requests are clamped, not applied. The Hot Spot sensor is gone; use GPU Temperature and Memory Temperature.",
+     "U": "https://www.techpowerup.com/review/zotac-geforce-rtx-5060-solo-8-gb/41.html"
+    }
+   ]
   },
   {
    "id": "rtx5050",
@@ -6696,7 +7948,22 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "proven": [
+    {
+     "C": "Undervolt + raised power limit, water-cooled test card (Igor Wallossek)",
+     "R": "+20 W (+7%) power with lower voltage gave +5% performance. Overclocking at stock voltage instead cost +41% power for +11% FPS. Undervolt alone at stock power limit saved under 2 W and lowered clocks.",
+     "S": "Tom's Hardware",
+     "U": "https://www.tomshardware.com/reviews/amd-radeon-rx-vega-64-undervolting,5234-4.html"
+    }
+   ],
+   "verifiedSpecs": [
+    {
+     "S": "Tom's Hardware",
+     "T": "Vega's AVFS telemetry makes manual undervolting at the stock power limit counterproductive: it cancels the telemetry's balancing. Lower voltage only pays when the power limit is raised at the same time; for a quiet card, lower the power limit instead.",
+     "U": "https://www.tomshardware.com/reviews/amd-radeon-rx-vega-64-undervolting,5234-2.html"
+    }
+   ]
   },
   {
    "id": "radeonvii",
@@ -6878,6 +8145,25 @@
    "pl": {
     "min": -50,
     "max": 20
+   },
+   "proven": [
+    {
+     "C": "Core slider max (1820 MHz Boost), memory 1860 MHz (Wattman slider cap)",
+     "R": "Average GPU clock 1712 to 1760 MHz; +2.1% in Unigine Heaven. Both sliders hit AMD's adjustment range, not the silicon limit. Sapphire Pulse sample.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/sapphire-radeon-rx-5600-xt-pulse/33.html"
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "Sapphire RX 5600 XT Pulse · tested settings",
+     "Pf": 2,
+     "L": [
+      "Core: 1820 MHz Boost",
+      "VRAM: 1860 MHz (slider cap)",
+      "Power: stock"
+     ]
+    }
    }
   },
   {
@@ -6940,7 +8226,14 @@
    "pl": {
     "min": -50,
     "max": 10
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "AMD reference",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-5700-xt-test.68313/seite-3",
+     "T": "ComputerBase tested 1,850 MHz as the maximum clock setting on its reference card, with roughly 1,800 MHz observed under load at 1,100 mV. It also reported 7,440 MHz on its memory clock scale."
+    }
+   ]
   },
   {
    "id": "rx6400",
@@ -7109,7 +8402,15 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "proven": [
+    {
+     "C": "Maximum stable sliders (MSI RX 6650 XT Gaming X)",
+     "R": "Average 2814 MHz, memory 2400 MHz, 138.8 FPS in the Heaven test.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/msi-radeon-rx-6650-xt-gaming-x/37.html"
+    }
+   ]
   },
   {
    "id": "rx7600xt",
@@ -7159,7 +8460,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -7242,7 +8543,7 @@
     {
      "T": "RX 7900 XTX daily game-stable: 1065 mV, +15% power, 2700 MHz memory, max clock 3050 MHz.",
      "S": "r/Amd owner",
-     "U": "https://redlib.reallyaweso.me/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
+     "U": "https://www.reddit.com/r/Amd/comments/zn0jh5/rx_7900_xtx_reference_overclock_results/j0ee0ep/?context=3"
     },
     {
      "T": "RX 7900 XT stable at 1075 mV: peak power in Helldivers 2 dropped from about 310 W to 260 W.",
@@ -7264,7 +8565,14 @@
    "pl": {
     "min": -10,
     "max": 15
-   }
+   },
+   "verifiedSpecs": [
+    {
+     "S": "TechPowerUp driver retest",
+     "U": "https://www.techpowerup.com/320715/amd-24-3-1-drivers-unlock-rx-7900-gre-memory-oc-limits-additional-performance-boost-tested?cp=2",
+     "T": "TechPowerUp reported 2,316 MHz memory in the original test and 2,604 MHz after updating to AMD Adrenalin 24.3.1. Driver versions affected accessible memory settings."
+    }
+   ]
   },
   {
    "id": "arca580",
@@ -7300,7 +8608,15 @@
      "U": "https://www.techpowerup.com/gpu-specs/"
     }
    ],
-   "checked": "2026-11-15"
+   "checked": "2026-11-15",
+   "proven": [
+    {
+     "C": "Maximum stable offsets (ASRock Arc A580 Challenger)",
+     "R": "Average 2570 MHz, memory 2000 MHz, 36.6 FPS in the Heaven test. Sparkle Orc sample: 2506 MHz / 2000 MHz, 36.0 FPS.",
+     "S": "TechPowerUp review",
+     "U": "https://www.techpowerup.com/review/asrock-arc-a580-challenger/40.html"
+    }
+   ]
   },
   {
    "id": "arca380",
@@ -7850,7 +9166,87 @@
      "S": "Overclock3D",
      "U": "https://overclock3d.net/news/gpu-displays/intel-showcases-excellent-overclocking-support-for-arc-battlemage-gpus/"
     }
+   ],
+   "verifiedSpecs": [
+    {
+     "T": "150 W total board power and 2,500 MHz graphics clock.",
+     "S": "Intel",
+     "U": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html"
+    }
    ]
+  },
+  {
+   "id": "rx9070gre",
+   "name": "Radeon RX 9070 GRE",
+   "family": "rdna4",
+   "match": [
+    "RX\\s*9070\\s*GRE\\b"
+   ],
+   "verifiedSpecs": [
+    {
+     "T": "220 W typical board power (AMD specification).",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html"
+    }
+   ]
+  },
+  {
+   "id": "rx9060xt-8gb",
+   "name": "Radeon RX 9060 XT (8 GB)",
+   "family": "rdna4",
+   "match": [
+    "RX\\s*9060\\s*XT\\s*\\(?8\\s*GB\\b"
+   ],
+   "verifiedSpecs": [
+    {
+     "T": "150 W typical board power (AMD specification).",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html"
+    }
+   ]
+  },
+  {
+   "id": "rx9060xt-16gb",
+   "name": "Radeon RX 9060 XT (16 GB)",
+   "family": "rdna4",
+   "match": [
+    "RX\\s*9060\\s*XT\\s*\\(?16\\s*GB\\b"
+   ],
+   "verifiedSpecs": [
+    {
+     "T": "160 W typical board power (AMD specification).",
+     "S": "AMD",
+     "U": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+    },
+    {
+     "S": "XFX Swift OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-7",
+     "T": "ComputerBase reported a 180 W default and 198 W maximum (+10%). The tested card ran at 3,481 MHz in Final Fantasy XVI with a +350 MHz core setting and the power slider at its maximum."
+    },
+    {
+     "S": "XFX Swift OC memory",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-7",
+     "T": "ComputerBase reported 11,821 MHz versus 10,072 MHz stock in its memory-clock reporting convention. Performance fell after further increases. These figures use the review's scale."
+    }
+   ],
+   "coolingEvidence": [
+    {
+     "S": "XFX Swift OC",
+     "U": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9060-xt-test.92929/seite-7",
+     "T": "ComputerBase recorded about 1,650 RPM under load."
+    }
+   ],
+   "profileSamples": {
+    "Max OC": {
+     "D": "XFX Swift OC · Final Fantasy XVI",
+     "L": [
+      "Core: +350 MHz setting",
+      "Observed core: 3481 MHz",
+      "Board cap: 198 W max",
+      "VRAM: Test independently"
+     ]
+    }
+   }
   }
  ]
 }

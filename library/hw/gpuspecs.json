@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 20261104,
- "updated": "2026-11-04",
+ "version": 20261127,
+ "updated": "2026-11-27",
  "kind": "gpuspecs",
  "about": "Reference specifications (reference / Founders boards) like GPU-Z shows them. Pixel rate = ROPs x boost, texture rate = TMUs x boost, FP32 = shaders x flopsPerClock x boost (RDNA 3/4 count dual-issue, as AMD and TechPowerUp do), bandwidth = bus width / 8 x Gbps. Partner cards with factory overclocks run a little higher. Source: TechPowerUp GPU Database and the makers' spec pages. pci = PCI device IDs (DEV) used only when the Windows name matches no entry (renamed or OEM cards); several cards can share one ID.",
  "source": "https://www.techpowerup.com/gpu-specs/",
@@ -32,18 +32,19 @@
    "memGB": 16,
    "memType": "GDDR6",
    "busBits": 256,
-   "memGbps": 20.1,
+   "memGbps": 20,
    "l2MB": 8,
    "l3MB": 64,
    "powerW": 304,
    "bus": "PCIe 5.0 x16",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 4,
-   "checked": "2026-11-03",
+   "checked": "2026-11-27",
    "pci": [
     "7550"
    ],
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "src": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+   "srcName": "AMD specifications"
   },
   {
    "id": "rx9070",
@@ -70,18 +71,19 @@
    "memGB": 16,
    "memType": "GDDR6",
    "busBits": 256,
-   "memGbps": 20.1,
+   "memGbps": 20,
    "l2MB": 8,
    "l3MB": 64,
    "powerW": 220,
    "bus": "PCIe 5.0 x16",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 4,
-   "checked": "2026-11-03",
+   "checked": "2026-11-27",
    "pci": [
     "7550"
    ],
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "src": "https://www.amd.com/en/products/specifications/graphics.html",
+   "srcName": "AMD specifications"
   },
   {
    "id": "rx9060xt",
@@ -101,19 +103,19 @@
    "units": 32,
    "rt": 32,
    "ai": 64,
-   "gameMHz": 2620,
+   "gameMHz": 2530,
    "boostMHz": 3130,
    "memType": "GDDR6",
    "busBits": 128,
    "memGbps": 20,
    "l2MB": 4,
    "l3MB": 32,
-   "powerW": 160,
    "bus": "PCIe 5.0 x16",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 4,
-   "checked": "2026-11-03",
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "checked": "2026-11-27",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html",
+   "srcName": "AMD specifications"
   },
   {
    "id": "rx7900xtx",
@@ -792,11 +794,12 @@
    "bus": "PCIe 4.0 x16",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 2,
-   "checked": "2026-11-03",
+   "checked": "2026-11-27",
    "pci": [
     "2684"
    ],
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "src": "https://www.nvidia.com/en-in/geforce/graphics-cards/40-series/rtx-4090/",
+   "srcName": "NVIDIA specifications"
   },
   {
    "id": "rtx4080s",
@@ -1636,11 +1639,12 @@
    "bus": "PCIe 4.0 x8",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 2,
-   "checked": "2026-11-03",
+   "checked": "2026-11-27",
    "pci": [
     "E20B"
    ],
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "src": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+   "srcName": "Intel ARK"
   },
   {
    "id": "arcb570",
@@ -1670,11 +1674,12 @@
    "bus": "PCIe 4.0 x8",
    "directx": "12 Ultimate (12_2)",
    "flopsPerClock": 2,
-   "checked": "2026-11-03",
+   "checked": "2026-11-27",
    "pci": [
     "E20C"
    ],
-   "src": "https://www.techpowerup.com/gpu-specs/"
+   "src": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+   "srcName": "Intel ARK"
   },
   {
    "id": "arca770",
@@ -3000,6 +3005,1396 @@
    "flopsPerClock": 2,
    "checked": "2026-11-04",
    "src": "https://www.techpowerup.com/gpu-specs/"
+  },
+  {
+   "id": "rtx5090m",
+   "name": "GeForce RTX 5090 Laptop",
+   "match": [
+    "RTX\\s*5090\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GB203",
+   "arch": "Blackwell",
+   "process": "TSMC 4N",
+   "release": "2025-03-27",
+   "shaders": 10496,
+   "memGB": 24,
+   "memType": "GDDR7",
+   "busBits": 256,
+   "memGbps": 28,
+   "laptop": true,
+   "powerText": "95-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx5080m",
+   "name": "GeForce RTX 5080 Laptop",
+   "match": [
+    "RTX\\s*5080\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GB203",
+   "arch": "Blackwell",
+   "process": "TSMC 4N",
+   "release": "2025-03-27",
+   "shaders": 7680,
+   "memGB": 16,
+   "memType": "GDDR7",
+   "busBits": 256,
+   "memGbps": 28,
+   "laptop": true,
+   "powerText": "80-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx5070tim",
+   "name": "GeForce RTX 5070 Ti Laptop",
+   "match": [
+    "RTX\\s*5070\\s*Ti\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GB205",
+   "arch": "Blackwell",
+   "process": "TSMC 4N",
+   "release": "2025-03-27",
+   "shaders": 5888,
+   "memGB": 12,
+   "memType": "GDDR7",
+   "busBits": 192,
+   "memGbps": 28,
+   "laptop": true,
+   "powerText": "60-115 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx5070m",
+   "name": "GeForce RTX 5070 Laptop",
+   "match": [
+    "RTX\\s*5070\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GB206",
+   "arch": "Blackwell",
+   "process": "TSMC 4N",
+   "release": "2025-04-15",
+   "shaders": 4608,
+   "memGB": 8,
+   "memType": "GDDR7",
+   "busBits": 128,
+   "memGbps": 28,
+   "laptop": true,
+   "powerText": "50-100 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx5060m",
+   "name": "GeForce RTX 5060 Laptop",
+   "match": [
+    "RTX\\s*5060\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GB206",
+   "arch": "Blackwell",
+   "process": "TSMC 4N",
+   "release": "2025-05-20",
+   "shaders": 3328,
+   "memGB": 8,
+   "memType": "GDDR7",
+   "busBits": 128,
+   "memGbps": 24,
+   "laptop": true,
+   "powerText": "45-100 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx4090m",
+   "name": "GeForce RTX 4090 Laptop",
+   "match": [
+    "RTX\\s*4090\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "AD103",
+   "arch": "Ada Lovelace",
+   "process": "TSMC 4N",
+   "release": "2023-02-08",
+   "shaders": 9728,
+   "memGB": 16,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 20,
+   "laptop": true,
+   "powerText": "80-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx4080m",
+   "name": "GeForce RTX 4080 Laptop",
+   "match": [
+    "RTX\\s*4080\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "AD104",
+   "arch": "Ada Lovelace",
+   "process": "TSMC 4N",
+   "release": "2023-02-08",
+   "shaders": 7424,
+   "memGB": 12,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 20,
+   "laptop": true,
+   "powerText": "60-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx4070m",
+   "name": "GeForce RTX 4070 Laptop",
+   "match": [
+    "RTX\\s*4070\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "AD106",
+   "arch": "Ada Lovelace",
+   "process": "TSMC 4N",
+   "release": "2023-02-22",
+   "shaders": 4608,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "35-115 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx4060m",
+   "name": "GeForce RTX 4060 Laptop",
+   "match": [
+    "RTX\\s*4060\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "AD107",
+   "arch": "Ada Lovelace",
+   "process": "TSMC 4N",
+   "release": "2023-02-22",
+   "shaders": 3072,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "35-115 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx4050m",
+   "name": "GeForce RTX 4050 Laptop",
+   "match": [
+    "RTX\\s*4050\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "AD107",
+   "arch": "Ada Lovelace",
+   "process": "TSMC 4N",
+   "release": "2023-02-22",
+   "shaders": 2560,
+   "memGB": 6,
+   "memType": "GDDR6",
+   "busBits": 96,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "35-115 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3080tim",
+   "name": "GeForce RTX 3080 Ti Laptop",
+   "match": [
+    "RTX\\s*3080\\s*Ti\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA103",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2022-01-25",
+   "shaders": 7424,
+   "memGB": 16,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "80-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3080m",
+   "name": "GeForce RTX 3080 Laptop",
+   "match": [
+    "RTX\\s*3080\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA104",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2021-01-26",
+   "shaders": 6144,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "80-150 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3070tim",
+   "name": "GeForce RTX 3070 Ti Laptop",
+   "match": [
+    "RTX\\s*3070\\s*Ti\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA104",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2022-01-25",
+   "shaders": 5888,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "80-125 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3070m",
+   "name": "GeForce RTX 3070 Laptop",
+   "match": [
+    "RTX\\s*3070\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA104",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2021-01-26",
+   "shaders": 5120,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "80-125 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3060m",
+   "name": "GeForce RTX 3060 Laptop",
+   "match": [
+    "RTX\\s*3060\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA106",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2021-01-26",
+   "shaders": 3840,
+   "memGB": 6,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "60-115 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3050tim",
+   "name": "GeForce RTX 3050 Ti Laptop",
+   "match": [
+    "RTX\\s*3050\\s*Ti\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA107",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2021-05-11",
+   "shaders": 2560,
+   "memGB": 4,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 12,
+   "laptop": true,
+   "powerText": "35-80 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rtx3050m",
+   "name": "GeForce RTX 3050 Laptop",
+   "match": [
+    "RTX\\s*3050\\s*Laptop"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GA107",
+   "arch": "Ampere",
+   "process": "Samsung 8N",
+   "release": "2021-05-11",
+   "shaders": 2048,
+   "memGB": 4,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 12,
+   "laptop": true,
+   "powerText": "35-80 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "gtx1650m",
+   "name": "GeForce GTX 1650 Laptop",
+   "match": [
+    "GTX\\s*1650.*(Laptop|Max-Q|Mobile)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU117",
+   "arch": "Turing",
+   "process": "TSMC 12FFN",
+   "release": "2019-04-23",
+   "shaders": 1024,
+   "memGB": 4,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 12,
+   "laptop": true,
+   "powerText": "35-50 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/laptops/"
+  },
+  {
+   "id": "rx7600mxt",
+   "name": "Radeon RX 7600M XT",
+   "match": [
+    "RX\\s*7600M\\s*XT"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 33",
+   "arch": "RDNA 3",
+   "process": "TSMC N6",
+   "release": "2023-01-05",
+   "shaders": 2048,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 18,
+   "laptop": true,
+   "powerText": "75-120 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx7600m",
+   "name": "Radeon RX 7600M",
+   "match": [
+    "RX\\s*7600M(?!\\s*XT)"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 33",
+   "arch": "RDNA 3",
+   "process": "TSMC N6",
+   "release": "2023-01-05",
+   "shaders": 1792,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "50-90 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx7700s",
+   "name": "Radeon RX 7700S",
+   "match": [
+    "RX\\s*7700S"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 33",
+   "arch": "RDNA 3",
+   "process": "TSMC N6",
+   "release": "2023-01-05",
+   "shaders": 2048,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 18,
+   "laptop": true,
+   "powerText": "75-100 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx7600s",
+   "name": "Radeon RX 7600S",
+   "match": [
+    "RX\\s*7600S"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 33",
+   "arch": "RDNA 3",
+   "process": "TSMC N6",
+   "release": "2023-01-05",
+   "shaders": 1792,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "50-75 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx6800m",
+   "name": "Radeon RX 6800M",
+   "match": [
+    "RX\\s*6800M"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 22",
+   "arch": "RDNA 2",
+   "process": "TSMC N7",
+   "release": "2021-05-31",
+   "shaders": 2560,
+   "memGB": 12,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "145+ W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx6700m",
+   "name": "Radeon RX 6700M",
+   "match": [
+    "RX\\s*6700M"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 22",
+   "arch": "RDNA 2",
+   "process": "TSMC N7",
+   "release": "2021-05-31",
+   "shaders": 2304,
+   "memGB": 10,
+   "memType": "GDDR6",
+   "busBits": 160,
+   "memGbps": 16,
+   "laptop": true,
+   "powerText": "135 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx6600m",
+   "name": "Radeon RX 6600M",
+   "match": [
+    "RX\\s*6600M"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 23",
+   "arch": "RDNA 2",
+   "process": "TSMC N7",
+   "release": "2021-05-31",
+   "shaders": 1792,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "50-100 W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "radeon890m",
+   "name": "Radeon 890M (integrated)",
+   "match": [
+    "Radeon\\s*890M"
+   ],
+   "vendor": "AMD",
+   "chip": "Strix Point",
+   "arch": "RDNA 3.5",
+   "process": "TSMC N4P",
+   "release": "2024-07-28",
+   "shaders": 1024,
+   "memType": "Shared system RAM",
+   "laptop": true,
+   "powerText": "part of CPU W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "radeon780m",
+   "name": "Radeon 780M (integrated)",
+   "match": [
+    "Radeon\\s*780M"
+   ],
+   "vendor": "AMD",
+   "chip": "Phoenix",
+   "arch": "RDNA 3",
+   "process": "TSMC N4",
+   "release": "2023-05-03",
+   "shaders": 768,
+   "memType": "Shared system RAM",
+   "laptop": true,
+   "powerText": "part of CPU W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "arc140v",
+   "name": "Intel Arc 140V (integrated)",
+   "match": [
+    "Arc\\s*140V"
+   ],
+   "vendor": "Intel",
+   "chip": "Lunar Lake",
+   "arch": "Xe2",
+   "process": "TSMC N3B",
+   "release": "2024-09-24",
+   "shaders": 1024,
+   "memType": "Shared system RAM",
+   "laptop": true,
+   "powerText": "part of CPU W (set by the laptop maker: the same chip is much faster in a thick laptop)",
+   "checked": "2026-11-17",
+   "src": "https://www.intel.com/content/www/us/en/ark.html"
+  },
+  {
+   "id": "gtx750ti",
+   "name": "GeForce GTX 750 Ti",
+   "match": [
+    "GTX\\s*750\\s*Ti"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GM107",
+   "arch": "Maxwell",
+   "process": "TSMC 28 nm",
+   "release": "2014-02-18",
+   "shaders": 640,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 5.4,
+   "powerW": 60,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx760",
+   "name": "GeForce GTX 760",
+   "match": [
+    "GTX\\s*760\\b"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GK104",
+   "arch": "Kepler",
+   "process": "TSMC 28 nm",
+   "release": "2013-06-25",
+   "shaders": 1152,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 256,
+   "memGbps": 6,
+   "powerW": 170,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx770",
+   "name": "GeForce GTX 770",
+   "match": [
+    "GTX\\s*770\\b"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GK104",
+   "arch": "Kepler",
+   "process": "TSMC 28 nm",
+   "release": "2013-05-30",
+   "shaders": 1536,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 256,
+   "memGbps": 7,
+   "powerW": 230,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx780",
+   "name": "GeForce GTX 780",
+   "match": [
+    "GTX\\s*780(?!\\s*Ti)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GK110",
+   "arch": "Kepler",
+   "process": "TSMC 28 nm",
+   "release": "2013-05-23",
+   "shaders": 2304,
+   "memGB": 3,
+   "memType": "GDDR5",
+   "busBits": 384,
+   "memGbps": 6,
+   "powerW": 250,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx780ti",
+   "name": "GeForce GTX 780 Ti",
+   "match": [
+    "GTX\\s*780\\s*Ti"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GK110B",
+   "arch": "Kepler",
+   "process": "TSMC 28 nm",
+   "release": "2013-11-07",
+   "shaders": 2880,
+   "memGB": 3,
+   "memType": "GDDR5",
+   "busBits": 384,
+   "memGbps": 7,
+   "powerW": 250,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx950",
+   "name": "GeForce GTX 950",
+   "match": [
+    "GTX\\s*950\\b"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GM206",
+   "arch": "Maxwell",
+   "process": "TSMC 28 nm",
+   "release": "2015-08-20",
+   "shaders": 768,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 6.6,
+   "powerW": 90,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx960",
+   "name": "GeForce GTX 960",
+   "match": [
+    "GTX\\s*960\\b"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GM206",
+   "arch": "Maxwell",
+   "process": "TSMC 28 nm",
+   "release": "2015-01-22",
+   "shaders": 1024,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "powerW": 120,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gt1030",
+   "name": "GeForce GT 1030",
+   "match": [
+    "GT\\s*1030"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP108",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2017-05-17",
+   "shaders": 384,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 64,
+   "memGbps": 6,
+   "powerW": 30,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1630",
+   "name": "GeForce GTX 1630",
+   "match": [
+    "GTX\\s*1630"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU117",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2022-06-28",
+   "shaders": 512,
+   "memGB": 4,
+   "memType": "GDDR6",
+   "busBits": 64,
+   "memGbps": 12,
+   "powerW": 75,
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "r9-270x",
+   "name": "Radeon R9 270X",
+   "match": [
+    "R9\\s*270X"
+   ],
+   "vendor": "AMD",
+   "chip": "Curacao",
+   "arch": "GCN 1",
+   "process": "TSMC 28 nm",
+   "release": "2013-10-08",
+   "shaders": 1280,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 256,
+   "memGbps": 5.6,
+   "powerW": 180,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-280x",
+   "name": "Radeon R9 280X",
+   "match": [
+    "R9\\s*280X"
+   ],
+   "vendor": "AMD",
+   "chip": "Tahiti",
+   "arch": "GCN 1",
+   "process": "TSMC 28 nm",
+   "release": "2013-10-08",
+   "shaders": 2048,
+   "memGB": 3,
+   "memType": "GDDR5",
+   "busBits": 384,
+   "memGbps": 6,
+   "powerW": 250,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-290",
+   "name": "Radeon R9 290",
+   "match": [
+    "R9\\s*290(?!X)"
+   ],
+   "vendor": "AMD",
+   "chip": "Hawaii",
+   "arch": "GCN 2",
+   "process": "TSMC 28 nm",
+   "release": "2013-11-05",
+   "shaders": 2560,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 512,
+   "memGbps": 5,
+   "powerW": 275,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-290x",
+   "name": "Radeon R9 290X",
+   "match": [
+    "R9\\s*290X"
+   ],
+   "vendor": "AMD",
+   "chip": "Hawaii",
+   "arch": "GCN 2",
+   "process": "TSMC 28 nm",
+   "release": "2013-10-24",
+   "shaders": 2816,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 512,
+   "memGbps": 5,
+   "powerW": 290,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-380",
+   "name": "Radeon R9 380",
+   "match": [
+    "R9\\s*380(?!X)"
+   ],
+   "vendor": "AMD",
+   "chip": "Tonga",
+   "arch": "GCN 3",
+   "process": "TSMC 28 nm",
+   "release": "2015-06-18",
+   "shaders": 1792,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 256,
+   "memGbps": 5.7,
+   "powerW": 190,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-390",
+   "name": "Radeon R9 390",
+   "match": [
+    "R9\\s*390(?!X)"
+   ],
+   "vendor": "AMD",
+   "chip": "Grenada",
+   "arch": "GCN 2",
+   "process": "TSMC 28 nm",
+   "release": "2015-06-18",
+   "shaders": 2560,
+   "memGB": 8,
+   "memType": "GDDR5",
+   "busBits": 512,
+   "memGbps": 6,
+   "powerW": 275,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-390x",
+   "name": "Radeon R9 390X",
+   "match": [
+    "R9\\s*390X"
+   ],
+   "vendor": "AMD",
+   "chip": "Grenada",
+   "arch": "GCN 2",
+   "process": "TSMC 28 nm",
+   "release": "2015-06-18",
+   "shaders": 2816,
+   "memGB": 8,
+   "memType": "GDDR5",
+   "busBits": 512,
+   "memGbps": 6,
+   "powerW": 275,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "r9-furyx",
+   "name": "Radeon R9 Fury X",
+   "match": [
+    "Fury\\s*X"
+   ],
+   "vendor": "AMD",
+   "chip": "Fiji",
+   "arch": "GCN 3",
+   "process": "TSMC 28 nm",
+   "release": "2015-06-24",
+   "shaders": 4096,
+   "memGB": 4,
+   "memType": "HBM",
+   "busBits": 4096,
+   "memGbps": 1,
+   "powerW": 275,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx460",
+   "name": "Radeon RX 460",
+   "match": [
+    "RX\\s*460\\b"
+   ],
+   "vendor": "AMD",
+   "chip": "Polaris 11",
+   "arch": "GCN 4",
+   "process": "GloFo 14 nm",
+   "release": "2016-08-08",
+   "shaders": 896,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "powerW": 75,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx550",
+   "name": "Radeon RX 550",
+   "match": [
+    "RX\\s*550\\b"
+   ],
+   "vendor": "AMD",
+   "chip": "Polaris 12",
+   "arch": "GCN 4",
+   "process": "GloFo 14 nm",
+   "release": "2017-04-20",
+   "shaders": 512,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "powerW": 50,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx560",
+   "name": "Radeon RX 560",
+   "match": [
+    "RX\\s*560\\b"
+   ],
+   "vendor": "AMD",
+   "chip": "Polaris 21",
+   "arch": "GCN 4",
+   "process": "GloFo 14 nm",
+   "release": "2017-04-18",
+   "shaders": 1024,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "powerW": 80,
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "gtx1050m",
+   "name": "GeForce GTX 1050 Laptop",
+   "match": [
+    "GTX\\s*1050(?!\\s*Ti).*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP107",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2017-01-03",
+   "shaders": 640,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "laptop": true,
+   "powerText": "40-75 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1050tim",
+   "name": "GeForce GTX 1050 Ti Laptop",
+   "match": [
+    "GTX\\s*1050\\s*Ti.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP107",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2017-01-03",
+   "shaders": 768,
+   "memGB": 4,
+   "memType": "GDDR5",
+   "busBits": 128,
+   "memGbps": 7,
+   "laptop": true,
+   "powerText": "40-75 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1060m",
+   "name": "GeForce GTX 1060 Laptop",
+   "match": [
+    "GTX\\s*1060.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP106",
+   "arch": "Pascal",
+   "process": "TSMC 16 nm",
+   "release": "2016-08-16",
+   "shaders": 1280,
+   "memGB": 6,
+   "memType": "GDDR5",
+   "busBits": 192,
+   "memGbps": 8,
+   "laptop": true,
+   "powerText": "60-80 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1070m",
+   "name": "GeForce GTX 1070 Laptop",
+   "match": [
+    "GTX\\s*1070.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP104",
+   "arch": "Pascal",
+   "process": "TSMC 16 nm",
+   "release": "2016-08-16",
+   "shaders": 2048,
+   "memGB": 8,
+   "memType": "GDDR5",
+   "busBits": 256,
+   "memGbps": 8,
+   "laptop": true,
+   "powerText": "80-115 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1080m",
+   "name": "GeForce GTX 1080 Laptop",
+   "match": [
+    "GTX\\s*1080.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP104",
+   "arch": "Pascal",
+   "process": "TSMC 16 nm",
+   "release": "2016-08-16",
+   "shaders": 2560,
+   "memGB": 8,
+   "memType": "GDDR5X",
+   "busBits": 256,
+   "memGbps": 10,
+   "laptop": true,
+   "powerText": "90-150 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "gtx1660tim",
+   "name": "GeForce GTX 1660 Ti Laptop",
+   "match": [
+    "GTX\\s*1660\\s*Ti.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU116",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2019-04-23",
+   "shaders": 1536,
+   "memGB": 6,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 12,
+   "laptop": true,
+   "powerText": "60-80 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "rtx2060m",
+   "name": "GeForce RTX 2060 Laptop",
+   "match": [
+    "RTX\\s*2060.*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU106",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2019-01-29",
+   "shaders": 1920,
+   "memGB": 6,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "65-115 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "rtx2070m",
+   "name": "GeForce RTX 2070 Laptop",
+   "match": [
+    "RTX\\s*2070(?!\\s*Super).*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU106",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2019-01-29",
+   "shaders": 2304,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "80-115 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "rtx2080m",
+   "name": "GeForce RTX 2080 Laptop",
+   "match": [
+    "RTX\\s*2080(?!\\s*Super).*(Laptop|Mobile|Max-Q)"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU104",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2019-01-29",
+   "shaders": 2944,
+   "memGB": 8,
+   "memType": "GDDR6",
+   "busBits": 256,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "80-150 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "mx150",
+   "name": "GeForce MX150",
+   "match": [
+    "MX\\s*150"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP108",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2017-05-17",
+   "shaders": 384,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 64,
+   "memGbps": 6,
+   "laptop": true,
+   "powerText": "10-25 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "mx250",
+   "name": "GeForce MX250",
+   "match": [
+    "MX\\s*250"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP108",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2019-02-20",
+   "shaders": 384,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 64,
+   "memGbps": 7,
+   "laptop": true,
+   "powerText": "10-25 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "mx350",
+   "name": "GeForce MX350",
+   "match": [
+    "MX\\s*350"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "GP107",
+   "arch": "Pascal",
+   "process": "Samsung 14 nm",
+   "release": "2020-02-10",
+   "shaders": 640,
+   "memGB": 2,
+   "memType": "GDDR5",
+   "busBits": 64,
+   "memGbps": 7,
+   "laptop": true,
+   "powerText": "20 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "mx450",
+   "name": "GeForce MX450",
+   "match": [
+    "MX\\s*450"
+   ],
+   "vendor": "NVIDIA",
+   "chip": "TU117",
+   "arch": "Turing",
+   "process": "TSMC 12 nm",
+   "release": "2020-08-25",
+   "shaders": 896,
+   "memGB": 2,
+   "memType": "GDDR6",
+   "busBits": 64,
+   "memGbps": 10,
+   "laptop": true,
+   "powerText": "12-28.5 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.nvidia.com/en-us/geforce/"
+  },
+  {
+   "id": "rx5600m",
+   "name": "Radeon RX 5600M",
+   "match": [
+    "RX\\s*5600M"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 10",
+   "arch": "RDNA 1",
+   "process": "TSMC N7",
+   "release": "2020-06-01",
+   "shaders": 2304,
+   "memGB": 6,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 12,
+   "laptop": true,
+   "powerText": "60 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx5500m",
+   "name": "Radeon RX 5500M",
+   "match": [
+    "RX\\s*5500M"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 14",
+   "arch": "RDNA 1",
+   "process": "TSMC N7",
+   "release": "2019-10-07",
+   "shaders": 1408,
+   "memGB": 4,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 14,
+   "laptop": true,
+   "powerText": "85 W (set by the laptop maker)",
+   "checked": "2026-11-17",
+   "src": "https://www.amd.com/en/products/specifications/graphics.html"
+  },
+  {
+   "id": "rx9060xt-8gb",
+   "name": "Radeon RX 9060 XT (8 GB)",
+   "match": [
+    "RX\\s*9060\\s*XT\\s*\\(?8\\s*GB\\b"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 44",
+   "arch": "RDNA 4",
+   "process": "TSMC N4P (4 nm)",
+   "transistorsM": 29700,
+   "release": "2025-06-05",
+   "shaders": 2048,
+   "tmus": 128,
+   "rops": 64,
+   "units": 32,
+   "rt": 32,
+   "ai": 64,
+   "gameMHz": 2530,
+   "boostMHz": 3130,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 20,
+   "l2MB": 4,
+   "l3MB": 32,
+   "bus": "PCIe 5.0 x16",
+   "directx": "12 Ultimate (12_2)",
+   "flopsPerClock": 4,
+   "checked": "2026-11-27",
+   "src": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html",
+   "memGB": 8,
+   "powerW": 150,
+   "srcName": "AMD specifications"
+  },
+  {
+   "id": "rx9060xt-16gb",
+   "name": "Radeon RX 9060 XT (16 GB)",
+   "match": [
+    "RX\\s*9060\\s*XT\\s*\\(?16\\s*GB\\b"
+   ],
+   "vendor": "AMD",
+   "chip": "Navi 44",
+   "arch": "RDNA 4",
+   "process": "TSMC N4P (4 nm)",
+   "transistorsM": 29700,
+   "release": "2025-06-05",
+   "shaders": 2048,
+   "tmus": 128,
+   "rops": 64,
+   "units": 32,
+   "rt": 32,
+   "ai": 64,
+   "gameMHz": 2530,
+   "boostMHz": 3130,
+   "memType": "GDDR6",
+   "busBits": 128,
+   "memGbps": 20,
+   "l2MB": 4,
+   "l3MB": 32,
+   "bus": "PCIe 5.0 x16",
+   "directx": "12 Ultimate (12_2)",
+   "flopsPerClock": 4,
+   "checked": "2026-11-27",
+   "src": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+   "memGB": 16,
+   "powerW": 160,
+   "srcName": "AMD specifications"
+  },
+  {
+   "id": "rx9070gre",
+   "name": "Radeon RX 9070 GRE",
+   "match": [
+    "RX\\s*9070\\s*GRE\\b"
+   ],
+   "vendor": "AMD",
+   "arch": "RDNA 4",
+   "transistorsM": 53900,
+   "shaders": 3072,
+   "rops": 96,
+   "units": 48,
+   "rt": 48,
+   "ai": 96,
+   "gameMHz": 2220,
+   "boostMHz": 2790,
+   "memGB": 12,
+   "memType": "GDDR6",
+   "busBits": 192,
+   "memGbps": 18,
+   "l3MB": 48,
+   "powerW": 220,
+   "bus": "PCIe 5.0 x16",
+   "flopsPerClock": 4,
+   "checked": "2026-11-27",
+   "src": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html",
+   "srcName": "AMD specifications"
   }
  ]
 }

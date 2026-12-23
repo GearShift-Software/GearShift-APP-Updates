@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 20261104,
- "updated": "2026-11-04",
+ "version": 2026112702,
+ "updated": "2026-11-27",
  "kind": "perf",
  "about": "Relative gaming performance. GPU: percent of the fastest card at Ultra in a typical modern AAA test suite at 1080p/1440p/4K. CPU: percent of the fastest gaming CPU at 1080p with a top GPU (how many frames the CPU can prepare). Estimates, not promises: single games differ.",
  "suiteFps": {
@@ -19,7 +19,7 @@
   "toms-gpu-2020-scaled": {
    "name": "Tom's Hardware 2020-2021 hierarchy (overall score), scaled to the 2026 suite through cards in both lists (RX 6600 XT, RTX 3060, RX 6800 XT); 11 GB+ cards keep more at 4K",
    "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-3.html",
-   "checked": "2026-11-03"
+   "checked": "2026-11-27"
   },
   "intel-b580-derived": {
    "name": "Arc B580 result, scaled by Intel's and Tom's Hardware's B580 vs A770/A750 gaps",
@@ -40,6 +40,11 @@
    "name": "GearShift estimate from the closest listed sibling and published reviews (same architecture, clock, cache and memory difference)",
    "url": "",
    "checked": "2026-11-03"
+  },
+  "spec-estimate": {
+   "name": "GearShift estimate: the closest measured part of the same architecture (GPU) or family (CPU), scaled by shader count, clock, memory bandwidth, cache and cores; laptop and integrated parts also by typical power limits. Real laptops vary with their power setting. Replaced by a measured score as soon as one exists.",
+   "url": "",
+   "checked": "2026-11-27"
   }
  },
  "families": [],
@@ -1367,6 +1372,495 @@
    "type": "cpu",
    "s": 57.0,
    "src": "estimate"
+  },
+  {
+   "id": "i3-13100",
+   "type": "cpu",
+   "s": 49.9,
+   "src": "spec-estimate",
+   "ref": "i5-13400"
+  },
+  {
+   "id": "i3-14100",
+   "type": "cpu",
+   "s": 51.9,
+   "src": "spec-estimate",
+   "ref": "i5-14400"
+  },
+  {
+   "id": "i5-12600",
+   "type": "cpu",
+   "s": 58.9,
+   "src": "spec-estimate",
+   "ref": "i5-12600k"
+  },
+  {
+   "id": "i7-12700",
+   "type": "cpu",
+   "s": 64.6,
+   "src": "spec-estimate",
+   "ref": "i7-12700k"
+  },
+  {
+   "id": "i5-13500",
+   "type": "cpu",
+   "s": 59.9,
+   "src": "spec-estimate",
+   "ref": "i5-14400"
+  },
+  {
+   "id": "i5-14500",
+   "type": "cpu",
+   "s": 69.6,
+   "src": "spec-estimate",
+   "ref": "i5-13600k"
+  },
+  {
+   "id": "i7-13700",
+   "type": "cpu",
+   "s": 73.3,
+   "src": "spec-estimate",
+   "ref": "i7-13700k"
+  },
+  {
+   "id": "i7-14700",
+   "type": "cpu",
+   "s": 73.9,
+   "src": "spec-estimate",
+   "ref": "i7-14700k"
+  },
+  {
+   "id": "i9-14900",
+   "type": "cpu",
+   "s": 75.9,
+   "src": "spec-estimate",
+   "ref": "i9-14900k"
+  },
+  {
+   "id": "u5-225",
+   "type": "cpu",
+   "s": 62.2,
+   "src": "spec-estimate",
+   "ref": "u5-245k"
+  },
+  {
+   "id": "u5-235",
+   "type": "cpu",
+   "s": 64.8,
+   "src": "spec-estimate",
+   "ref": "u5-245k"
+  },
+  {
+   "id": "u7-265",
+   "type": "cpu",
+   "s": 68.0,
+   "src": "spec-estimate",
+   "ref": "u7-265k"
+  },
+  {
+   "id": "u9-285",
+   "type": "cpu",
+   "s": 70.7,
+   "src": "spec-estimate",
+   "ref": "u9-285k"
+  },
+  {
+   "id": "r7-7700",
+   "type": "cpu",
+   "s": 69.4,
+   "src": "spec-estimate",
+   "ref": "r7-7700x"
+  },
+  {
+   "id": "r9-7900",
+   "type": "cpu",
+   "s": 67.0,
+   "src": "spec-estimate",
+   "ref": "r9-7900x"
+  },
+  {
+   "id": "r5-9600",
+   "type": "cpu",
+   "s": 70.2,
+   "src": "spec-estimate",
+   "ref": "r5-9600x"
+  },
+  {
+   "id": "r7-5700",
+   "type": "cpu",
+   "s": 53.0,
+   "src": "spec-estimate",
+   "ref": "r7-5700g"
+  },
+  {
+   "id": "i9-14900hx",
+   "type": "cpu",
+   "s": 72.1,
+   "src": "spec-estimate",
+   "ref": "i9-14900k"
+  },
+  {
+   "id": "i7-14700hx",
+   "type": "cpu",
+   "s": 71.4,
+   "src": "spec-estimate",
+   "ref": "i7-14700k"
+  },
+  {
+   "id": "i5-14500hx",
+   "type": "cpu",
+   "s": 65.0,
+   "src": "spec-estimate",
+   "ref": "i5-13600k"
+  },
+  {
+   "id": "i9-13980hx",
+   "type": "cpu",
+   "s": 73.3,
+   "src": "spec-estimate",
+   "ref": "i7-14700k"
+  },
+  {
+   "id": "i9-13900hx",
+   "type": "cpu",
+   "s": 68.4,
+   "src": "spec-estimate",
+   "ref": "i9-13900k"
+  },
+  {
+   "id": "i7-13700hx",
+   "type": "cpu",
+   "s": 67.2,
+   "src": "spec-estimate",
+   "ref": "i7-13700k"
+  },
+  {
+   "id": "i7-13650hx",
+   "type": "cpu",
+   "s": 65.0,
+   "src": "spec-estimate",
+   "ref": "i5-13600k"
+  },
+  {
+   "id": "i5-13500hx",
+   "type": "cpu",
+   "s": 55.8,
+   "src": "spec-estimate",
+   "ref": "i5-14400"
+  },
+  {
+   "id": "i5-13450hx",
+   "type": "cpu",
+   "s": 53.5,
+   "src": "spec-estimate",
+   "ref": "i5-13400"
+  },
+  {
+   "id": "i7-13700h",
+   "type": "cpu",
+   "s": 58.9,
+   "src": "spec-estimate",
+   "ref": "i7-13700k"
+  },
+  {
+   "id": "i7-13620h",
+   "type": "cpu",
+   "s": 60.2,
+   "src": "spec-estimate",
+   "ref": "i5-13600k"
+  },
+  {
+   "id": "i5-13500h",
+   "type": "cpu",
+   "s": 48.0,
+   "src": "spec-estimate",
+   "ref": "i5-14400"
+  },
+  {
+   "id": "i5-13420h",
+   "type": "cpu",
+   "s": 44.7,
+   "src": "spec-estimate",
+   "ref": "i5-13400"
+  },
+  {
+   "id": "i7-12700h",
+   "type": "cpu",
+   "s": 53.0,
+   "src": "spec-estimate",
+   "ref": "i7-12700k"
+  },
+  {
+   "id": "i5-12500h",
+   "type": "cpu",
+   "s": 46.2,
+   "src": "spec-estimate",
+   "ref": "i3-12100"
+  },
+  {
+   "id": "i5-12450h",
+   "type": "cpu",
+   "s": 43.1,
+   "src": "spec-estimate",
+   "ref": "i3-12100"
+  },
+  {
+   "id": "i7-1355u",
+   "type": "cpu",
+   "s": 41.3,
+   "src": "spec-estimate",
+   "ref": "i5-13600k"
+  },
+  {
+   "id": "i5-1335u",
+   "type": "cpu",
+   "s": 34.2,
+   "src": "spec-estimate",
+   "ref": "i5-13400"
+  },
+  {
+   "id": "u9-275hx",
+   "type": "cpu",
+   "s": 67.1,
+   "src": "spec-estimate",
+   "ref": "u7-265k"
+  },
+  {
+   "id": "u7-255hx",
+   "type": "cpu",
+   "s": 63.5,
+   "src": "spec-estimate",
+   "ref": "u7-265k"
+  },
+  {
+   "id": "r9-7940hs",
+   "type": "cpu",
+   "s": 51.0,
+   "src": "spec-estimate",
+   "ref": "r7-8700g"
+  },
+  {
+   "id": "r7-7840hs",
+   "type": "cpu",
+   "s": 50.2,
+   "src": "spec-estimate",
+   "ref": "r7-8700g"
+  },
+  {
+   "id": "r5-7640hs",
+   "type": "cpu",
+   "s": 48.4,
+   "src": "spec-estimate",
+   "ref": "r5-8600g"
+  },
+  {
+   "id": "r7-5800h",
+   "type": "cpu",
+   "s": 44.8,
+   "src": "spec-estimate",
+   "ref": "r7-5700g"
+  },
+  {
+   "id": "r5-5600h",
+   "type": "cpu",
+   "s": 45.8,
+   "src": "spec-estimate",
+   "ref": "r5-5500"
+  },
+  {
+   "id": "i3-6100",
+   "type": "cpu",
+   "s": 27.0,
+   "src": "spec-estimate",
+   "ref": "i5-6600k"
+  },
+  {
+   "id": "i3-8100",
+   "type": "cpu",
+   "s": 34.9,
+   "src": "spec-estimate",
+   "ref": "i5-8400"
+  },
+  {
+   "id": "i3-9100f",
+   "type": "cpu",
+   "s": 40.3,
+   "src": "spec-estimate",
+   "ref": "i5-8600k"
+  },
+  {
+   "id": "g4560",
+   "type": "cpu",
+   "s": 26.2,
+   "src": "spec-estimate",
+   "ref": "i5-7600k"
+  },
+  {
+   "id": "r3-1200",
+   "type": "cpu",
+   "s": 27.7,
+   "src": "spec-estimate",
+   "ref": "r5-1600"
+  },
+  {
+   "id": "r5-1500x",
+   "type": "cpu",
+   "s": 32.5,
+   "src": "spec-estimate",
+   "ref": "r5-1600"
+  },
+  {
+   "id": "r7-1800x",
+   "type": "cpu",
+   "s": 36.5,
+   "src": "spec-estimate",
+   "ref": "r7-1700"
+  },
+  {
+   "id": "r3-3100",
+   "type": "cpu",
+   "s": 40.5,
+   "src": "spec-estimate",
+   "ref": "r5-3600"
+  },
+  {
+   "id": "r3-3300x",
+   "type": "cpu",
+   "s": 44.2,
+   "src": "spec-estimate",
+   "ref": "r5-3600"
+  },
+  {
+   "id": "i7-7700hq",
+   "type": "cpu",
+   "s": 29.0,
+   "src": "spec-estimate",
+   "ref": "i5-7600k"
+  },
+  {
+   "id": "i7-8750h",
+   "type": "cpu",
+   "s": 37.8,
+   "src": "spec-estimate",
+   "ref": "i5-9400"
+  },
+  {
+   "id": "i7-9750h",
+   "type": "cpu",
+   "s": 41.1,
+   "src": "spec-estimate",
+   "ref": "i5-9600k"
+  },
+  {
+   "id": "i5-9300h",
+   "type": "cpu",
+   "s": 35.8,
+   "src": "spec-estimate",
+   "ref": "i5-9400"
+  },
+  {
+   "id": "i5-10300h",
+   "type": "cpu",
+   "s": 36.1,
+   "src": "spec-estimate",
+   "ref": "i3-10100"
+  },
+  {
+   "id": "i7-10750h",
+   "type": "cpu",
+   "s": 45.2,
+   "src": "spec-estimate",
+   "ref": "i5-10600k"
+  },
+  {
+   "id": "i7-10870h",
+   "type": "cpu",
+   "s": 46.7,
+   "src": "spec-estimate",
+   "ref": "i7-10700k"
+  },
+  {
+   "id": "rx9060xt-8gb",
+   "type": "gpu",
+   "p": [
+    48.2,
+    40.2,
+    31.7
+   ],
+   "src": "spec-estimate",
+   "ref": "rx9060xt"
+  },
+  {
+   "id": "rx9060xt-16gb",
+   "type": "gpu",
+   "p": [
+    48.2,
+    40.2,
+    31.7
+   ],
+   "src": "spec-estimate",
+   "ref": "rx9060xt"
+  },
+  {
+   "id": "rx9070gre",
+   "type": "gpu",
+   "p": [
+    60.6,
+    54.5,
+    45.7
+   ],
+   "src": "spec-estimate",
+   "ref": "rx9070"
+  },
+  {
+   "id": "r9-furyx",
+   "type": "gpu",
+   "p": [
+    17.4,
+    13.8,
+    8.8
+   ],
+   "src": "toms-gpu-2020-scaled"
+  },
+  {
+   "id": "r9-390",
+   "type": "gpu",
+   "p": [
+    14.5,
+    11.5,
+    7.3
+   ],
+   "src": "toms-gpu-2020-scaled"
+  },
+  {
+   "id": "rx560",
+   "type": "gpu",
+   "p": [
+    6.7,
+    5.3,
+    3.4
+   ],
+   "src": "toms-gpu-2020-scaled"
+  },
+  {
+   "id": "rx550",
+   "type": "gpu",
+   "p": [
+    4.3,
+    3.4,
+    2.2
+   ],
+   "src": "toms-gpu-2020-scaled"
+  },
+  {
+   "id": "gt1030",
+   "type": "gpu",
+   "p": [
+    3.6,
+    2.8,
+    1.8
+   ],
+   "src": "toms-gpu-2020-scaled"
   }
  ]
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "about": "Extra data for GearShift Shield, added to what is built into the app. Signed; a changed copy is ignored.",
+  "safe": [],
+  "neverSafe": [],
+  "inGameAds": [],
+  "lures": [],
+  "brands": [
+    { "label": "riotclient", "real": [ "riotgames.com", "riotcdn.net" ] },
+    { "label": "eaplay", "real": [ "ea.com" ] },
+    { "label": "ubisoftconnect", "real": [ "ubisoftconnect.com", "ubisoft.com" ] }
+  ]
+}
