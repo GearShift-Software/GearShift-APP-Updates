@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "about": "GearShift game fix library - (c) 2026 HelixTT. Add games/fixes here; publish to GitHub (library/games.json) and every copy updates itself. Each fix can carry src (link), srcName, checked (date it was last confirmed) and fixedIn (patch that made it obsolete); fixes without src are shown as not yet verified. anticheat = the game's anti-cheat (GearShift then never touches its files or process). config = the game's own settings files for backup/restore ({docs}, {game}, %ENV% allowed).",
  "fixTypes": "tip = advice only | noFso = fullscreen optimizations off | dpi = DPI override | gpuHigh = force dedicated GPU | clearShader = clear this game's Steam shader cache | resetConfig = back up and remove the game's settings file (from 'config'), so it starts with defaults",
  "when": "optional conditions (all must match): vendor (AMD/NVIDIA/Intel), win11, maxRamGB, minRamGB, maxVramGB, minVramGB, gpuTier [Entry/Mid/High/Enthusiast], cpuTier [...], hdd (game installed on a hard disk), multiGpu. Game flags: heavy (big modern game: gets RAM/VRAM/disk advice for this PC). Exact hardware: gpu / cpu (regular expression on the name). Screen: ultrawide (true/false), minHeight / maxHeight (pixels, e.g. 1440). Each fix may carry issue: crash | stutter | display | launch | audio | input | online (the 'What's wrong?' filter), summary (one line shown first) and steps (numbered list shown when the fix is opened). Top-level 'common' fixes apply to every game, or only to games whose 'engine' is listed (UE4, UE5, Unity, REEngine, Source, Source2, Creation, DX9...); 'except' lists game ids to skip.",
@@ -15,6 +15,15 @@
     "Grand Theft Auto V"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "GTA Online: BattlEye launch errors",
+     "help": "Launch GTA V from its platform library, check that BattlEye is enabled in Rockstar Games Launcher, and clear old custom launch arguments. Verify files through your launcher if the error persists.",
+     "issue": "launch",
+     "src": "https://support.rockstargames.com/articles/ocorZr1KpQE8WvoHE3gBG/battleye-troubleshooting-for-grand-theft-auto-v",
+     "srcName": "Rockstar Support",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Keep FPS under 180",
@@ -76,9 +85,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Do not uncap FPS above 60 without a physics fix",
-     "help": "Fallout 4 ties game logic to frame rate: above 60 FPS terminals, lockpicking and physics break. Keep the 60 FPS cap (iPresentInterval=1), or install the community 'High FPS Physics Fix' mod before going higher.",
-     "issue": "stutter"
+     "title": "Gameplay speed is too fast or too slow",
+     "help": "Bethesda recommends a 60 FPS cap. If you must adjust iPresentInterval, Bethesda lists 1 at 60 Hz and 2 at 120 Hz. Restore the defaults if the simulation or animations still run at the wrong speed.",
+     "issue": "display",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/41680/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
     }
    ],
    "config": [
@@ -103,6 +115,15 @@
     "Skyrim Anniversary"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Save crashes after adding a Creation or mod",
+     "help": "Test whether the crash is tied to the mod change. Open a backed-up save from before the Creation or mod was added and check its dependencies and load order before continuing that save.",
+     "issue": "crash",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/36458/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Stay at 60 FPS (or use SSE Display Tweaks)",
@@ -164,6 +185,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Fallout: New Vegas fails to launch",
+     "help": "Start with the launcher’s file verification. If you suspect a corrupted configuration, back up the game's settings and use Bethesda’s configuration reset steps for your store version.",
+     "issue": "launch",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/21901/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Crashes: apply the 4GB patch",
      "help": "New Vegas is a 32-bit game limited to 2 GB of memory, which causes frequent crashes. The community 'FNV 4GB Patcher' lets it use 4 GB and is the first fix to apply.",
      "issue": "crash"
@@ -189,6 +219,15 @@
     "ELDEN RING"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Ray tracing enabled unexpectedly after an update",
+     "help": "In System > Graphics, check Ray Tracing Quality. Turn it off and retest the same area if performance became unstable after a patch. Bandai Namco also lists file verification for an unexpected Inappropriate Activity Detected message.",
+     "issue": "stutter",
+     "src": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-patch-notes-version-114",
+     "srcName": "Bandai Namco patch 1.14",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Early stutter and the 60 FPS cap are normal",
@@ -243,6 +282,15 @@
    ],
    "heavy": true,
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Crashes after a mod or game update",
+     "help": "Disable in-game mods and retest. Issues caused by a mod can remain in a save, so test a save from before the mod was added. For externally installed mods, follow CD PROJEKT RED’s clean-install guidance.",
+     "issue": "crash",
+     "src": "https://support.cdprojektred.com/en/cyberpunk/pc/gameplay/issue/3029/reporting-issues-with-in-game-mods-4",
+     "srcName": "CD PROJEKT RED support",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Crowd density is the CPU setting",
@@ -342,9 +390,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Use the Vulkan API",
-     "help": "Settings > Graphics > Advanced: API = Vulkan usually stutters less than DirectX 12 on most PCs. Restart the game after changing it.",
-     "issue": "stutter"
+     "title": "ERR_GFX_STATE on Vulkan",
+     "help": "If you can reach the menu, unlock Advanced Graphics and set Graphics API to DirectX 12. Save, return to the main menu, exit normally, then relaunch. Use this for the specific error and compare performance on your system.",
+     "issue": "crash",
+     "src": "https://support.rockstargames.com/articles/7n3mPnDq5ld6M6KIXboneC/red-dead-redemption-2-on-pc-crashing-with-err-gfx-state-error",
+     "srcName": "Rockstar Support",
+     "checked": "2026-11-27"
     },
     {
      "type": "tip",
@@ -390,11 +441,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Starfield needs an SSD",
-     "help": "The game officially requires an SSD. On a hard disk it hitches and loads very slowly: move it to an SSD.",
-     "when": {
-      "hdd": true
-     }
+     "title": "Install on an SSD",
+     "help": "Bethesda lists an SSD as a PC requirement. Move an HDD installation to an SSD using your launcher, then retest streaming hitches or crashes.",
+     "issue": "stutter",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/62220/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
     },
     {
      "type": "tip",
@@ -482,9 +534,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Let shaders finish building",
-     "help": "The first start builds shaders for several minutes: wait on the menu until it reaches 100%, or the game will crash and stutter.",
-     "issue": "crash"
+     "title": "Allow the patch-triggered shader rebuild to finish",
+     "help": "Some PC updates trigger a full shader rebuild. Update the game if it crashes while building shaders, then let the rebuild complete in the menu before loading a save.",
+     "issue": "stutter",
+     "src": "https://feedback.naughtydog.com/hc/en-us/articles/16476165410836-The-Last-of-Us-Part-I-v1-1-0-Patch-Notes-for-PC",
+     "srcName": "Naughty Dog PC patch notes",
+     "checked": "2026-11-27"
     },
     {
      "type": "tip",
@@ -557,6 +612,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "DXGI_ERROR_DEVICE_HUNG",
+     "help": "Fully restart Windows and repair Apex Legends through the EA app. If the same device-hung error returns, record the exact error and your driver version before contacting support.",
+     "issue": "crash",
+     "src": "https://help.ea.com/en/articles/apex-legends/error-codes/",
+     "srcName": "EA Help",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Uncap the menu FPS limit",
      "help": "Add +fps_max 0 (or your refresh rate) to Steam launch options: Library > right-click Apex > Properties > Launch Options.",
      "issue": "launch"
@@ -612,6 +676,15 @@
     "Fortnite"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "DX12 crashes, black screen or freezes",
+     "help": "If the fault occurs in DirectX 12, Epic recommends trying Performance Mode under Rendering Mode. Restart when prompted and retest; change back if it does not help.",
+     "issue": "display",
+     "src": "https://www.epicgames.com/help/c-34254770/c-38015632/a14140539?lang=en-US",
+     "srcName": "Epic Games Support",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Use Performance rendering mode",
@@ -744,6 +817,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Warzone PC: wait for shader preloading",
+     "help": "Stay at the menu until Shader Preloading finishes before queueing. If Warzone still crashes, use your launcher's repair or integrity check and consult Activision's PC troubleshooting page.",
+     "issue": "stutter",
+     "src": "https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting",
+     "srcName": "Activision Support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "VRAM scale target 80%",
      "help": "Graphics > Quality: set VRAM Scale Target to 80% to avoid stutter when video memory fills up.",
      "when": {
@@ -803,15 +885,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Pick DirectX 11 or Vulkan in the launcher",
-     "help": "The Larian launcher lets you choose: DirectX 11 is often smoother on older or entry graphics cards, Vulkan on newer ones. Try both.",
-     "when": {
-      "gpuTier": [
-       "Entry",
-       "Mid"
-      ]
-     },
-     "issue": "launch"
+     "title": "Crash at startup: test the other renderer",
+     "help": "In the Larian launcher, switch between DirectX 11 and Vulkan and test one launch. If both fail, verify the installation in Steam or use Verify/Repair in GOG Galaxy.",
+     "issue": "crash",
+     "src": "https://larian.com/support/faqs/crashing-upon-startup-pc_59",
+     "srcName": "Larian Support",
+     "checked": "2026-11-27"
     },
     {
      "type": "tip",
@@ -846,6 +925,24 @@
    ],
    "heavy": true,
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Launch crash after the Easy Anti-Cheat transition",
+     "help": "If the crash began after the EAC transition, remove leftover third-party mod files from the game install, verify the game in Steam and restart Windows. Follow Arrowhead's migration article if the crash persists.",
+     "issue": "launch",
+     "src": "https://arrowhead.zendesk.com/hc/en-us/articles/31212403173532-My-game-is-crashing-after-the-switch-to-EAC",
+     "srcName": "Arrowhead migration support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
+     "title": "Corrupt reflections on some Radeon cards",
+     "help": "Arrowhead's November 26, 2026 known-issues list flags corrupted reflections when Reflection Quality is at its lowest setting on AMD RDNA 2 or RDNA 3. Try the next Reflection Quality setting and retest until patched.",
+     "issue": "display",
+     "src": "https://arrowhead.zendesk.com/hc/en-us/articles/15916898652700--HELLDIVERS-2-Known-Issues",
+     "srcName": "Arrowhead known issues",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Render scale and shadows first",
@@ -894,6 +991,15 @@
     "Tom Clancy's Rainbow Six"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Ubisoft Anti-Cheat technical error",
+     "help": "If Siege reports an Ubisoft Anti-Cheat error, verify game files in your launcher and use the support steps for the specific error code.",
+     "issue": "launch",
+     "src": "https://www.ubisoft.com/en-gb/help/rainbow-six-siege/connectivity-and-performance/article/troubleshooting-technical-issues-with-ubisoft-anti-cheat/000117314?origin=middle",
+     "srcName": "Ubisoft Help",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Try the Vulkan version",
@@ -1133,6 +1239,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Black screen with audio on PC",
+     "issue": "display",
+     "help": "Use the launch option -windowed to recover the picture and set a supported in-game resolution. Remove the temporary option after confirming the correct resolution.",
+     "src": "https://www.epicgames.com/help/c-37599050/c-42869540/rocket-league-a18276754",
+     "srcName": "Epic Games Support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Uncap the frame rate",
      "help": "Settings > Video: Max FPS = Uncapped or a value above your refresh rate, and turn off V-Sync for the lowest input lag.",
      "issue": "display"
@@ -1222,6 +1337,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Easy Anti-Cheat client integrity violation",
+     "issue": "online",
+     "help": "Run Steam file verification for Rust and let it reacquire any mismatched files. Follow Facepunch's guide for this specific error if verification alone does not repair it.",
+     "src": "https://support.facepunchstudios.com/hc/en-us/articles/9903859345565-Disconnected-EAC-Client-Integrity-Violation",
+     "srcName": "Facepunch Support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Rust needs 16 GB RAM",
      "help": "With less than 16 GB the game stutters while loading monuments and bases: close everything else while playing.",
      "when": {
@@ -1258,6 +1382,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Launch failure or corruption after an update",
+     "issue": "launch",
+     "help": "Verify the DayZ installation through Steam, then clear leftover custom launch parameters and retry from the official launcher. Use Bohemia's troubleshooting guide if the same crash persists.",
+     "src": "https://forums.dayz.com/topic/238481-troubleshooting-faq/",
+     "srcName": "Bohemia Interactive troubleshooting",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Object detail and terrain",
      "help": "Lower Object Detail and Terrain Detail first: they cost the most FPS in towns.",
      "when": {
@@ -1285,6 +1418,15 @@
     "Destiny 2"
    ],
    "fixes": [
+    {
+     "type": "tip",
+     "title": "BROCCOLI graphics-device error",
+     "help": "Bungie associates BROCCOLI with graphics-device detection and drivers. Update Windows and the GPU driver, restart and retest.",
+     "issue": "crash",
+     "src": "https://help.bungie.net/hc/en-us/articles/360048720252-Error-Code-BROCCOLI",
+     "srcName": "Bungie Help",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Character and environment detail",
@@ -1414,6 +1556,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Java Edition: stutter or graphical glitches with mods",
+     "issue": "stutter",
+     "help": "Try an unmodded profile and compare in a separate world or a backup copy. If the problem remains, use the official Java Edition graphics troubleshooting steps for drivers and in-game video settings.",
+     "src": "https://help.minecraft.net/hc/en-us/articles/4409137348877-Minecraft-Performance-Issues-and-Glitches-FAQ",
+     "srcName": "Minecraft Help",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Java Edition: give it 4-6 GB of RAM",
      "help": "In the launcher > Installations > More options, set -Xmx4G to -Xmx6G. More than 8 GB makes it worse. Sodium (Fabric) raises FPS a lot.",
      "issue": "launch"
@@ -1450,10 +1601,23 @@
    "launch": {
     "exe": "Client-Win64-Shipping.exe",
     "args": "-game Aki -dx12",
-    "quality": ["-krqlv=low", "-krqlv=hd", "-krqlv=hd", "-krqlv=uhd"],
+    "quality": [
+     "-krqlv=sd",
+     "-krqlv=hd",
+     "-krqlv=uhd"
+    ],
+    "start": "top",
     "gpuMax": [
-     { "rx": "GTX|RX\\s*[45]\\d0\\b|Vega|Arc\\s*A3|Radeon\\s*(\\(TM\\)\\s*)?Graphics|Iris|UHD", "max": 0, "why": "at or below the official minimum (GTX 1060 / RX 570 / Arc A380)" },
-     { "rx": "RTX\\s*[23]0\\d0|RX\\s*[56]\\d00|Arc\\s*A[57]", "max": 2, "why": "around the official recommended (RTX 2060 / RX 5700 class): RDNA 1-2 and RTX 20-30 run hd" }
+     {
+      "rx": "Radeon\\s*(\\(TM\\)\\s*)?(Vega\\s*\\d+\\s*)?Graphics|Iris|UHD\\s*Graphics|Intel\\(R\\)\\s*HD|\\bGT\\s*\\d{3,4}\\b|GTX\\s*[6-9]\\d0\\b|RX\\s*[34]\\d0\\b|R[579]\\s*\\d{3}",
+      "max": 0,
+      "why": "below the official minimum (GTX 1060 / RX 570): SD"
+     },
+     {
+      "rx": "GTX\\s*1[06]\\d0|RX\\s*5[5-9]0\\b|RX\\s*4[78]0|Vega\\s*(56|64)|Arc\\s*A3|RX\\s*6[45]00",
+      "max": 1,
+      "why": "around the official minimum: HD"
+     }
     ]
    },
    "heavy": true,
@@ -1601,6 +1765,15 @@
    ],
    "heavy": true,
    "fixes": [
+    {
+     "type": "tip",
+     "title": "PC launch requires Secure Boot",
+     "help": "If Battlefield 6 reports that Secure Boot is disabled, check Secure Boot State in Windows System Information. Follow EA and the PC manufacturer's documentation for the UEFI setup on your particular machine.",
+     "issue": "launch",
+     "src": "https://www.ea.com/games/battlefield/battlefield-6/news/secure-boot-information",
+     "srcName": "EA Battlefield 6 launch requirements",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "First minutes stutter while shaders build",
@@ -1932,6 +2105,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Startup crash after an update with mods installed",
+     "issue": "launch",
+     "help": "Disable or remove outdated mods and try launching again. If you used UE4SS, check the publisher's cleanup instructions for the exact mod loader files before relaunching.",
+     "src": "https://support.subnautica.com/hc/en-us/articles/59884372374297-Crashes-on-Startup-After-an-Update",
+     "srcName": "Subnautica 2 Help Center",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "First minutes stutter while shaders build",
      "help": "After installing, updating the game or a new GPU driver, the first minutes stutter while shaders are compiled. Let any \"compiling shaders\" step finish before playing; it settles by itself. Do not clear the shader cache unless something is broken.",
      "issue": "stutter"
@@ -1983,6 +2165,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Persistent crashes in the Epic Games PC build",
+     "issue": "crash",
+     "help": "Start by verifying the files and updating the GPU driver. For a repeatable crash, Capcom identifies a CrashReport folder in the game directory for the support ticket.",
+     "src": "https://www.capcom-support.com/hc/en-us/articles/25721143474588-Resident-Evil-Requiem-General-Troubleshooting-Guide-Epic-Games",
+     "srcName": "Capcom PC troubleshooting",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Watch the VRAM meter in Graphics settings",
      "help": "RE Engine shows how much video memory your settings need: keep it under your card's amount, starting with Texture Quality.",
      "when": {
@@ -2017,6 +2208,15 @@
    ],
    "heavy": true,
    "fixes": [
+    {
+     "type": "tip",
+     "title": "PC crash when selecting a fully refined item",
+     "issue": "crash",
+     "help": "Pearl Abyss fixed a Refinement-screen crash triggered by selecting an item at maximum refinement in patch 1.05.00. Update the game and retest the same item.",
+     "src": "https://crimsondesert.pearlabyss.com/en-US/News/Notice/Detail?_boardNo=88&pubDate=20260502",
+     "srcName": "Pearl Abyss patch 1.05.00",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "First minutes stutter while shaders build",
@@ -2545,6 +2745,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "PC crash or freeze with high texture settings",
+     "issue": "crash",
+     "help": "Verify game files first. If the issue correlates with high texture settings or limited VRAM, lower only texture quality and retest. If it happens only with an upscaler enabled, compare one run with that upscaler switched off.",
+     "src": "https://support.stalker2.com/en-US/kb/article/84/crash-and-freeze-troubleshooting-on-pc",
+     "srcName": "GSC Game World support",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Very CPU-heavy in settlements",
      "help": "FPS drops in towns are a processor limit: lower crowd/NPC-related settings and view distance there; graphics settings barely change it. Frame generation helps smoothness on strong GPUs.",
      "issue": "stutter"
@@ -2614,7 +2823,17 @@
     "Ghost of Tsushima DIRECTOR'S CUT"
    ],
    "engine": "Sony",
-   "fixes": [],
+   "fixes": [
+    {
+     "type": "tip",
+     "title": "Instability with AMD FSR Frame Generation",
+     "help": "Nixxes documented FSR Frame Generation stability improvements in PC Patch 4. Install the current PC update; if an issue still occurs only with frame generation enabled, compare the same scene with it switched off.",
+     "issue": "crash",
+     "src": "https://support.nixxes.com/hc/en-us/articles/49255497891603-Ghost-of-Tsushima-Director-s-Cut-PC-Patch-4-Release-Notes",
+     "srcName": "Nixxes PC Patch 4",
+     "checked": "2026-11-27"
+    }
+   ],
    "demand": {
     "g": 1.7,
     "c": 1.1
@@ -2631,7 +2850,17 @@
     "God of War Ragnarök"
    ],
    "engine": "Sony",
-   "fixes": [],
+   "fixes": [
+    {
+     "type": "tip",
+     "title": "Random crashes with spatial audio",
+     "help": "The PC Patch 3 notes identify and fix an intermittent spatial-audio crash. Update the game and, if you can still reproduce it, compare the same scene with spatial audio turned off.",
+     "issue": "audio",
+     "src": "https://support.sms.playstation.com/hc/en-us/articles/30592735709069-God-of-War-Ragnarok-PC-Patch-3",
+     "srcName": "Santa Monica Studio PC Patch 3",
+     "checked": "2026-11-27"
+    }
+   ],
    "demand": {
     "g": 2.0,
     "c": 1.1
@@ -2648,7 +2877,17 @@
     "Horizon Forbidden West Complete Edition"
    ],
    "engine": "Decima",
-   "fixes": [],
+   "fixes": [
+    {
+     "type": "tip",
+     "title": "Crash after a PC update",
+     "help": "Verify the installation through your launcher when crashes start immediately after an update. If the crash persists, Nixxes lists the log, crash dump and system details to attach to a support report.",
+     "issue": "crash",
+     "src": "https://support.nixxes.com/hc/en-us/articles/48738178784403-I-want-to-contact-Horizon-Forbidden-West-Complete-Edition-PC-support",
+     "srcName": "Nixxes PC Support",
+     "checked": "2026-11-27"
+    }
+   ],
    "demand": {
     "g": 2.2,
     "c": 1.3
@@ -2666,6 +2905,15 @@
    ],
    "engine": "Insomniac",
    "fixes": [
+    {
+     "type": "tip",
+     "title": "Pixelated rainbow artifacts on AMD with ray tracing",
+     "help": "Install the latest PC update. Patch 8 fixed an AMD ray-tracing artifact. If you still see a similar issue, test the same scene with ray tracing off and include GPU, driver and game version in a report.",
+     "issue": "display",
+     "src": "https://support.nixxes.com/hc/en-us/articles/49356562674451-Marvel-s-Spider-Man-2-PC-Patch-8",
+     "srcName": "Nixxes PC Patch 8",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Keep video memory in check",
@@ -2695,9 +2943,12 @@
    "fixes": [
     {
      "type": "tip",
-     "title": "Needs a ray-tracing capable graphics card",
-     "help": "The game requires hardware ray tracing (RTX 20 / RX 6000 / Arc or newer). Lower the 'Texture Pool Size' setting first if you see stutter or crashes on 8 GB cards.",
-     "issue": "crash"
+     "title": "VK_KHR or Renderer Setup errors",
+     "help": "Check the required Vulkan features and hardware ray tracing support for your GPU. On a dual-GPU system, make sure Windows selects the supported dedicated GPU and update its graphics driver.",
+     "issue": "launch",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/67854/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
     }
    ],
    "demand": {
@@ -2717,6 +2968,15 @@
    ],
    "engine": "idTech",
    "fixes": [
+    {
+     "type": "tip",
+     "title": "RTX 50-series crash with Multi Frame Generation and sync",
+     "help": "Bethesda documents a crash when Multi Frame Generation is forced through NVIDIA Control Panel alongside G-SYNC or V-Sync. Remove the per-game Multi Frame Generation override and retest.",
+     "issue": "crash",
+     "src": "https://help.bethesda.net/app/answers/detail/a_id/70551/",
+     "srcName": "Bethesda Support",
+     "checked": "2026-11-27"
+    },
     {
      "type": "tip",
      "title": "Needs a ray-tracing capable graphics card",
@@ -2763,7 +3023,17 @@
     "FINAL FANTASY XIV Online"
    ],
    "engine": "Square",
-   "fixes": [],
+   "fixes": [
+    {
+     "type": "tip",
+     "title": "Launcher fails to display or open",
+     "help": "Check that Microsoft Edge WebView2 Runtime is installed and healthy. Square Enix lists it as required for the Windows launcher.",
+     "issue": "launch",
+     "src": "https://na.finalfantasyxiv.com/system_requirements/?pubDate=20250718",
+     "srcName": "Square Enix system requirements",
+     "checked": "2026-11-27"
+    }
+   ],
    "demand": {
     "g": 1.2,
     "c": 1.2
@@ -2973,6 +3243,15 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "District rendering slowdown or increasing memory use",
+     "help": "Check that the Park Adventures free update or a later patch is installed. Paradox lists district rendering changes and memory-leak fixes in that update. Retest the same city after loading completes.",
+     "issue": "stutter",
+     "src": "https://www.paradoxinteractive.com/games/cities-skylines-ii/news/park-adventures-free-update",
+     "srcName": "Paradox PC patch notes",
+     "checked": "2026-11-27"
+    },
+    {
+     "type": "tip",
      "title": "Turn off Depth of Field and lower Global Illumination",
      "help": "These two settings cost the most FPS in this game with little visual difference while playing.",
      "issue": "stutter"
@@ -3088,20 +3367,12 @@
    "fixes": [
     {
      "type": "tip",
+     "title": "Shaders take unusually long to compile",
+     "help": "Allow shader compilation to finish. If it appears stuck for an unusually long time, restart the game and PC. Use the GPU vendor’s cache reset instructions only if the problem persists; expect a rebuild after clearing it.",
      "issue": "stutter",
-     "title": "Stutter: raise the shader cache size",
-     "summary": "The most repeatable fix: let the driver keep far more compiled shaders.",
-     "steps": [
-      "NVIDIA Control Panel > Manage 3D settings > Shader Cache Size: 100 GB (or Unlimited).",
-      "Restart the game and play one session: stutter fades as shaders are stored."
-     ],
-     "help": "PC Gamer confirmed that a 100 GB NVIDIA shader cache fixed Borderlands 4 stuttering; Gearbox says stutter eases as shaders recompile.",
-     "when": {
-      "vendor": "NVIDIA"
-     },
-     "src": "https://allthings.how/fix-borderlands-4-pc-stuttering-after-the-latest-patch/",
-     "srcName": "AllThings.How",
-     "checked": "2026-11-11"
+     "src": "https://support.borderlands.com/hc/en-us/articles/44493923901971-Borderlands-4-PC-Troubleshooting-and-Optimization-Guide",
+     "srcName": "Borderlands PC troubleshooting",
+     "checked": "2026-11-27"
     },
     {
      "type": "tip",
